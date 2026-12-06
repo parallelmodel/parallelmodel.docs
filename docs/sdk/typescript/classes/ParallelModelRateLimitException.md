@@ -1,0 +1,139 @@
+[**ParallelModel TypeScript SDK**](../index.md)
+
+***
+
+# Class: ParallelModelRateLimitException
+
+Defined in: transport.ts:43
+
+API error corresponding to HTTP 429 Too Many Requests.
+
+## Extends
+
+- [`ParallelModelApiException`](ParallelModelApiException.md)
+
+## Constructors
+
+### Constructor
+
+> **new ParallelModelRateLimitException**(`statusCode`, `body`, `headers`, `message?`): `ParallelModelRateLimitException`
+
+Defined in: transport.ts:29
+
+Creates a ParallelModelApiException instance.
+
+#### Parameters
+
+##### statusCode
+
+`number`
+
+HTTP status code returned by the server.
+
+##### body
+
+`unknown`
+
+HTTP response body or request body, depending on the operation.
+
+##### headers
+
+`Record`\<`string`, `string`\>
+
+HTTP headers associated with the request or response.
+
+##### message?
+
+`string`
+
+Error message to expose to callers.
+
+#### Returns
+
+`ParallelModelRateLimitException`
+
+#### Inherited from
+
+[`ParallelModelApiException`](ParallelModelApiException.md).[`constructor`](ParallelModelApiException.md#constructor)
+
+## Properties
+
+### body
+
+> `readonly` **body**: `unknown`
+
+Defined in: transport.ts:29
+
+HTTP response body or request body, depending on the operation.
+
+#### Inherited from
+
+[`ParallelModelApiException`](ParallelModelApiException.md).[`body`](ParallelModelApiException.md#body)
+
+***
+
+### headers
+
+> `readonly` **headers**: `Record`\<`string`, `string`\>
+
+Defined in: transport.ts:29
+
+HTTP headers associated with the request or response.
+
+#### Inherited from
+
+[`ParallelModelApiException`](ParallelModelApiException.md).[`headers`](ParallelModelApiException.md#headers)
+
+***
+
+### statusCode
+
+> `readonly` **statusCode**: `number`
+
+Defined in: transport.ts:29
+
+HTTP status code returned by the server.
+
+#### Inherited from
+
+[`ParallelModelApiException`](ParallelModelApiException.md).[`statusCode`](ParallelModelApiException.md#statuscode)
+
+## Accessors
+
+### detail
+
+#### Get Signature
+
+> **get** **detail**(): `string` \| `undefined`
+
+Defined in: transport.ts:31
+
+Returns the detail field of an object response body when present.
+
+##### Returns
+
+`string` \| `undefined`
+
+#### Inherited from
+
+[`ParallelModelApiException`](ParallelModelApiException.md).[`detail`](ParallelModelApiException.md#detail)
+
+***
+
+### retryAfter
+
+#### Get Signature
+
+> **get** **retryAfter**(): `string`
+
+Defined in: transport.ts:33
+
+Returns the Retry-After response header when present.
+
+##### Returns
+
+`string`
+
+#### Inherited from
+
+[`ParallelModelApiException`](ParallelModelApiException.md).[`retryAfter`](ParallelModelApiException.md#retryafter)

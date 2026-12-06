@@ -1,0 +1,5346 @@
+---
+title: "NuSVR with LoadDiabetes"
+sidebar_label: "NuSVR with LoadDiabetes"
+sidebar_position: 5
+description: "ParallelModel TypeScript SDK diagnostic pipeline for NuSVR using LoadDiabetes, with recorded responses."
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# NuSVR with LoadDiabetes
+
+This example pairs the original TypeScript SDK integration test with the recorded responses from its successful ParallelModel pipeline run.
+
+| Property | Recorded value |
+| --- | --- |
+| Test ID | `9.1.1.ML.Pipeline.LoadDiabetes.TrainTestSplit.SimpleImputer.StandardScaler.Svm.NuSVR` |
+| Algorithm family | Support Vector Machines |
+| Dataset | `LoadDiabetes` |
+| Acquisition | Generated dataset |
+| Pipeline mode | `DiagnosticTraining` |
+| Pipeline status | `Succeeded` |
+| Evaluation ready | `false` |
+| Prediction | Recorded (success) |
+| Response events | 80 |
+
+:::caution Diagnostic training
+This example explicitly enables independent partition fitting for diagnostics. The recorded pipeline succeeded, but `EvaluationReady` is `false`; do not interpret its evaluation metrics as production-ready or leakage-safe validation.
+:::
+
+## Prerequisites
+
+Install the TypeScript SDK and Jest in your Node.js project. The original source is a Jest integration test, not a standalone browser example. It uses the live ParallelModel service and reads the following environment variables from your environment or a local `.env` file.
+
+```dotenv
+PARALLELMODEL_REGION=<region>
+PARALLELMODEL_CLIENT_ID=<client-id>
+PARALLELMODEL_CLIENT_SECRET=<client-secret>
+PARALLELMODEL_MODEL_ID=<model-id>
+PARALLELMODEL_ENCRYPTION_KEY_1=<encryption-key>
+PARALLELMODEL_COMPUTE_SIZE=<compute-size>
+```
+
+## TypeScript example
+
+The following code is preserved from the supplied test file. The response callback records each SDK operation and writes the execution transcript to the `outputs` directory.
+
+```typescript
+import { test } from '@jest/globals';
+import { existsSync } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import process from 'node:process';
+import { fileURLToPath } from 'node:url';
+import { inspect } from 'node:util';
+import {
+    ParallelModelClient,
+    PipelineExecutionStatus,
+    PipelineMode,
+    PipelineSteps,
+    DatasetPredefinedValues,
+    PipelinePredictionInputKind,
+    type TrainTestSplitJobSendRequestModel,
+    type SimpleImputerJobSendRequestModel,
+    type StandardScalerJobSendRequestModel,
+    type NuSVRJobSendRequestModel
+} from '@parallelmodel/sdk';
+
+const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
+const logFile = resolve(projectDirectory, 'outputs', '9.1.1.ML.Pipeline.LoadDiabetes.TrainTestSplit.SimpleImputer.StandardScaler.Svm.NuSVR.text');
+
+function required(name: string): string {
+    const value = process.env[name];
+    if (!value?.trim()) throw new Error(`Missing environment variable ${name}`);
+    return value;
+}
+
+test('9.1.1.ML.Pipeline.LoadDiabetes.TrainTestSplit.SimpleImputer.StandardScaler.Svm.NuSVR', async () => {
+    const lines: string[] = [];
+    const secrets: string[] = [];
+    function writeLine(message: string): void {
+        const safe = secrets.reduce((line, secret) => line.replaceAll(secret, '[redacted]'), message);
+        lines.push(safe);
+        console.log(safe);
+    }
+
+    try {
+        const envFile = [resolve(projectDirectory, '.env'), resolve(projectDirectory, '..', '.env')]
+            .find(path => existsSync(path));
+        if (envFile) process.loadEnvFile(envFile);
+        const modelId = required('PARALLELMODEL_MODEL_ID');
+        const computeSize = required('PARALLELMODEL_COMPUTE_SIZE');
+        const encryptionKey = required('PARALLELMODEL_ENCRYPTION_KEY_1');
+        const clientSecret = required('PARALLELMODEL_CLIENT_SECRET');
+        secrets.push(encryptionKey, clientSecret);
+        const parallelModelClient = new ParallelModelClient({
+            region: required('PARALLELMODEL_REGION'),
+            clientId: required('PARALLELMODEL_CLIENT_ID'),
+            clientSecret, timeout: 300_000, autoRefreshToken: true,
+            refreshBeforeExpiry: 120_000, retryOnUnauthorized: true, maxRetries: 3
+        });
+        const parallelModelPipeline = parallelModelClient.pipelineClient.create(modelId, {
+            mode: PipelineMode.DiagnosticTraining,
+            allowIndependentPartitionFitForDiagnostics: true,
+            computeSize,
+            defaultOutputKeyReference: 'key',
+            resolveEncryptionKey: () => encryptionKey,
+            apiTimeout: 300_000,
+            pollingInterval: 30_000
+        }).configure(
+            PipelineSteps.datasetGenerate(
+                DatasetPredefinedValues.DatasetPackageTypes.ScikitLearn,
+                DatasetPredefinedValues.DatasetAlgorithmTypes.LoadDiabetes, {}
+            ),
+            PipelineSteps.modelSelection((dataset, outputName): TrainTestSplitJobSendRequestModel => ({
+                input: {
+                    input_blob_id: dataset.blobId,
+                    feature_columns: [...dataset.featureColumns],
+                    target_column: dataset.targetColumn!,
+                    file_format: dataset.fileFormat,
+                    algorithm_type: "train_test_split",
+                    algorithm_params: {
+                        test_size: 0.2,
+                        random_state: 42,
+                        shuffle: true,
+                        stratify: false
+                    },
+                    evaluation: {
+                        test_size: 0.2,
+                        random_state: 42,
+                        shuffle: true,
+                        stratify: false
+                    },
+                    generate_graphs: false
+                },
+                output: { name: outputName, tags: ["pipeline", "model-selection"] },
+                request_timeout_seconds: 300
+            })),
+            PipelineSteps.impute((partition, outputName): SimpleImputerJobSendRequestModel => ({
+                input: {
+                    input_blob_id: partition.blobId,
+                    classifier_type: "SimpleImputer",
+                    classifier_params: {
+                        strategy: "mean",
+                        add_indicator: false,
+                        keep_empty_features: true
+                    },
+                    data_type: "numeric",
+                    feature_columns: [...partition.featureColumns],
+                    file_format: partition.fileFormat,
+                    missing_tokens: ["", "NA", "NaN", "nan", "null", "?"],
+                    target_column: partition.targetColumn!,
+                    keep_other_columns: true,
+                    evaluation: {
+                        test_size: 0.2,
+                        random_state: 42,
+                        shuffle: true
+                    },
+                    generate_graphs: false
+                },
+                output: { name: outputName, tags: ["pipeline", "impute"] },
+                request_timeout_seconds: 300
+            })),
+            PipelineSteps.preprocessing((partition, outputName): StandardScalerJobSendRequestModel => ({
+                input: {
+                    input_blob_id: partition.blobId,
+                    preprocessor_type: "StandardScaler",
+                    preprocessor_params: {},
+                    feature_columns: [...partition.featureColumns],
+                    target_column: partition.targetColumn,
+                    file_format: partition.fileFormat,
+                    keep_other_columns: true,
+                    generate_graphs: true
+                },
+                output: { name: outputName, tags: ["pipeline", "preprocessing"] },
+                request_timeout_seconds: 300
+            })),
+            PipelineSteps.svm((partitions, outputName): NuSVRJobSendRequestModel => ({
+                input: {
+                    train_blob_id: partitions.train.blobId,
+                    test_blob_id: partitions.test.blobId,
+                    classifier_type: "NuSVR",
+                    classifier_params: {},
+                    feature_columns: [...partitions.train.featureColumns],
+                    file_format: partitions.train.fileFormat,
+                    target_column: partitions.train.targetColumn!,
+                    generate_graphs: true
+                },
+                output: { name: outputName, tags: ["pipeline", "svm"] },
+                request_timeout_seconds: 300
+            })),
+            PipelineSteps.predict("Auto", [-0.2, 0.4, -0.1, 0.3, 0.1, -0.4, 0.2, 0.5, -0.3, 0.1], PipelinePredictionInputKind.Transformed)
+        );
+
+        const pipelineRunResult = await parallelModelPipeline.runAsync({
+            onResponse(event) {
+                writeLine(`${event.module}/${event.algorithm} | ${event.partition} | ${event.operation}`);
+                writeLine(JSON.stringify(event.response) ?? 'undefined');
+            }
+        }, AbortSignal.timeout(119 * 60_000));
+        writeLine(`Pipeline status: ${pipelineRunResult.status}; EvaluationReady: ${pipelineRunResult.evaluationReady}`);
+        if (pipelineRunResult.status !== PipelineExecutionStatus.Succeeded) {
+            const message = pipelineRunResult.status === PipelineExecutionStatus.Cancelled
+                ? 'Pipeline cancelled.' : 'Pipeline failed.';
+            throw new Error(message, { cause: pipelineRunResult.failure?.exception });
+        }
+    } catch (error) {
+        writeLine(inspect(error));
+        throw error;
+    } finally {
+        await mkdir(dirname(logFile), { recursive: true });
+        await writeFile(logFile, lines.join('\n') + '\n', 'utf8');
+    }
+}, 120 * 60_000);
+```
+
+## Recorded responses
+
+The responses below follow the actual SDK callback order. Each step identifies the operation and partition from the source transcript. Identifiers and infrastructure names have been anonymised consistently; session cookies and keys are redacted. Result values, statuses, and timings are retained.
+
+<a href={useBaseUrl("/examples/typescript/svm/nu-svr-load-diabetes.json")} download>Download the complete execution trace (JSON)</a>
+
+The downloadable trace includes every response event, including complete worker log arrays. The inline log previews show the first and last entries only.
+
+### Pipeline stages
+
+| Stage | Partition | Response events |
+| --- | --- | ---: |
+| `Dataset/load_diabetes` | Dataset | 10 |
+| `ModelSelection/TrainTestSplit` | Dataset | 11 |
+| `Impute/SimpleImputer` | Train | 12 |
+| `Impute/SimpleImputer` | Test | 12 |
+| `Preprocessing/StandardScaler` | Train | 12 |
+| `Preprocessing/StandardScaler` | Test | 11 |
+| `Svm/NuSVR` | Both | 11 |
+| `Predict/Auto` | Both | 1 |
+
+### 1. Dataset / load_diabetes with Dataset
+
+SDK step: `PipelineSteps.datasetGenerate(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T18:59:38.2412903+00:00",
+  "end_time": "2026-12-05T18:59:38.3103935+00:00",
+  "elapsed_milliseconds": 69.1,
+  "status": "published",
+  "job_id": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+  "topic": "pm.topic.ml.datasets",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+    "json": {
+      "job_id": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "algorithm_type": "load_diabetes",
+        "package_type": "scikit-learn",
+        "algorithm_params": {}
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-6faef538387d4c038b60546e243a48c7-01-Dataset-Dataset.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "datasets",
+          "pipeline",
+          "load_diabetes"
+        ],
+        "encryption_key": "[redacted]"
+      }
+    },
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (4 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T18:59:38.3587815+00:00",
+    "end_time": "2026-12-05T18:59:38.4372765+00:00",
+    "elapsed_milliseconds": 78.49,
+    "job_id": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+    "status": "processing",
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:00:08.5384765+00:00",
+    "end_time": "2026-12-05T19:00:08.6471194+00:00",
+    "elapsed_milliseconds": 108.64,
+    "job_id": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+    "status": "processing",
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:00:38.7656024+00:00",
+    "end_time": "2026-12-05T19:00:38.8800708+00:00",
+    "elapsed_milliseconds": 114.47,
+    "job_id": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+    "status": "processing",
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:01:09.0230048+00:00",
+    "end_time": "2026-12-05T19:01:09.4036775+00:00",
+    "elapsed_milliseconds": 380.67,
+    "job_id": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+    "status": "completed",
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 36 entries (preview)</summary>
+
+Showing 2 of 36 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:01:04.4551001+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:01:05.1978186+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "f094052b-8cf7-44ef-a331-3eefdee2788f",
+  "execution": {
+    "executionName": "spmrgmlcae3caj2-8q4qc",
+    "jobName": "spmrgmlcae3caj2",
+    "container": {
+      "hostname": "worker-0030",
+      "replicaName": "worker-0030",
+      "processId": 1
+    }
+  },
+  "package_type": "scikit-learn",
+  "algorithm_type": "load_diabetes",
+  "stats": {
+    "row_count": 442,
+    "column_count": 11,
+    "feature_count": 10,
+    "target_count": 1,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [
+      "target"
+    ],
+    "missing_cell_count": 0,
+    "file_format": "csv",
+    "task_type": "datasets",
+    "source_kind": "builtin"
+  },
+  "effective_params": {
+    "as_frame": true
+  },
+  "metadata": {
+    "dataset_name": "load_diabetes",
+    "sklearn_version": "1.9.1",
+    "description_excerpt": ".. _diabetes_dataset:\n\nDiabetes dataset\n----------------\n\nTen baseline variables, age, sex, body mass index, average blood\npressure, and six blood serum measurements were obtained for each of n =\n442 diabetes patients, as well as the response of interest, a\nquantitative measure of disease progression one year after baseline.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 442\n\n:Number of Attributes: First 10 columns are numeric predictive values\n\n:Target: Column 11 is a quantitative measur"
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T19:01:04.960675+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "torch": "2.15.0",
+      "torch-geometric": "2.8.1",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "datasets-output.zip",
+  "artifact_files": [
+    "dataset.csv",
+    "result.json"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract</summary>
+
+```json
+{
+  "start_time": "2026-12-05T19:03:15.4073027+00:00",
+  "end_time": "2026-12-05T19:03:16.1845585+00:00",
+  "elapsed_milliseconds": 777.24,
+  "status": "uploaded",
+  "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+  "source_blob_id": "f0f3d304-7ffa-45ef-97ca-fe6b8a4ff3f0",
+  "uploaded_blob_id": "6d3a64cd-c4e8-418d-b1f1-601dfd8277d9",
+  "filename": "4026a9de-7402-4457-af76-90a53f53777e.csv",
+  "source_path": "dataset.csv",
+  "source_format": "csv",
+  "size_bytes": 95137,
+  "upload_status_code": 200
+}
+```
+
+</details>
+
+<details>
+<summary>Download</summary>
+
+```json
+{
+  "blobId": "6d3a64cd-c4e8-418d-b1f1-601dfd8277d9",
+  "fileName": "dataset.csv",
+  "fileSizeBytes": 95137
+}
+```
+
+</details>
+
+<details>
+<summary>Inspect</summary>
+
+```json
+{
+  "fileName": "dataset.csv",
+  "fileExtension": ".csv",
+  "fileFormat": "csv",
+  "dataKind": "Numeric",
+  "columns": [
+    "age",
+    "sex",
+    "bmi",
+    "bp",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "target"
+  ],
+  "featureColumns": [
+    "age",
+    "sex",
+    "bmi",
+    "bp",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ],
+  "targetColumn": "target",
+  "columnDataTypes": {
+    "age": "numeric",
+    "sex": "numeric",
+    "bmi": "numeric",
+    "bp": "numeric",
+    "s1": "numeric",
+    "s2": "numeric",
+    "s3": "numeric",
+    "s4": "numeric",
+    "s5": "numeric",
+    "s6": "numeric",
+    "target": "numeric"
+  },
+  "rowCount": 442,
+  "columnCount": 11,
+  "fileSizeBytes": 95137
+}
+```
+
+</details>
+
+### 2. ModelSelection / TrainTestSplit with Dataset
+
+SDK step: `PipelineSteps.modelSelection(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T19:03:16.379907+00:00",
+  "end_time": "2026-12-05T19:03:16.4834932+00:00",
+  "elapsed_milliseconds": 103.58,
+  "status": "published",
+  "job_id": "9bcf2269-9fd5-42c1-bde6-4ba6ca93c199",
+  "topic": "pm.topic.ml.modelselection",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "9bcf2269-9fd5-42c1-bde6-4ba6ca93c199",
+    "json": {
+      "job_id": "9bcf2269-9fd5-42c1-bde6-4ba6ca93c199",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "6d3a64cd-c4e8-418d-b1f1-601dfd8277d9",
+        "input_encryption_key": "[redacted]",
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "file_format": "csv",
+        "algorithm_type": "train_test_split",
+        "algorithm_params": {
+          "test_size": 0.2,
+          "random_state": 42,
+          "shuffle": true,
+          "stratify": false
+        }
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-6faef538387d4c038b60546e243a48c7-02-ModelSelection-Dataset.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "model-selection"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true,
+        "stratify": false
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (2 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:03:16.5230614+00:00",
+    "end_time": "2026-12-05T19:03:16.6186025+00:00",
+    "elapsed_milliseconds": 95.54,
+    "job_id": "9bcf2269-9fd5-42c1-bde6-4ba6ca93c199",
+    "status": "processing",
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:03:46.7298373+00:00",
+    "end_time": "2026-12-05T19:03:47.1324855+00:00",
+    "elapsed_milliseconds": 402.64,
+    "job_id": "9bcf2269-9fd5-42c1-bde6-4ba6ca93c199",
+    "status": "completed",
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 34 entries (preview)</summary>
+
+Showing 2 of 34 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:03:45.8498142+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:03:46.3691367+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "9bcf2269-9fd5-42c1-bde6-4ba6ca93c199",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "9bcf2269-9fd5-42c1-bde6-4ba6ca93c199",
+  "execution": {
+    "executionName": "spmrgmlcae3caj4-bhxrz",
+    "jobName": "spmrgmlcae3caj4",
+    "container": {
+      "hostname": "worker-0031",
+      "replicaName": "worker-0031",
+      "processId": 1
+    }
+  },
+  "algorithm_type": "train_test_split",
+  "stats": {
+    "row_count": 442,
+    "column_count": 11,
+    "feature_count": 10,
+    "training_row_count": 353,
+    "test_row_count": 89,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [
+      "target"
+    ],
+    "file_format": "csv",
+    "task_type": "split",
+    "metrics": {
+      "artifact_count": 4
+    }
+  },
+  "effective_params": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "shuffle": true,
+    "stratify": false
+  },
+  "learned": {
+    "fold_count": 1,
+    "fold_sizes": [
+      {
+        "train": 353,
+        "test": 89
+      }
+    ]
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T19:03:46.239186+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "model-selection-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "result.json",
+    "train.csv",
+    "test.csv",
+    "train_indices.csv",
+    "test_indices.csv"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (6 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:05:53.1034628+00:00",
+    "end_time": "2026-12-05T19:05:53.8603045+00:00",
+    "elapsed_milliseconds": 756.83,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1cfa8e61-9ee2-4b10-85a2-60d4c3fc0b67",
+    "uploaded_blob_id": "6aec223a-13c8-4757-9831-ad03dbe0769b",
+    "filename": "10d59e4b-245e-4d4e-bb47-e899d766e11b.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1591,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:05:53.9123959+00:00",
+    "end_time": "2026-12-05T19:05:55.362158+00:00",
+    "elapsed_milliseconds": 1449.74,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1cfa8e61-9ee2-4b10-85a2-60d4c3fc0b67",
+    "uploaded_blob_id": "0c2521f8-9e41-46c9-a3f3-c4ea3ab93e17",
+    "filename": "db267e49-6432-4ad1-a4af-d4c93dae7e23.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 1863,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:05:55.3941771+00:00",
+    "end_time": "2026-12-05T19:05:56.240557+00:00",
+    "elapsed_milliseconds": 846.37,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1cfa8e61-9ee2-4b10-85a2-60d4c3fc0b67",
+    "uploaded_blob_id": "8b8ab41a-bb49-4f44-b50d-c877567a5d28",
+    "filename": "d63c6a31-50f4-409e-b392-ba2107d2e146.csv",
+    "source_path": "train.csv",
+    "source_format": "csv",
+    "size_bytes": 70645,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:05:56.3156023+00:00",
+    "end_time": "2026-12-05T19:05:57.1018809+00:00",
+    "elapsed_milliseconds": 786.27,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1cfa8e61-9ee2-4b10-85a2-60d4c3fc0b67",
+    "uploaded_blob_id": "185d0123-cc6a-45b9-95ea-71ed11081f4f",
+    "filename": "ceaeef82-7e0c-42a2-ab4b-719effd66144.csv",
+    "source_path": "test.csv",
+    "source_format": "csv",
+    "size_bytes": 17853,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:05:57.1413854+00:00",
+    "end_time": "2026-12-05T19:05:57.9670053+00:00",
+    "elapsed_milliseconds": 825.61,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1cfa8e61-9ee2-4b10-85a2-60d4c3fc0b67",
+    "uploaded_blob_id": "1aefcc17-d0f3-40f7-8e82-a6d8c85e4815",
+    "filename": "5c31c750-51f4-4b82-98e4-5c930a8763a8.csv",
+    "source_path": "train_indices.csv",
+    "source_format": "csv",
+    "size_bytes": 1341,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:05:58.0960472+00:00",
+    "end_time": "2026-12-05T19:05:58.8368994+00:00",
+    "elapsed_milliseconds": 740.84,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1cfa8e61-9ee2-4b10-85a2-60d4c3fc0b67",
+    "uploaded_blob_id": "1d37aae1-1bbf-49f1-80f9-35cbe44d7442",
+    "filename": "2796a1e3-f29d-4362-b6dc-52d9f5258254.csv",
+    "source_path": "test_indices.csv",
+    "source_format": "csv",
+    "size_bytes": 337,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 3. Impute / SimpleImputer with Train
+
+SDK step: `PipelineSteps.impute(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T19:05:58.8755357+00:00",
+  "end_time": "2026-12-05T19:05:58.9426934+00:00",
+  "elapsed_milliseconds": 67.16,
+  "status": "published",
+  "job_id": "f297d3a5-3e8d-4528-ad40-35d825368171",
+  "topic": "pm.topic.ml.impute",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "f297d3a5-3e8d-4528-ad40-35d825368171",
+    "json": {
+      "job_id": "f297d3a5-3e8d-4528-ad40-35d825368171",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "8b8ab41a-bb49-4f44-b50d-c877567a5d28",
+        "input_encryption_key": "[redacted]",
+        "classifier_type": "SimpleImputer",
+        "classifier_params": {
+          "strategy": "mean",
+          "add_indicator": false,
+          "keep_empty_features": true
+        },
+        "data_type": "numeric",
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "target_column": "target",
+        "keep_other_columns": true,
+        "file_format": "csv",
+        "missing_tokens": [
+          "",
+          "NA",
+          "NaN",
+          "nan",
+          "null",
+          "?"
+        ]
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-6faef538387d4c038b60546e243a48c7-03-Impute-Train.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "impute"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (2 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:05:58.9748459+00:00",
+    "end_time": "2026-12-05T19:05:59.0554674+00:00",
+    "elapsed_milliseconds": 80.62,
+    "job_id": "f297d3a5-3e8d-4528-ad40-35d825368171",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:06:29.1704192+00:00",
+    "end_time": "2026-12-05T19:06:29.6321726+00:00",
+    "elapsed_milliseconds": 461.75,
+    "job_id": "f297d3a5-3e8d-4528-ad40-35d825368171",
+    "status": "completed",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 40 entries (preview)</summary>
+
+Showing 2 of 40 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:06:01.3453513+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:06:01.9471422+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "f297d3a5-3e8d-4528-ad40-35d825368171",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "job_id": "f297d3a5-3e8d-4528-ad40-35d825368171",
+  "execution": {
+    "execution_name": "spmrgmlcae2caj6-f95wb",
+    "job_name": "spmrgmlcae2caj6",
+    "container": {
+      "hostname": "worker-0032",
+      "replica_name": "worker-0032",
+      "process_id": 1
+    }
+  },
+  "classifier_type": "SimpleImputer",
+  "stats": {
+    "row_count": 353,
+    "column_count": 11,
+    "feature_count": 10,
+    "training_row_count": 282,
+    "test_row_count": 71,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [],
+    "file_format": "csv",
+    "task_type": "tabular_imputation",
+    "metrics": {
+      "input_missing_cells": 0,
+      "input_missing_by_feature": {
+        "age": 0,
+        "sex": 0,
+        "bmi": 0,
+        "bp": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0,
+        "s6": 0
+      },
+      "input_missing_rate": 0,
+      "output_columns": 10,
+      "fit_scope": "training",
+      "training_missing_cells": 0,
+      "holdout_missing_cells": 0,
+      "output_missing_cells": 0,
+      "output_is_missing_indicators": false
+    }
+  },
+  "effective_params": {
+    "imputer": {
+      "strategy": "mean",
+      "fill_value": null,
+      "add_indicator": false,
+      "keep_empty_features": true
+    },
+    "data_type": "numeric"
+  },
+  "learned": {
+    "input_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_column": "target",
+    "target_preserved": true,
+    "keep_other_columns": true,
+    "preserved_columns": [
+      "target"
+    ],
+    "transformed_values_file": "imputed.csv",
+    "compatibility_predictions_file": "predictions.csv",
+    "input_missing_mask_file": "missingness.csv",
+    "reusable_fitted_imputer": "model.joblib"
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T19:06:01.760133+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "text-imputation-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "predictions.csv",
+    "imputed.csv",
+    "missingness.csv",
+    "feature_names.csv",
+    "row_partitions.csv",
+    "result.json"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (7 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:06:47.2906018+00:00",
+    "end_time": "2026-12-05T19:06:48.1923566+00:00",
+    "elapsed_milliseconds": 901.75,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "007d79ef-083a-4266-b77f-55a53e8bba4f",
+    "uploaded_blob_id": "8b3a3deb-af7b-40d0-bdc4-a12b8aab687a",
+    "filename": "52103d75-26de-43d2-80db-eae2cf06beb8.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 902,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:06:48.2351853+00:00",
+    "end_time": "2026-12-05T19:06:49.087629+00:00",
+    "elapsed_milliseconds": 852.44,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "007d79ef-083a-4266-b77f-55a53e8bba4f",
+    "uploaded_blob_id": "a5a3d0a7-ef07-4db4-934f-b843390bf0a4",
+    "filename": "5e4d8815-3244-4441-acd6-b11082afb960.csv",
+    "source_path": "predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 75427,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:06:49.1295568+00:00",
+    "end_time": "2026-12-05T19:06:49.9588714+00:00",
+    "elapsed_milliseconds": 829.31,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "007d79ef-083a-4266-b77f-55a53e8bba4f",
+    "uploaded_blob_id": "9f45da4a-2ea3-4d65-bbfb-4bf3d089cef5",
+    "filename": "743146ec-df0b-4c59-ab4e-2ac143f0586b.csv",
+    "source_path": "imputed.csv",
+    "source_format": "csv",
+    "size_bytes": 75427,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:06:49.9981784+00:00",
+    "end_time": "2026-12-05T19:06:50.9936198+00:00",
+    "elapsed_milliseconds": 995.44,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "007d79ef-083a-4266-b77f-55a53e8bba4f",
+    "uploaded_blob_id": "31d24de4-5979-4a46-9646-49e5c361e8f3",
+    "filename": "223851aa-1dfe-4c56-913e-41c04765386c.csv",
+    "source_path": "missingness.csv",
+    "source_format": "csv",
+    "size_bytes": 8839,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:06:51.0346173+00:00",
+    "end_time": "2026-12-05T19:06:51.8089807+00:00",
+    "elapsed_milliseconds": 774.36,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "007d79ef-083a-4266-b77f-55a53e8bba4f",
+    "uploaded_blob_id": "bad29933-048d-45b1-bd7a-4df756875156",
+    "filename": "be0d8f3a-36bc-4949-8e80-b229435fc355.csv",
+    "source_path": "feature_names.csv",
+    "source_format": "csv",
+    "size_bytes": 289,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:06:51.8472004+00:00",
+    "end_time": "2026-12-05T19:06:52.7524852+00:00",
+    "elapsed_milliseconds": 905.28,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "007d79ef-083a-4266-b77f-55a53e8bba4f",
+    "uploaded_blob_id": "acc9b484-b357-42bc-80de-f7704b654f79",
+    "filename": "f19c15f4-36bb-4188-b760-c22ad07e418e.csv",
+    "source_path": "row_partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 4782,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:06:52.7965776+00:00",
+    "end_time": "2026-12-05T19:06:53.6150641+00:00",
+    "elapsed_milliseconds": 818.48,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "007d79ef-083a-4266-b77f-55a53e8bba4f",
+    "uploaded_blob_id": "017ac222-d981-4952-8223-c21059c1b0ae",
+    "filename": "282c55dc-189b-4ab3-97ff-5130306c8156.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 2974,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 4. Impute / SimpleImputer with Test
+
+SDK step: `PipelineSteps.impute(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T19:06:53.6591052+00:00",
+  "end_time": "2026-12-05T19:06:53.7204134+00:00",
+  "elapsed_milliseconds": 61.31,
+  "status": "published",
+  "job_id": "91c5361e-22c0-4cd6-8466-8b0def9a62e5",
+  "topic": "pm.topic.ml.impute",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "91c5361e-22c0-4cd6-8466-8b0def9a62e5",
+    "json": {
+      "job_id": "91c5361e-22c0-4cd6-8466-8b0def9a62e5",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "185d0123-cc6a-45b9-95ea-71ed11081f4f",
+        "input_encryption_key": "[redacted]",
+        "classifier_type": "SimpleImputer",
+        "classifier_params": {
+          "strategy": "mean",
+          "add_indicator": false,
+          "keep_empty_features": true
+        },
+        "data_type": "numeric",
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "target_column": "target",
+        "keep_other_columns": true,
+        "file_format": "csv",
+        "missing_tokens": [
+          "",
+          "NA",
+          "NaN",
+          "nan",
+          "null",
+          "?"
+        ]
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-6faef538387d4c038b60546e243a48c7-03-Impute-Test.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "impute"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (2 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:06:53.7673174+00:00",
+    "end_time": "2026-12-05T19:06:53.8280472+00:00",
+    "elapsed_milliseconds": 60.73,
+    "job_id": "91c5361e-22c0-4cd6-8466-8b0def9a62e5",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:07:23.9431379+00:00",
+    "end_time": "2026-12-05T19:07:24.5710169+00:00",
+    "elapsed_milliseconds": 627.87,
+    "job_id": "91c5361e-22c0-4cd6-8466-8b0def9a62e5",
+    "status": "completed",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 40 entries (preview)</summary>
+
+Showing 2 of 40 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:07:21.1569215+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:07:21.7623359+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "91c5361e-22c0-4cd6-8466-8b0def9a62e5",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "job_id": "91c5361e-22c0-4cd6-8466-8b0def9a62e5",
+  "execution": {
+    "execution_name": "spmrgmlcae2caj6-7hh6q",
+    "job_name": "spmrgmlcae2caj6",
+    "container": {
+      "hostname": "worker-0033",
+      "replica_name": "worker-0033",
+      "process_id": 1
+    }
+  },
+  "classifier_type": "SimpleImputer",
+  "stats": {
+    "row_count": 89,
+    "column_count": 11,
+    "feature_count": 10,
+    "training_row_count": 71,
+    "test_row_count": 18,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [],
+    "file_format": "csv",
+    "task_type": "tabular_imputation",
+    "metrics": {
+      "input_missing_cells": 0,
+      "input_missing_by_feature": {
+        "age": 0,
+        "sex": 0,
+        "bmi": 0,
+        "bp": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0,
+        "s6": 0
+      },
+      "input_missing_rate": 0,
+      "output_columns": 10,
+      "fit_scope": "training",
+      "training_missing_cells": 0,
+      "holdout_missing_cells": 0,
+      "output_missing_cells": 0,
+      "output_is_missing_indicators": false
+    }
+  },
+  "effective_params": {
+    "imputer": {
+      "strategy": "mean",
+      "fill_value": null,
+      "add_indicator": false,
+      "keep_empty_features": true
+    },
+    "data_type": "numeric"
+  },
+  "learned": {
+    "input_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_column": "target",
+    "target_preserved": true,
+    "keep_other_columns": true,
+    "preserved_columns": [
+      "target"
+    ],
+    "transformed_values_file": "imputed.csv",
+    "compatibility_predictions_file": "predictions.csv",
+    "input_missing_mask_file": "missingness.csv",
+    "reusable_fitted_imputer": "model.joblib"
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T19:07:21.597108+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "text-imputation-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "predictions.csv",
+    "imputed.csv",
+    "missingness.csv",
+    "feature_names.csv",
+    "row_partitions.csv",
+    "result.json"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (7 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:07:30.1582697+00:00",
+    "end_time": "2026-12-05T19:07:30.9290066+00:00",
+    "elapsed_milliseconds": 770.72,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "15c3b6a0-3e83-4a5d-945b-e2be21af6634",
+    "uploaded_blob_id": "792a640f-0312-4372-affa-07d864463219",
+    "filename": "5d88f71a-a401-4ed6-847b-50663b7fb793.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 897,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:07:30.9751286+00:00",
+    "end_time": "2026-12-05T19:07:32.0383919+00:00",
+    "elapsed_milliseconds": 1063.25,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "15c3b6a0-3e83-4a5d-945b-e2be21af6634",
+    "uploaded_blob_id": "1db0559d-0af4-42a2-a764-1f7383780185",
+    "filename": "7757013e-09f0-45af-b775-cf7ccd7c8440.csv",
+    "source_path": "predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 19003,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:07:32.0804541+00:00",
+    "end_time": "2026-12-05T19:07:32.8587641+00:00",
+    "elapsed_milliseconds": 778.3,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "15c3b6a0-3e83-4a5d-945b-e2be21af6634",
+    "uploaded_blob_id": "209110aa-f872-4f80-af9d-cee6de99bd4f",
+    "filename": "3e6d120d-049e-4938-b762-060f6731015b.csv",
+    "source_path": "imputed.csv",
+    "source_format": "csv",
+    "size_bytes": 19003,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:07:32.9132462+00:00",
+    "end_time": "2026-12-05T19:07:34.1787817+00:00",
+    "elapsed_milliseconds": 1265.52,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "15c3b6a0-3e83-4a5d-945b-e2be21af6634",
+    "uploaded_blob_id": "86844589-0935-49ef-8ee7-768d28dba31d",
+    "filename": "c0632b26-0b8c-4652-9a12-965de72ed646.csv",
+    "source_path": "missingness.csv",
+    "source_format": "csv",
+    "size_bytes": 2250,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:07:34.2131719+00:00",
+    "end_time": "2026-12-05T19:07:35.0805056+00:00",
+    "elapsed_milliseconds": 867.32,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "15c3b6a0-3e83-4a5d-945b-e2be21af6634",
+    "uploaded_blob_id": "96821d1b-aa2c-4516-aaae-773529819933",
+    "filename": "3e9f194f-2e38-4307-8b19-6305e0f6dbf9.csv",
+    "source_path": "feature_names.csv",
+    "source_format": "csv",
+    "size_bytes": 289,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:07:35.1170857+00:00",
+    "end_time": "2026-12-05T19:07:35.879437+00:00",
+    "elapsed_milliseconds": 762.34,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "15c3b6a0-3e83-4a5d-945b-e2be21af6634",
+    "uploaded_blob_id": "eeaac1b2-773b-454d-bd68-ffa42462492d",
+    "filename": "be9d56e7-360e-4c5c-83ef-07f74c2504d5.csv",
+    "source_path": "row_partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 1150,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:07:35.9290919+00:00",
+    "end_time": "2026-12-05T19:07:37.2542516+00:00",
+    "elapsed_milliseconds": 1325.14,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "15c3b6a0-3e83-4a5d-945b-e2be21af6634",
+    "uploaded_blob_id": "61b85c72-9c5d-452f-8f08-b43f2bd74cd5",
+    "filename": "5ba7c986-3727-489f-b793-39903afc5f15.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 2972,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 5. Preprocessing / StandardScaler with Train
+
+SDK step: `PipelineSteps.preprocessing(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T19:07:37.3035048+00:00",
+  "end_time": "2026-12-05T19:07:37.3808424+00:00",
+  "elapsed_milliseconds": 77.34,
+  "status": "published",
+  "job_id": "9551eb7b-69ca-4b8f-b204-035d23d93f02",
+  "topic": "pm.topic.ml.preprocessing",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "9551eb7b-69ca-4b8f-b204-035d23d93f02",
+    "json": {
+      "job_id": "9551eb7b-69ca-4b8f-b204-035d23d93f02",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "9f45da4a-2ea3-4d65-bbfb-4bf3d089cef5",
+        "input_encryption_key": "[redacted]",
+        "preprocessor_type": "StandardScaler",
+        "preprocessor_params": {},
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-6faef538387d4c038b60546e243a48c7-04-Preprocessing-Train.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "preprocessing"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "keep_other_columns": true,
+      "generate_graphs": true
+    },
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:07:37.418234+00:00",
+    "end_time": "2026-12-05T19:07:37.4983549+00:00",
+    "elapsed_milliseconds": 80.12,
+    "job_id": "9551eb7b-69ca-4b8f-b204-035d23d93f02",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:08:07.6545813+00:00",
+    "end_time": "2026-12-05T19:08:07.7152803+00:00",
+    "elapsed_milliseconds": 60.7,
+    "job_id": "9551eb7b-69ca-4b8f-b204-035d23d93f02",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:08:37.8373233+00:00",
+    "end_time": "2026-12-05T19:08:38.3302742+00:00",
+    "elapsed_milliseconds": 492.94,
+    "job_id": "9551eb7b-69ca-4b8f-b204-035d23d93f02",
+    "status": "completed",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 42 entries (preview)</summary>
+
+Showing 2 of 42 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:08:14.3623311+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:08:15.2156371+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "9551eb7b-69ca-4b8f-b204-035d23d93f02",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "9551eb7b-69ca-4b8f-b204-035d23d93f02",
+  "execution": {
+    "executionName": "spmrgmlcae1caj2-gz9r7",
+    "jobName": "spmrgmlcae1caj2",
+    "container": {
+      "hostname": "worker-0034",
+      "replicaName": "worker-0034",
+      "processId": 1
+    }
+  },
+  "preprocessor_type": "StandardScaler",
+  "operation_kind": "transformer",
+  "stats": {
+    "row_count": 353,
+    "column_count": 13,
+    "feature_count": 10,
+    "training_row_count": 353,
+    "test_row_count": 0,
+    "output_feature_count": 10,
+    "output_column_count": 13,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "retained_columns": [
+      "row_index",
+      "partition",
+      "target"
+    ],
+    "target_column": "target",
+    "file_format": "csv",
+    "task_type": "preprocessing",
+    "sparse_output": false,
+    "cross_fitted_training": false
+  },
+  "effective_params": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "learned": {
+    "n_features_in": 10,
+    "n_samples_seen": 353,
+    "mean": [
+      0.001441807607278148,
+      0.00018389145609893742,
+      0.0017356583405780778,
+      0.0011793881813458773,
+      -0.0005555101229526259,
+      -0.0008060091702002777,
+      -0.0009890039230743442,
+      0.0003765533923998853,
+      0.001216059223300718,
+      0.0018910080220641125
+    ],
+    "var": [
+      0.0021407637900217272,
+      0.0022635200481368255,
+      0.0022286204345852803,
+      0.0023425615648250096,
+      0.002277014787542453,
+      0.0022623046095960582,
+      0.0022068368869518824,
+      0.002277411124444579,
+      0.002281061417208716,
+      0.00233402323623437
+    ],
+    "scale": [
+      0.04626838866895763,
+      0.04757646527577291,
+      0.047208266591618045,
+      0.04840001616554492,
+      0.047718076108980476,
+      0.047563690033428425,
+      0.046976982522847106,
+      0.047722228829389125,
+      0.04776045872066888,
+      0.048311729799649795
+    ]
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T19:08:14.784188+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "preprocessing-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "transformed.csv",
+    "partitions.csv",
+    "result.json",
+    "graphs/dimensions.png",
+    "graphs/distribution.png"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (6 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:08:40.9181228+00:00",
+    "end_time": "2026-12-05T19:08:41.8134416+00:00",
+    "elapsed_milliseconds": 895.31,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "12469931-c2af-4bb6-b11f-7bd0887fe82e",
+    "uploaded_blob_id": "e6d80041-ac75-4610-9a18-2d21d0cf9926",
+    "filename": "f1bfca25-7f5f-4821-a2a5-3bed3dc6ae96.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1197,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:08:41.8531303+00:00",
+    "end_time": "2026-12-05T19:08:42.6697957+00:00",
+    "elapsed_milliseconds": 816.65,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "12469931-c2af-4bb6-b11f-7bd0887fe82e",
+    "uploaded_blob_id": "07529c80-0072-43f1-b2b8-9f389fe2d65e",
+    "filename": "2572fc92-b8d0-43c9-a091-e3af45c42156.csv",
+    "source_path": "transformed.csv",
+    "source_format": "csv",
+    "size_bytes": 75678,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:08:42.7050118+00:00",
+    "end_time": "2026-12-05T19:08:43.6414744+00:00",
+    "elapsed_milliseconds": 936.45,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "12469931-c2af-4bb6-b11f-7bd0887fe82e",
+    "uploaded_blob_id": "3c582080-7dbb-42ac-ab85-a9e82f08c138",
+    "filename": "f5eea225-a79f-461d-b862-96ee3a9a39b5.csv",
+    "source_path": "partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 4499,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:08:43.6748842+00:00",
+    "end_time": "2026-12-05T19:08:44.4577532+00:00",
+    "elapsed_milliseconds": 782.86,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "12469931-c2af-4bb6-b11f-7bd0887fe82e",
+    "uploaded_blob_id": "19c47eff-4abe-4d9d-9fa3-7a2928e9a878",
+    "filename": "2f25745d-fffd-4264-a4e4-aed26ad16531.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 3071,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:08:44.4965674+00:00",
+    "end_time": "2026-12-05T19:08:45.2885093+00:00",
+    "elapsed_milliseconds": 791.93,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "12469931-c2af-4bb6-b11f-7bd0887fe82e",
+    "uploaded_blob_id": "9a7ccdec-8ec2-4930-9739-55cef72b1c09",
+    "filename": "0044af49-a8c7-42b6-bcce-98b5e3e3e74c.png",
+    "source_path": "graphs/dimensions.png",
+    "source_format": "png",
+    "size_bytes": 20811,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:08:45.3380772+00:00",
+    "end_time": "2026-12-05T19:08:46.8276978+00:00",
+    "elapsed_milliseconds": 1489.6,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "12469931-c2af-4bb6-b11f-7bd0887fe82e",
+    "uploaded_blob_id": "f9f97e8d-fe35-41db-bca9-7d80bc2910e6",
+    "filename": "4f231bb8-67de-4d0e-ba1c-f375e278733f.png",
+    "source_path": "graphs/distribution.png",
+    "source_format": "png",
+    "size_bytes": 25146,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 6. Preprocessing / StandardScaler with Test
+
+SDK step: `PipelineSteps.preprocessing(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T19:08:46.8725005+00:00",
+  "end_time": "2026-12-05T19:08:46.9309347+00:00",
+  "elapsed_milliseconds": 58.43,
+  "status": "published",
+  "job_id": "8704302c-da57-4d01-9b5d-d3eaa266f932",
+  "topic": "pm.topic.ml.preprocessing",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "8704302c-da57-4d01-9b5d-d3eaa266f932",
+    "json": {
+      "job_id": "8704302c-da57-4d01-9b5d-d3eaa266f932",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "209110aa-f872-4f80-af9d-cee6de99bd4f",
+        "input_encryption_key": "[redacted]",
+        "preprocessor_type": "StandardScaler",
+        "preprocessor_params": {},
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-6faef538387d4c038b60546e243a48c7-04-Preprocessing-Test.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "preprocessing"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "keep_other_columns": true,
+      "generate_graphs": true
+    },
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (2 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:08:46.9688283+00:00",
+    "end_time": "2026-12-05T19:08:47.0167357+00:00",
+    "elapsed_milliseconds": 47.91,
+    "job_id": "8704302c-da57-4d01-9b5d-d3eaa266f932",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:09:17.1145983+00:00",
+    "end_time": "2026-12-05T19:09:17.7119921+00:00",
+    "elapsed_milliseconds": 597.39,
+    "job_id": "8704302c-da57-4d01-9b5d-d3eaa266f932",
+    "status": "completed",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 42 entries (preview)</summary>
+
+Showing 2 of 42 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:09:14.8426598+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:09:15.6213691+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "8704302c-da57-4d01-9b5d-d3eaa266f932",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "8704302c-da57-4d01-9b5d-d3eaa266f932",
+  "execution": {
+    "executionName": "spmrgmlcae1caj2-nxpgv",
+    "jobName": "spmrgmlcae1caj2",
+    "container": {
+      "hostname": "worker-0035",
+      "replicaName": "worker-0035",
+      "processId": 1
+    }
+  },
+  "preprocessor_type": "StandardScaler",
+  "operation_kind": "transformer",
+  "stats": {
+    "row_count": 89,
+    "column_count": 13,
+    "feature_count": 10,
+    "training_row_count": 89,
+    "test_row_count": 0,
+    "output_feature_count": 10,
+    "output_column_count": 13,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "retained_columns": [
+      "row_index",
+      "partition",
+      "target"
+    ],
+    "target_column": "target",
+    "file_format": "csv",
+    "task_type": "preprocessing",
+    "sparse_output": false,
+    "cross_fitted_training": false
+  },
+  "effective_params": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "learned": {
+    "n_features_in": 10,
+    "n_samples_seen": 89,
+    "mean": [
+      -0.005718630172687523,
+      -0.0007293672359878027,
+      -0.006884128024990496,
+      -0.004677798067585558,
+      0.002203315431486213,
+      0.003196867832367613,
+      0.0039226784814072385,
+      -0.0014935207586196304,
+      -0.004823246132866442,
+      -0.007500290244816013
+    ],
+    "var": [
+      0.0027041125777464356,
+      0.002257507191253376,
+      0.002337255642070839,
+      0.0019172728117390968,
+      0.0021985706505383102,
+      0.002250197407819533,
+      0.002463728317730986,
+      0.0022002842309528444,
+      0.002159470041832987,
+      0.0019080995890122761
+    ],
+    "scale": [
+      0.052001082467064426,
+      0.047513231749201995,
+      0.04834517185894408,
+      0.04378667390587114,
+      0.04688891820609972,
+      0.04743624571801117,
+      0.04963595791088338,
+      0.046907187412515414,
+      0.04647009836263516,
+      0.04368179928771566
+    ]
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T19:09:15.270188+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "preprocessing-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "transformed.csv",
+    "partitions.csv",
+    "result.json",
+    "graphs/dimensions.png",
+    "graphs/distribution.png"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (6 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:11:22.9950887+00:00",
+    "end_time": "2026-12-05T19:11:23.8179322+00:00",
+    "elapsed_milliseconds": 822.83,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1b2f85f4-d76d-4109-9a60-469716fbdec8",
+    "uploaded_blob_id": "cfb78969-5a80-405d-bc26-599362d1c7f1",
+    "filename": "f3b6473e-07df-4ead-ab0d-a407c70db329.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1201,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:11:23.8727145+00:00",
+    "end_time": "2026-12-05T19:11:24.7361348+00:00",
+    "elapsed_milliseconds": 863.41,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1b2f85f4-d76d-4109-9a60-469716fbdec8",
+    "uploaded_blob_id": "dfad1a87-a4ab-423a-910c-d6be4255a701",
+    "filename": "cc14b51a-5ede-41be-bdde-fb10645d9be0.csv",
+    "source_path": "transformed.csv",
+    "source_format": "csv",
+    "size_bytes": 19106,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:11:24.7740915+00:00",
+    "end_time": "2026-12-05T19:11:25.639064+00:00",
+    "elapsed_milliseconds": 864.96,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1b2f85f4-d76d-4109-9a60-469716fbdec8",
+    "uploaded_blob_id": "3d8274f9-3f59-44dc-9a85-4901bfce77c9",
+    "filename": "d20a2d93-73bd-48b5-83e0-3acf3feb9b90.csv",
+    "source_path": "partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 1078,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:11:25.679702+00:00",
+    "end_time": "2026-12-05T19:11:26.4533563+00:00",
+    "elapsed_milliseconds": 773.64,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1b2f85f4-d76d-4109-9a60-469716fbdec8",
+    "uploaded_blob_id": "a10c6765-3b07-41c1-98fb-b7ef6c339504",
+    "filename": "a4928731-fa87-40eb-846b-9b1e391eed80.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 3063,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:11:26.4821617+00:00",
+    "end_time": "2026-12-05T19:11:29.1225963+00:00",
+    "elapsed_milliseconds": 2640.4,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1b2f85f4-d76d-4109-9a60-469716fbdec8",
+    "uploaded_blob_id": "1e6ca4d7-727f-4eb8-b69a-81bf85b77318",
+    "filename": "bcbd5a10-2f71-467b-b0e9-815497d60c5e.png",
+    "source_path": "graphs/dimensions.png",
+    "source_format": "png",
+    "size_bytes": 20811,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:11:29.1593979+00:00",
+    "end_time": "2026-12-05T19:11:29.9318708+00:00",
+    "elapsed_milliseconds": 772.46,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1b2f85f4-d76d-4109-9a60-469716fbdec8",
+    "uploaded_blob_id": "ea88a15d-a90a-453e-bf40-5e1e4b05315d",
+    "filename": "b1dbffb5-1883-4a9b-ad8a-a3ce6e076847.png",
+    "source_path": "graphs/distribution.png",
+    "source_format": "png",
+    "size_bytes": 22673,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 7. Svm / NuSVR with Both
+
+SDK step: `PipelineSteps.svm(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T19:11:29.9737311+00:00",
+  "end_time": "2026-12-05T19:11:30.0710453+00:00",
+  "elapsed_milliseconds": 97.31,
+  "status": "published",
+  "job_id": "b60b10bb-4880-4fd1-9c31-4d104efbe7f2",
+  "topic": "pm.topic.ml.svm",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "b60b10bb-4880-4fd1-9c31-4d104efbe7f2",
+    "json": {
+      "job_id": "b60b10bb-4880-4fd1-9c31-4d104efbe7f2",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "train_blob_id": "07529c80-0072-43f1-b2b8-9f389fe2d65e",
+        "train_encryption_key": "[redacted]",
+        "test_blob_id": "dfad1a87-a4ab-423a-910c-d6be4255a701",
+        "test_encryption_key": "[redacted]",
+        "classifier_type": "NuSVR",
+        "classifier_params": {},
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-6faef538387d4c038b60546e243a48c7-05-Svm-Both.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "svm"
+        ],
+        "encryption_key": "[redacted]",
+        "artifact_contract_version": "2.0"
+      },
+      "target_column": "target",
+      "evaluation": null,
+      "generate_graphs": true
+    },
+    "topic": "pm.topic.ml.svm",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:11:30.1286629+00:00",
+    "end_time": "2026-12-05T19:11:30.2171562+00:00",
+    "elapsed_milliseconds": 88.49,
+    "job_id": "b60b10bb-4880-4fd1-9c31-4d104efbe7f2",
+    "status": "processing",
+    "topic": "pm.topic.ml.svm",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:12:00.3942331+00:00",
+    "end_time": "2026-12-05T19:12:00.4376203+00:00",
+    "elapsed_milliseconds": 43.39,
+    "job_id": "b60b10bb-4880-4fd1-9c31-4d104efbe7f2",
+    "status": "processing",
+    "topic": "pm.topic.ml.svm",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T19:12:30.6040782+00:00",
+    "end_time": "2026-12-05T19:12:31.4642451+00:00",
+    "elapsed_milliseconds": 860.16,
+    "job_id": "b60b10bb-4880-4fd1-9c31-4d104efbe7f2",
+    "status": "completed",
+    "topic": "pm.topic.ml.svm",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 48 entries (preview)</summary>
+
+Showing 2 of 48 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:12:09.470143+00:00",
+    "log": "{\"status\":\"stage_started\",\"stage\":\"checking delivery count\",\"jobId\":null}"
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T19:12:10.366971+00:00",
+    "log": "9463860473036764,-0.918819815704392],[-1.0924699444360375,1.0613698809069274,-0.5563520889161814,-0.022732416879196,-0.9727947520742442,-0.5768819860409099,-1.3730483545234515,0.5873180451270216,0.3764706291609309,0.1957622975040286],[-0.0718379055482164,-0.9421786108585558,-1.4467612040183775,0.0007415592067668,-0.050073321271433,0.0814951532631451,0.2727447495403119,-0.0622103255318783,-0.4503386512379543,-0.5758714731787246],[1.4198550743647531,1.0613698809069274,-0.9216481361375952,0.2141413418064368,0.0652668575789164,0.1407490958005099,0.8997135510884121,-0.835458385840095,-1.2706586621230929,-0.4901343875473066],[0.0851824081268323,-0.9421786108585558,1.224466141288207,-1.1850498994387293,0.5266275729803209,1.1283148047565947,-0.9028217533623768,1.0589993619150335,-0.1138509408632448,-0.6616085588101404],[-1.877571512811286,1.0613698809069274,-0.5106900830135046,0.0007415592067668,-0.7709494390861282,-0.5373793576826666,0.3511158497338236,-0.835458385840095,-1.5357644078465602,-0.4043973019158887],[-0.2288582192232652,-0.9421786108585558,-1.3554371922130242,-1.5641901798574764,-0.4825989919602502,-0.260860959174962,0.1160025491532863,-0.835458385840095,-0.7753747095295778,-1.004556901335808],[0.2422027218018811,-0.9421786108585558,0.5167050497967197,1.2811402548047848,2.631585836999232,1.9447024574936267,1.3699401522494867,-0.0622103255318783,1.1799948836575411,-0.4901343875473066],[0.4777331923144564,1.0613698809069274,-0.4421970741594895,0.9966072113385572,-1.318815288625297,-1.2681779823101682,0.1160025491532863,-0.835458385840095,-0.5688632502979071,-0.3186602162844728],[-0.6214090034108893,1.0613698809069274,-1.218451174504994,0.4986743852726621,-0.1365784554091973,-0.4781254151452997,1.1348268516689497,-0.835458385840095,-0.1331278885364414,-1.090293986967226],[-1.4065105717861377,1.0613698809069274,2.000720241633711,2.134739385203463,-0.050073321271433,-0.0830991315628654,-0.1191107514272488,-0.0622103255318783,0.4495703416246371,1.481818581975283],[0.7917738196645561,1.0613698809069274,0.0829159937212886,0.6409409070057748,0.1517719917166786,0.3843486373430112,-0.5109662523948139,0.7110377347763364,0.2848574124962351,1.2246073250810314],[-0.0718379055482164,-0.9421786108585558,-1.401099198115701,0.2141413418064368,0.5842976624054957,0.805710006497609,-0.2758529518142744,0.7110377347763364,0.2213007434351011,-1.1760310725986418],[-0.6214090034108893,1.0613698809069274,-0.533521085964843,-0.3549247451260137,0.2959472152796177,0.2855920664474031,0.586229150314361,-0.0622103255318783,-0.2537519571449603,-0.4901343875473066],[0.1636925649643567,1.0613698809069274,0.608029061602071,0.8543406896054447,-0.050073321271433,0.7925424637115273,-1.3730483545234515,1.484285795084553,-0.5205754506808894,0.2814993831354445],[0.6347535059895052,-0.9421786108585558,-0.7390001125268884,-0.4971912668591284,-0.9727947520742442,-1.689539351464766,2.2320222543781263,-1.6087064461483138,-0.858971769736113,-1.1760310725986418],[-1.0139597875985134,-0.9421786108585558,-1.583747221726408,-1.706456701590589,1.7665344956215976,0.601613093313351,3.721073158054866,-0.835458385840095,-0.1138509408632448,0.0242881262411927],[-1.0924699444360375,-0.9421786108585558,-1.2412821774563323,-0.9239908320584664,-0.9439597073616568,-0.8929030129068576,0.0376314489597724,-0.835458385840095,-0.2745557917625665,0.2814993831354445],[-0.0718379055482164,-0.9421786108585558,0.6765220704560861,2.5615389504028028,0.5266275729803209,0.5686942363481475,-0.1974818516207627,-0.0622103255318783,0.5339308453033792,1.2246073250810314],[-0.3073683760607896,-0.9421786108585558,-0.533521085964843,-0.8528575711919112,-0.3384237683973111,0.1144140102283485,-0.3542240520077883,-0.0622103255318783,-0.8307243612644967,-0.8330827300729742],[-2.034591826486337,-0.9421786108585558,0.5623670556993944,-0.3549247451260137,0.7861429753936116,0.5423591507759862,1.2131979518624634,-0.835458385840095,-0.1331278885364414,-0.061448959390221]],\"n_support\":[179],\"dual_coef\":[[1.0,-1.0,-1.0,1.0,1.0,-1.0,-0.8959605460174674,1.0,-1.0,-1.0,1.0,-1.0,-1.0,-1.0,1.0,1.0,1.0,1.0,-1.0,1.0,1.0,1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,1.0,-1.0,1.0,1.0,-1.0,1.0,1.0,-1.0,1.0,-1.0,-1.0,1.0,-1.0,-1.0,-1.0,1.0,1.0,1.0,1.0,1.0,-1.0,1.0,1.0,1.0,1.0,-1.0,-1.0,1.0,-1.0,-1.0,-1.0,-1.0,-1.0,1.0,-1.0,-1.0,1.0,1.0,1.0,1.0,1.0,1.0,-1.0,1.0,1.0,-1.0,-1.0,1.0,1.0,-1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,1.0,0.29607898762124746,-0.5755219454959132,-1.0,-1.0,1.0,1.0,-1.0,-1.0,-1.0,1.0,-1.0,1.0,1.0,1.0,-1.0,1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,-1.0,1.0,1.0,1.0,-1.0,1.0,-1.0,-1.0,0.9539210123787525,1.0,-1.0,1.0,-1.0,1.0,-1.0,-1.0,1.0,1.0,1.0,1.0,-1.0,-1.0,-1.0,-1.0,1.0,1.0,-1.0,1.0,1.0,1.0,-1.0,1.0,1.0,-1.0,-1.0,-1.0,-1.0,-1.0,1.0,-0.35472149031422046,-1.0,-1.0,1.0,1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-0.42379601817239887,-1.0,-1.0,-1.0,-1.0,1.0,1.0,-1.0,1.0,1.0,-1.0,-1.0,1.0,-1.0,-1.0,-1.0,1.0,-1.0,1.0]],\"fit_status\":0,\"shape_fit\":[353,10],\"gamma\":0.10000000000000002},\"warnings\":[],\"runtime\":{\"captured_at_utc\":\"2026-12-05T19:12:09.962999+00:00\",\"python\":{\"version\":\"3.12.16\",\"implementation\":\"CPython\"},\"packages\":{\"scikit-learn\":\"1.9.1\",\"numpy\":\"2.5.4\",\"pandas\":\"3.0.6\",\"scipy\":\"1.18.1\",\"pydantic\":\"2.14.1\",\"joblib\":\"1.6.0\",\"matplotlib\":\"3.11.2\",\"azure-servicebus\":\"7.14.3\",\"parallelmodel\":\"1.0.0\"},\"environment\":{\"os\":\"Linux\",\"os_release\":\"6.6.159.1-2.azl3\",\"architecture\":\"x86_64\",\"region\":\"uk1\"}},\"artifact_format\":\"zip\",\"artifact_archive\":\"svm-output.zip\",\"artifact_files\":[\"model/model.joblib\",\"predictions/predictions.csv\",\"graphs/predictions.png\",\"graphs/actual_vs_predicted.png\",\"result.json\"]},\"elapsed_seconds\":0.882,\"upload_status_code\":200,\"upload_response\":{\"id\":\"b15ce1dc-2ecc-4ab7-9b1e-db8fb57eecea\",\"model_id\":\"3b43bdba-aae1-462a-adb6-7e4f5516b5d2\",\"application_id\":\"spmrgmlcae1caj3\",\"name\":\"pipeline-6faef538387d4c038b60546e243a48c7-05-Svm-Both.zip\",\"description\":\"\",\"blob_name\":\"3b43bdbaaae1462aadb67e4f5516b5d2/bb714b9c70bd44b986459d870e32f855.zip\",\"container_name\":\"models\",\"storage_account_name\":\"storage-0002\",\"blob_version_id\":\"2026-12-05T19:12:10.2972929Z\",\"file_size_bytes\":84181,\"record_status\":\"Available\",\"record_type\":\"Generic\",\"extension_type\":\"Unknown\",\"access_tier\":\"Hot\",\"is_encrypted\":true,\"encryption_algorithm_name\":\"CustomerProvidedAes256\",\"created_by\":\"spmrgmlcae1caj3\",\"created_at\":\"2026-12-05T19:12:10.3112225+00:00\",\"modified_by\":\"spmrgmlcae1caj3\",\"modified_at\":\"2026-12-05T19:12:10.3112225+00:00\",\"is_deleted\":false,\"deleted_by\":\"\",\"deleted_at\":null,\"last_access_by\":\"spmrgmlcae1caj3\",\"last_access_at\":\"2026-12-05T19:12:10.3112225+00:00\",\"tags\":[\"pipeline\",\"svm\"]}}"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "schema_version": "2.0",
+  "job_id": "b60b10bb-4880-4fd1-9c31-4d104efbe7f2",
+  "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+  "status": "succeeded",
+  "worker": {
+    "name": "svm",
+    "task_family": "regression",
+    "algorithm": "NuSVR"
+  },
+  "input": {
+    "mode": "prepared_train_test",
+    "partitions": {
+      "train": {
+        "blob_id": "07529c80-0072-43f1-b2b8-9f389fe2d65e",
+        "row_count": 353
+      },
+      "test": {
+        "blob_id": "dfad1a87-a4ab-423a-910c-d6be4255a701",
+        "row_count": 89
+      }
+    },
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [
+      "target"
+    ]
+  },
+  "training": {
+    "effective_params": {
+      "C": 1,
+      "cache_size": 200,
+      "coef0": 0,
+      "degree": 3,
+      "gamma": "scale",
+      "kernel": "rbf",
+      "max_iter": -1,
+      "nu": 0.5,
+      "shrinking": true,
+      "tol": 0.001,
+      "verbose": false
+    },
+    "metrics": {}
+  },
+  "evaluation": {
+    "partition": "test",
+    "metrics": {
+      "mae": 57.810767139625895,
+      "mse": 4419.229150418521,
+      "r2": 0.16589230354607432
+    }
+  },
+  "artifact_files": [
+    "model/model.joblib",
+    "predictions/predictions.csv",
+    "graphs/predictions.png",
+    "graphs/actual_vs_predicted.png",
+    "result.json"
+  ],
+  "extras": {
+    "algorithm": {
+      "learned": {
+        "intercept": [
+          153.70790756821935
+        ],
+        "n_iter": 155,
+        "n_features_in": 10,
+        "support": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          10,
+          12,
+          13,
+          17,
+          18,
+          19,
+          20,
+          28,
+          29,
+          30,
+          34,
+          36,
+          39,
+          41,
+          43,
+          45,
+          47,
+          48,
+          49,
+          50,
+          51,
+          53,
+          54,
+          55,
+          56,
+          60,
+          62,
+          64,
+          65,
+          67,
+          69,
+          70,
+          71,
+          72,
+          75,
+          76,
+          78,
+          80,
+          81,
+          84,
+          85,
+          86,
+          87,
+          89,
+          91,
+          92,
+          98,
+          99,
+          100,
+          102,
+          104,
+          105,
+          106,
+          116,
+          118,
+          121,
+          125,
+          126,
+          128,
+          131,
+          132,
+          135,
+          136,
+          143,
+          144,
+          145,
+          147,
+          149,
+          152,
+          153,
+          156,
+          159,
+          160,
+          162,
+          163,
+          169,
+          172,
+          173,
+          177,
+          178,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          193,
+          194,
+          195,
+          199,
+          205,
+          206,
+          207,
+          211,
+          212,
+          214,
+          216,
+          219,
+          220,
+          221,
+          223,
+          224,
+          227,
+          228,
+          229,
+          232,
+          235,
+          238,
+          239,
+          241,
+          242,
+          243,
+          245,
+          246,
+          247,
+          248,
+          252,
+          253,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          262,
+          263,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          274,
+          277,
+          278,
+          280,
+          281,
+          283,
+          287,
+          288,
+          290,
+          292,
+          293,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          306,
+          309,
+          311,
+          314,
+          319,
+          322,
+          323,
+          325,
+          326,
+          328,
+          332,
+          335,
+          337,
+          338,
+          339,
+          341,
+          342,
+          344,
+          345,
+          347,
+          351,
+          352
+        ],
+        "support_vectors": [
+          [
+            0.0851824081268323,
+            -0.9421786108585558,
+            1.0189871147261615,
+            1.99247286347035,
+            -0.3095887236847238,
+            -0.3266986731053667,
+            -0.1191107514272488,
+            -0.0622103255318783,
+            0.3312366034327366,
+            -0.3186602162844728
+          ],
+          [
+            -0.542898846573365,
+            -0.9421786108585558,
+            -1.4239302010670394,
+            -1.706456701590589,
+            -0.7997844837987178,
+            -1.1101674688771954,
+            1.291569052055975,
+            -1.6087064461483138,
+            -0.8028586745289871,
+            -0.918819815704392
+          ],
+          [
+            0.0066722512893079,
+            -0.9421786108585558,
+            -0.8759861302349186,
+            -2.1097822907039645,
+            -0.5979391708106018,
+            -0.6163846143991532,
+            0.9780846512819238,
+            -1.059700323329478,
+            -1.456175425869105,
+            -2.719298613964149
+          ],
+          [
+            0.3207128786394054,
+            -0.9421786108585558,
+            0.4025500350400279,
+            0.4275411244061068,
+            -0.2807536789721364,
+            -0.260860959174962,
+            -0.1191107514272488,
+            -0.0622103255318783,
+            0.2533653692677433,
+            0.7959218969239458
+          ],
+          [
+            0.1636925649643567,
+            1.0613698809069274,
+            1.4299451678502522,
+            1.2100069939382274,
+            0.382452349417382,
+            -0.4715416437522599,
+            -0.9811928535558886,
+            0.7110377347763364,
+            2.1373529978036245,
+            1.481818581975283
+          ],
+          [
+            1.1843246038521802,
+            -0.9421786108585558,
+            -1.4924232099210546,
+            -1.4453976342103263,
+            0.0075967681537417,
+            -0.004093874846379,
+            0.9780846512819238,
+            -0.7967959828246842,
+            -1.0379992639683744,
+            -0.061448959390221
+          ],
+          [
+            0.0066722512893079,
+            1.0613698809069274,
+            -1.2641131804076708,
+            -0.9239908320584664,
+            -2.0108563617274045,
+            -0.971908269623344,
+            -2.078388256265065,
+            0.7110377347763364,
+            -1.306349644448715,
+            -1.5189794151243114
+          ],
+          [
+            0.6347535059895052,
+            -0.9421786108585558,
+            2.183368265244418,
+            1.5656732982710102,
+            -0.2230835895469594,
+            -0.2213583308167188,
+            -1.216306154136426,
+            0.7110377347763364,
+            1.1702609793869192,
+            0.71018481129253
+          ],
+          [
+            0.5562433491519808,
+            1.0613698809069274,
+            -0.7846621184295651,
+            0.6409409070057748,
+            -0.2230835895469594,
+            0.0485762962979438,
+            -0.1974818516207627,
+            -0.0622103255318783,
+            -0.3386850434278571,
+            -1.090293986967226
+          ],
+          [
+            0.8702839765020804,
+            1.0613698809069274,
+            -0.967310142040272,
+            1.2811402548047848,
+            -0.0789083659840204,
+            0.3580135517708497,
+            -0.2758529518142744,
+            -0.0622103255318783,
+            -0.7482724662662706,
+            0.1957622975040286
+          ],
+          [
+            0.4777331923144564,
+            -0.9421786108585558,
+            0.3797190320886874,
+            -0.2837914842594585,
+            1.7665344956215976,
+            0.8320450920697705,
+            1.3699401522494867,
+            -0.0622103255318783,
+            1.3574954909453911,
+            0.9673960681867816
+          ],
+          [
+            0.3207128786394054,
+            -0.9421786108585558,
+            0.5167050497967197,
+            1.1865330178522648,
+            -1.261145199200122,
+            -0.9126543270859792,
+            -0.2758529518142744,
+            -0.7194711767938625,
+            -1.1017467938975585,
+            -0.5758714731787246
+          ],
+          [
+            -1.642041042298713,
+            1.0613698809069274,
+            -0.2367180475974442,
+            0.2852746026729921,
+            -0.7709494390861282,
+            -0.4386227867870586,
+            -0.2758529518142744,
+            -0.0622103255318783,
+            -0.7215519447390681,
+            0.1957622975040286
+          ],
+          [
+            -1.5635308854611865,
+            -0.9421786108585558,
+            -0.1225630328407524,
+            -0.8528575711919112,
+            -1.3764853780504738,
+            -1.6368691803204412,
+            1.1348268516689497,
+            -1.6087064461483138,
+            -1.1017467938975585,
+            -0.7473456444415583
+          ],
+          [
+            0.2422027218018811,
+            -0.9421786108585558,
+            0.2883950202833361,
+            -0.7105910494587964,
+            0.8726481095313738,
+            0.6937858928159193,
+            -0.0407396512337371,
+            -0.0622103255318783,
+            0.9181337726909496,
+            -1.4332423294928935
+          ],
+          [
+            0.1636925649643567,
+            1.0613698809069274,
+            0.3568880291373512,
+            0.7832074287388895,
+            0.382452349417382,
+            0.23950566669612,
+            0.4294869499273354,
+            -0.0622103255318783,
+            0.3159677339886202,
+            -0.4043973019158887
+          ],
+          [
+            1.4198550743647531,
+            1.0613698809069274,
+            -0.1682250387434291,
+            1.2811402548047848,
+            -0.8862896179364799,
+            -1.998976606937672,
+            1.1348268516689497,
+            -1.6087064461483138,
+            1.218739639871987,
+            1.0531331538181974
+          ],
+          [
+            0.7132636628270317,
+            1.0613698809069274,
+            -0.2367180475974442,
+            1.2100069939382274,
+            -0.7421143943735407,
+            -0.1423530741002324,
+            -1.6081616551039888,
+            1.484285795084553,
+            0.2050775696507278,
+            -0.4901343875473066
+          ],
+          [
+            1.341344917527229,
+            1.0613698809069274,
+            -0.0769010269380778,
+            1.3522735156713424,
+            1.9107097191845368,
+            2.3068098841108577,
+            0.5078580501208493,
+            0.3630761076376388,
+            -0.7753747095295778,
+            0.0242881262411927
+          ],
+          [
+            0.399223035476932,
+            1.0613698809069274,
+            0.9276631029208102,
+            0.593281622225182,
+            -1.2899802439127095,
+            -1.1562538686284805,
+            -1.529790554910477,
+            0.556388122714693,
+            0.9293945639059876,
+            0.7959218969239458
+          ],
+          [
+            1.576875388039804,
+            -0.9421786108585558,
+            1.7724102121203278,
+            1.2811402548047848,
+            0.3247822599922071,
+            0.292175837840443,
+            0.3511158497338236,
+            -0.0622103255318783,
+            0.1044938921876122,
+            1.7390298388695349
+          ],
+          [
+            0.4777331923144564,
+            -0.9421786108585558,
+            2.2975232800011103,
+            1.2811402548047848,
+            0.2959472152796177,
+            -0.6756385569365179,
+            -0.5109662523948139,
+            0.4249359524622961,
+            2.052419911520728,
+            0.4529735543982782
+          ],
+          [
+            0.0066722512893079,
+            1.0613698809069274,
+            -0.1682250387434291,
+            -0.4260580059925711,
+            -0.1942485448343721,
+            0.1209977816213883,
+            -0.824450653168863,
+            0.7110377347763364,
+            0.2848574124962351,
+            1.9962410957637844
+          ],
+          [
+            -0.1503480623857408,
+            1.0613698809069274,
+            -0.0084080180840627,
+            -1.7775899624571465,
+            -0.2230835895469594,
+            -0.3332824444984086,
+            1.0564557514754376,
+            -0.835458385840095,
+            -0.8876008999438295,
+            -1.861927757649979
+          ],
+          [
+            1.576875388039804,
+            -0.9421786108585558,
+            2.388847291806464,
+            0.5698076461392194,
+            0.5266275729803209,
+            0.5423591507759862,
+            0.4294869499273354,
+            -0.0622103255318783,
+            -0.0382700371148721,
+            -0.1471860450216389
+          ],
+          [
+            -1.877571512811286,
+            1.0613698809069274,
+            -0.898817133186257,
+            -0.7105910494587964,
+            -1.6936708698889391,
+            -1.445939809922265,
+            -0.1191107514272488,
+            -0.835458385840095,
+            -1.2357311232696775,
+            -0.918819815704392
+          ],
+          [
+            0.0066722512893079,
+            1.0613698809069274,
+            1.224466141288207,
+            -0.0703917016597884,
+            1.305173780220193,
+            1.3455792607269366,
+            -1.216306154136426,
+            2.257533855392769,
+            1.4189526904579608,
+            2.5964006951837044
+          ],
+          [
+            -1.642041042298713,
+            -0.9421786108585558,
+            -1.0129721479429488,
+            -0.9239908320584664,
+            -0.5979391708106018,
+            -0.4715416437522599,
+            0.3511158497338236,
+            -0.835458385840095,
+            -0.858971769736113,
+            -0.4901343875473066
+          ],
+          [
+            -0.6214090034108893,
+            -0.9421786108585558,
+            0.973325108823485,
+            -0.9951240929250238,
+            0.7284728859684367,
+            1.220487604259165,
+            -1.686532755297503,
+            2.7214826915776995,
+            0.9181337726909496,
+            2.682137780815122
+          ],
+          [
+            0.6347535059895052,
+            -0.9421786108585558,
+            0.0829159937212886,
+            0.2141413418064368,
+            1.6511943167712455,
+            1.6550165161998422,
+            -0.9028217533623768,
+            2.257533855392769,
+            1.3574954909453911,
+            0.3672364687668624
+          ],
+          [
+            0.7917738196645561,
+            1.0613698809069274,
+            -0.2367180475974442,
+            0.0242155352927293,
+            0.036431812866327,
+            0.805710006497609,
+            -1.137935053942914,
+            1.0435344007088694,
+            -0.5688632502979071,
+            2.16771526702662
+          ],
+          [
+            -0.935449630760989,
+            -0.9421786108585558,
+            2.685650330173863,
+            1.2811402548047848,
+            -0.6844443049483662,
+            -0.6690547855434781,
+            0.2727447495403119,
+            -0.835458385840095,
+            -0.3604431823857202,
+            -1.090293986967226
+          ],
+          [
+            -0.7784293170859381,
+            1.0613698809069274,
+            -0.0540700239867373,
+            1.4234067765378975,
+            0.8438130648187864,
+            1.4245845174434209,
+            -1.3730483545234515,
+            2.257533855392769,
+            0.5339308453033792,
+            1.481818581975283
+          ],
+          [
+            0.4777331923144564,
+            1.0613698809069274,
+            -0.6933381066242117,
+            -0.1415249625263437,
+            -0.3384237683973111,
+            0.3909324087360531,
+            -0.6677084527818373,
+            -0.0622103255318783,
+            -1.5767994944776218,
+            -0.7473456444415583
+          ],
+          [
+            -0.8569394739234646,
+            -0.9421786108585558,
+            0.1742400055266442,
+            -0.9951240929250238,
+            -1.232310154487535,
+            -1.0969999260911136,
+            -0.1974818516207627,
+            -0.835458385840095,
+            -0.3604431823857202,
+            -0.918819815704392
+          ],
+          [
+            0.8702839765020804,
+            1.0613698809069274,
+            -0.8531551272835802,
+            1.0677404722051147,
+            1.6223592720586586,
+            2.4648203975438325,
+            -0.824450653168863,
+            1.484285795084553,
+            -0.4969087030425081,
+            -0.3186602162844728
+          ],
+          [
+            0.2422027218018811,
+            1.0613698809069274,
+            0.0144229848672756,
+            1.138873733071672,
+            0.5842976624054957,
+            0.3777648659499713,
+            0.8997135510884121,
+            -0.835458385840095,
+            0.0521980143415144,
+            1.481818581975283
+          ],
+          [
+            -0.542898846573365,
+            1.0613698809069274,
+            -0.5791830918675197,
+            0.8543406896054447,
+            -1.1169699756371831,
+            -0.985075812409424,
+            -0.4325951522013,
+            -0.835458385840095,
+            -0.0014338895809428,
+            0.3672364687668624
+          ],
+          [
+            -0.935449630760989,
+            -0.9421786108585558,
+            -1.4467612040183775,
+            -0.9951240929250238,
+            -0.7709494390861282,
+            -0.8929030129068576,
+            1.0564557514754376,
+            -0.835458385840095,
+            -1.2011853061523643,
+            -0.3186602162844728
+          ],
+          [
+            0.8702839765020804,
+            -0.9421786108585558,
+            -0.7161691095755521,
+            -1.3031311124772138,
+            1.6800293614838333,
+            1.0888121763983536,
+            1.2131979518624634,
+            -0.2168599375935216,
+            0.9181337726909496,
+            -1.2617681582300595
+          ],
+          [
+            0.3207128786394054,
+            1.0613698809069274,
+            0.0144229848672756,
+            -0.1415249625263437,
+            -0.1077434106966099,
+            0.2460894380891599,
+            -1.0595639537494004,
+            0.7110377347763364,
+            0.4495703416246371,
+            -0.8330827300729742
+          ],
+          [
+            -0.4643886897358406,
+            -0.9421786108585558,
+            -1.1956201715536556,
+            -1.1373906146581363,
+            -1.3764853780504738,
+            -1.189172725593682,
+            0.2727447495403119,
+            -0.835458385840095,
+            -1.5767994944776218,
+            -0.1471860450216389
+          ],
+          [
+            -0.6214090034108893,
+            1.0613698809069274,
+            -0.3737040653054765,
+            -0.6394577885922411,
+            0.0941019022915038,
+            0.0024898965466607,
+            0.8997135510884121,
+            -0.835458385840095,
+            -0.5205754506808894,
+            0.1957622975040286
+          ],
+          [
+            -0.1503480623857408,
+            1.0613698809069274,
+            -0.2823800535001209,
+            0.2141413418064368,
+            -0.4537639472476628,
+            -0.3069473589262472,
+            -0.4325951522013,
+            -0.0622103255318783,
+            0.2050775696507278,
+            1.3960814963438652
+          ],
+          [
+            0.2422027218018811,
+            -0.9421786108585558,
+            0.4482120409427025,
+            1.0677404722051147,
+            0.1806070364292681,
+            -0.5834657574339497,
+            0.8213424508949003,
+            -0.835458385840095,
+            1.1202554319574376,
+            -0.5758714731787246
+          ],
+          [
+            0.4777331923144564,
+            -0.9421786108585558,
+            1.2701281471908836,
+            1.0677404722051147,
+            -0.7132793496609534,
+            -1.0114108979815877,
+            -0.5893373525883256,
+            -0.0622103255318783,
+            1.1202554319574376,
+            -0.1471860450216389
+          ],
+          [
+            1.49836523120228,
+            1.0613698809069274,
+            -0.1910560416947675,
+            0.9966072113385572,
+            1.2763387355076037,
+            -0.0765153601698256,
+            -1.137935053942914,
+            2.257533855392769,
+            2.67596236744482,
+            1.1388702394496155
+          ],
+          [
+            -0.6214090034108893,
+            -0.9421786108585558,
+            1.658255197363636,
+            2.0159468395563147,
+            -0.050073321271433,
+            0.397516180129093,
+            -0.3542240520077883,
+            0.0615093641174342,
+            -0.6436807105740749,
+            0.71018481129253
+          ],
+          [
+            1.4198550743647531,
+            -0.9421786108585558,
+            1.155973132434194,
+            1.4945400374044546,
+            -0.2807536789721364,
+            -0.8073139847973292,
+            -0.6677084527818373,
+            -0.0622103255318783,
+            1.560380593684084,
+            0.71018481129253
+          ],
+          [
+            0.399223035476932,
+            -0.9421786108585558,
+            0.0600849907699523,
+            -0.5683245277256838,
+            0.4977925282677335,
+            0.2329218953030781,
+            1.4483112524430006,
+            -0.835458385840095,
+            -0.5205754506808894,
+            -1.004556901335808
+          ],
+          [
+            2.3619769564150523,
+            1.0613698809069274,
+            0.1057469966726291,
+            0.5698076461392194,
+            -0.5691041260980144,
+            -0.1357693027071904,
+            -0.9811928535558886,
+            0.7110377347763364,
+            0.0165070320158943,
+            1.567555667606699
+          ],
+          [
+            0.4777331923144564,
+            -0.9421786108585558,
+            1.4527761708015905,
+            0.4986743852726621,
+            -0.7132793496609534,
+            -0.2871960447471235,
+            -0.6677084527818373,
+            -0.0622103255318783,
+            -0.427435347071782,
+            -0.2329231306530548
+          ],
+          [
+            1.0273042901771292,
+            -0.9421786108585558,
+            0.5395360527480559,
+            -0.5448505516397213,
+            0.4977925282677335,
+            0.4040999515221328,
+            -1.29467725432994,
+            1.6698653295585248,
+            1.4867082986162254,
+            0.6244477256611121
+          ],
+          [
+            0.3207128786394054,
+            -0.9421786108585558,
+            0.471043043894043,
+            -0.4971912668591284,
+            -0.5114340366728397,
+            -0.5307955862896248,
+            -0.6677084527818373,
+            -0.0622103255318783,
+            0.7541842870347546,
+            0.6244477256611121
+          ],
+          [
+            -1.170980101273562,
+            -0.9421786108585558,
+            1.4756071737529288,
+            -1.5641901798574764,
+            -0.3095887236847238,
+            -0.0106776462394209,
+            0.1160025491532863,
+            -0.4565668362890688,
+            -1.0070798033440371,
+            0.0242881262411927
+          ],
+          [
+            0.2422027218018811,
+            1.0613698809069274,
+            -0.5106900830135046,
+            -0.6394577885922411,
+            0.2382771258544428,
+            0.6147806360994307,
+            -0.4325951522013,
+            0.7110377347763364,
+            -0.1527865579457424,
+            -0.061448959390221
+          ],
+          [
+            -0.0718379055482164,
+            1.0613698809069274,
+            1.4756071737529288,
+            1.99247286347035,
+            1.8530396297593617,
+            1.6023463450555175,
+            -0.4325951522013,
+            1.484285795084553,
+            1.4701034030957474,
+            0.4529735543982782
+          ],
+          [
+            -0.7784293170859381,
+            -0.9421786108585558,
+            -1.2869441833590092,
+            0.0007415592067668,
+            -1.1169699756371831,
+            -1.6237016375343594,
+            1.4483112524430006,
+            -1.6087064461483138,
+            -0.4734328162721811,
+            0.2814993831354445
+          ],
+          [
+            -0.0718379055482164,
+            1.0613698809069274,
+            -0.5563520889161814,
+            1.0677404722051147,
+            0.5842976624054957,
+            0.647699493064634,
+            0.6646002505078749,
+            -0.0622103255318783,
+            -0.4734328162721811,
+            0.71018481129253
+          ],
+          [
+            -1.7990613559737618,
+            -0.9421786108585558,
+            -1.7663952453371148,
+            -0.8528575711919112,
+            0.0652668575789164,
+            -0.3727850728566519,
+            1.5266823526365123,
+            -0.835458385840095,
+            -0.2537519571449603,
+            -1.947664843281397
+          ],
+          [
+            -0.4643886897358406,
+            -0.9421786108585558,
+            0.0600849907699523,
+            1.99247286347035,
+            0.1229369470040912,
+            -0.4188714726079349,
+            1.3699401522494867,
+            -0.835458385840095,
+            0.2373330563514222,
+            0.1957622975040286
+          ],
+          [
+            0.0851824081268323,
+            1.0613698809069274,
+            0.6993530734074266,
+            -0.0469177255738239,
+            3.208286731250988,
+            4.1963522739135,
+            -1.29467725432994,
+            3.873622301436943,
+            0.3005080036764537,
+            1.481818581975283
+          ],
+          [
+            -0.385878532898314,
+            -0.9421786108585558,
+            -0.3280420594027977,
+            2.7038054721359157,
+            -0.1942485448343721,
+            -0.0633478173837459,
+            0.4294869499273354,
+            -0.835458385840095,
+            -0.7753747095295778,
+            -0.6616085588101404
+          ],
+          [
+            -0.6999191602484137,
+            -0.9421786108585558,
+            0.0829159937212886,
+            -0.2126582233929011,
+            0.4112873941299693,
+            0.1605004099796315,
+            1.605053452830026,
+            -0.835458385840095,
+            -0.8876008999438295,
+            -0.918819815704392
+          ],
+          [
+            -0.7784293170859381,
+            1.0613698809069274,
+            -0.5791830918675197,
+            -0.3783987212119783,
+            0.036431812866327,
+            -0.0435965032046243,
+            0.194373649346798,
+            -0.3328471466397542,
+            0.2848574124962351,
+            0.7959218969239458
+          ],
+          [
+            -0.6214090034108893,
+            -0.9421786108585558,
+            1.8409032209743428,
+            -0.5448505516397213,
+            0.4689574835551461,
+            0.911050348786257,
+            -0.6677084527818373,
+            0.7110377347763364,
+            0.0344479536127294,
+            1.567555667606699
+          ],
+          [
+            0.9487941333396048,
+            1.0613698809069274,
+            1.2472971442395453,
+            0.6174669309198123,
+            0.6131327071180852,
+            -0.978492041016384,
+            -1.137935053942914,
+            1.484285795084553,
+            2.771774523206648,
+            2.767874866446538
+          ],
+          [
+            -0.2288582192232652,
+            -0.9421786108585558,
+            0.1970710084779805,
+            -1.208523875524694,
+            -0.5114340366728397,
+            -0.8863192415138157,
+            0.6646002505078749,
+            -0.835458385840095,
+            0.3312366034327366,
+            -0.1471860450216389
+          ],
+          [
+            0.9487941333396048,
+            -0.9421786108585558,
+            0.790677085212778,
+            0.925473950472002,
+            0.1517719917166786,
+            -0.4912929579313815,
+            0.194373649346798,
+            -0.2709873018150968,
+            1.3214227868836683,
+            1.1388702394496155
+          ],
+          [
+            0.399223035476932,
+            1.0613698809069274,
+            2.183368265244418,
+            1.4234067765378975,
+            -0.7421143943735407,
+            -0.5439631290757065,
+            -0.5109662523948139,
+            -0.0622103255318783,
+            0.0521980143415144,
+            0.7959218969239458
+          ],
+          [
+            -0.385878532898314,
+            1.0613698809069274,
+            2.6628193272225262,
+            1.99247286347035,
+            0.3536173047047946,
+            0.3843486373430112,
+            -0.4325951522013,
+            0.7110377347763364,
+            0.7045604613413776,
+            0.0242881262411927
+          ],
+          [
+            0.7132636628270317,
+            1.0613698809069274,
+            -0.6705071036728733,
+            0.0718748200733221,
+            1.9683798086097133,
+            1.8459458865980185,
+            0.7429713507013865,
+            -0.0622103255318783,
+            0.4781994718323556,
+            -0.8330827300729742
+          ],
+          [
+            -0.935449630760989,
+            -0.9421786108585558,
+            0.973325108823485,
+            1.2100069939382274,
+            2.689255926424409,
+            2.7084199390863333,
+            -0.5109662523948139,
+            2.257533855392769,
+            1.3122614652171989,
+            0.7959218969239458
+          ],
+          [
+            -1.4065105717861377,
+            -0.9421786108585558,
+            -0.7390001125268884,
+            -0.7105910494587964,
+            0.036431812866327,
+            0.5226078365968645,
+            -0.5109662523948139,
+            -0.0622103255318783,
+            -0.4969087030425081,
+            -1.2617681582300595
+          ],
+          [
+            -1.170980101273562,
+            1.0613698809069274,
+            -1.3554371922130242,
+            0.2141413418064368,
+            -0.1654135001217847,
+            -0.7546438136530043,
+            2.6238777553456893,
+            -1.6087064461483138,
+            -1.843432127145499,
+            0.0242881262411927
+          ],
+          [
+            -1.5635308854611865,
+            1.0613698809069274,
+            -1.6294092276290848,
+            -0.8528575711919112,
+            -1.0592998862120082,
+            -0.3003635875332053,
+            -0.824450653168863,
+            -0.0622103255318783,
+            -2.04459948207173,
+            -0.7473456444415583
+          ],
+          [
+            0.1636925649643567,
+            -0.9421786108585558,
+            0.3112260232346723,
+            0.0718748200733221,
+            0.2094420811418555,
+            0.23950566669612,
+            -0.5893373525883256,
+            0.7110377347763364,
+            0.7904478519645293,
+            2.42492652392087
+          ],
+          [
+            1.0273042901771292,
+            1.0613698809069274,
+            1.8409032209743428,
+            1.7790730808706805,
+            0.7573079306810243,
+            0.4699376654525395,
+            -0.5109662523948139,
+            0.7110377347763364,
+            1.3574954909453911,
+            2.682137780815122
+          ],
+          [
+            -1.642041042298713,
+            1.0613698809069274,
+            1.1331421294828534,
+            -0.8528575711919112,
+            1.1321635119446647,
+            1.1348985761496366,
+            -0.9028217533623768,
+            1.484285795084553,
+            1.2567209526142256,
+            -0.7473456444415583
+          ],
+          [
+            -1.328000414948613,
+            1.0613698809069274,
+            -1.035803150894287,
+            -0.4971912668591284,
+            -1.4918255569008254,
+            -1.1957564969867238,
+            -0.1191107514272488,
+            -0.835458385840095,
+            -1.342804070246542,
+            -1.1760310725986418
+          ],
+          [
+            -1.877571512811286,
+            -0.9421786108585558,
+            0.4025500350400279,
+            -0.5683245277256838,
+            0.1229369470040912,
+            0.4304350370942963,
+            -0.0407396512337371,
+            -0.0622103255318783,
+            -0.5205754506808894,
+            0.0242881262411927
+          ],
+          [
+            0.7917738196645561,
+            1.0613698809069274,
+            -0.3280420594027977,
+            -0.3549247451260137,
+            -0.7421143943735407,
+            -0.4452065581800984,
+            -0.2758529518142744,
+            -0.0622103255318783,
+            -0.5688632502979071,
+            -0.061448959390221
+          ],
+          [
+            1.2628347606897046,
+            1.0613698809069274,
+            1.589762188509621,
+            0.4986743852726621,
+            0.036431812866327,
+            0.3711810945569315,
+            -1.137935053942914,
+            0.7110377347763364,
+            0.6013047317255412,
+            0.8816589825553638
+          ],
+          [
+            0.3207128786394054,
+            -0.9421786108585558,
+            -0.5563520889161814,
+            0.7120741678723321,
+            -0.1365784554091973,
+            -0.0501802745976641,
+            -0.2758529518142744,
+            -0.0622103255318783,
+            0.3005080036764537,
+            0.2814993831354445
+          ],
+          [
+            0.9487941333396048,
+            -0.9421786108585558,
+            -0.4421970741594895,
+            0.4275411244061068,
+            0.5842976624054957,
+            -0.2674447305680019,
+            2.153651154184615,
+            -0.835458385840095,
+            0.3465054728768529,
+            -0.3186602162844728
+          ],
+          [
+            1.6553855448773287,
+            1.0613698809069274,
+            -0.5563520889161814,
+            -0.9005168559725039,
+            0.1517719917166786,
+            1.1283148047565947,
+            -1.4514194547169654,
+            1.6853302907646892,
+            -0.8028586745289871,
+            1.1388702394496155
+          ],
+          [
+            0.2422027218018811,
+            1.0613698809069274,
+            -0.0312390210354031,
+            -0.2603175081734939,
+            0.8438130648187864,
+            1.220487604259165,
+            -0.824450653168863,
+            1.1672540903581845,
+            0.4781994718323556,
+            0.6244477256611121
+          ],
+          [
+            -0.6999191602484137,
+            1.0613698809069274,
+            -0.0084080180840627,
+            -0.1415249625263437,
+            1.3628438696453675,
+            1.05589331943315,
+            -0.9811928535558886,
+            2.257533855392769,
+            1.7291016010415683,
+            0.0242881262411927
+          ],
+          [
+            -1.0924699444360375,
+            -0.9421786108585558,
+            0.0600849907699523,
+            0.2141413418064368,
+            -0.7709494390861282,
+            -0.3727850728566519,
+            -0.3542240520077883,
+            -0.0622103255318783,
+            -0.858971769736113,
+            -0.4901343875473066
+          ],
+          [
+            -0.6214090034108893,
+            -0.9421786108585558,
+            -1.4467612040183775,
+            -2.3466560493895967,
+            -1.030464841499419,
+            -0.8534003845486124,
+            0.0376314489597724,
+            -0.835458385840095,
+            -0.7753747095295778,
+            -0.2329231306530548
+          ],
+          [
+            -0.1503480623857408,
+            1.0613698809069274,
+            -0.7390001125268884,
+            -0.3549247451260137,
+            0.1806070364292681,
+            0.3580135517708497,
+            0.3511158497338236,
+            -0.0622103255318783,
+            -0.6184870759912819,
+            -1.6047165007557274
+          ],
+          [
+            0.0066722512893079,
+            -0.9421786108585558,
+            -0.2138870446461059,
+            -1.3507903972578064,
+            -0.7997844837987178,
+            -0.4978767293244234,
+            0.1160025491532863,
+            -0.835458385840095,
+            -1.3798310786485233,
+            -1.1760310725986418
+          ],
+          [
+            0.4777331923144564,
+            1.0613698809069274,
+            1.2701281471908836,
+            1.2576662787188202,
+            0.5266275729803209,
+            -0.7414762708669225,
+            -1.92164605587804,
+            3.247291372587287,
+            2.767575584109516,
+            1.6532927532381168
+          ],
+          [
+            0.9487941333396048,
+            1.0613698809069274,
+            1.407114164898916,
+            0.1430080809398794,
+            -0.3384237683973111,
+            0.1144140102283485,
+            -1.6081616551039888,
+            1.484285795084553,
+            0.653600609571639,
+            -0.4043973019158887
+          ],
+          [
+            -1.2494902581110887,
+            -0.9421786108585558,
+            -1.7435642423857765,
+            -1.7775899624571465,
+            -0.7709494390861282,
+            -0.7612275850460462,
+            0.7429713507013865,
+            -0.835458385840095,
+            -1.2011853061523643,
+            -2.890772785226984
+          ],
+          [
+            -2.27012229699891,
+            1.0613698809069274,
+            -0.533521085964843,
+            -0.4971912668591284,
+            -1.809011048739291,
+            -1.4064371815640215,
+            -0.3542240520077883,
+            -0.835458385840095,
+            -1.661541719892467,
+            -1.5189794151243114
+          ],
+          [
+            0.4777331923144564,
+            1.0613698809069274,
+            -0.4650280771108279,
+            -0.7817243103253538,
+            -0.2807536789721364,
+            -0.3003635875332053,
+            1.291569052055975,
+            -0.835458385840095,
+            -2.04459948207173,
+            -0.4043973019158887
+          ],
+          [
+            0.8702839765020804,
+            1.0613698809069274,
+            0.2199020114293209,
+            0.7832074287388895,
+            1.1609985566572538,
+            0.9505529771445002,
+            0.1160025491532863,
+            -0.0622103255318783,
+            0.9293945639059876,
+            -0.061448959390221
+          ],
+          [
+            0.2422027218018811,
+            1.0613698809069274,
+            -1.5609162187750696,
+            -0.9951240929250238,
+            -1.0592998862120082,
+            -2.0253116925098333,
+            2.545506655152177,
+            -1.6087064461483138,
+            -0.4503386512379543,
+            -0.8330827300729742
+          ],
+          [
+            1.2628347606897046,
+            1.0613698809069274,
+            0.3112260232346723,
+            0.5698076461392194,
+            -0.8574545732238926,
+            -0.5966333002200315,
+            -0.5893373525883256,
+            -0.0622103255318783,
+            -0.0756787672529561,
+            -0.4901343875473066
+          ],
+          [
+            1.0273042901771292,
+            1.0613698809069274,
+            1.544100182606944,
+            1.3522735156713424,
+            -0.1942485448343721,
+            -0.0304289604185425,
+            -0.9028217533623768,
+            0.7110377347763364,
+            0.6791759658905344,
+            0.3672364687668624
+          ],
+          [
+            -0.4643886897358406,
+            -0.9421786108585558,
+            1.7724102121203278,
+            -0.7817243103253538,
+            1.939544763897124,
+            1.8986160577423417,
+            -1.29467725432994,
+            3.0307819157009863,
+            1.6693621493414643,
+            1.0531331538181974
+          ],
+          [
+            -2.1916121401613857,
+            -0.9421786108585558,
+            -1.4695922069697165,
+            -2.2755227885230416,
+            -1.549495646326,
+            -1.5117775238526694,
+            0.3511158497338236,
+            -0.835458385840095,
+            -1.069682168064916,
+            -0.2329231306530548
+          ],
+          [
+            1.49836523120228,
+            -0.9421786108585558,
+            -0.1453940357920929,
+            -0.1415249625263437,
+            1.8530396297593617,
+            2.1817182276430858,
+            0.2727447495403119,
+            0.7110377347763364,
+            -0.2127168705138964,
+            0.5387106400296962
+          ],
+          [
+            0.6347535059895052,
+            1.0613698809069274,
+            1.155973132434194,
+            1.5656732982710102,
+            1.0456583778069022,
+            -0.2411096449958404,
+            -0.7460795529753512,
+            1.484285795084553,
+            2.4881552732821914,
+            1.8247669245009503
+          ],
+          [
+            -0.0718379055482164,
+            -0.9421786108585558,
+            -0.8531551272835802,
+            0.4275411244061068,
+            -2.270371764140695,
+            -2.413754204699228,
+            0.5078580501208493,
+            -1.6087064461483138,
+            -1.0070798033440371,
+            0.4529735543982782
+          ],
+          [
+            -1.0924699444360375,
+            -0.9421786108585558,
+            3.3705804187140136,
+            -0.9951240929250238,
+            -0.5979391708106018,
+            -0.3991201584288133,
+            -0.9811928535558886,
+            0.7110377347763364,
+            0.5612239494347363,
+            0.1957622975040286
+          ],
+          [
+            -1.877571512811286,
+            1.0613698809069274,
+            -0.6933381066242117,
+            -0.4971912668591284,
+            -1.318815288625297,
+            -1.1233350116632772,
+            0.4294869499273354,
+            -0.835458385840095,
+            -2.04459948207173,
+            -0.7473456444415583
+          ],
+          [
+            0.399223035476932,
+            1.0613698809069274,
+            0.1742400055266442,
+            0.3564078635395494,
+            0.3247822599922071,
+            0.957136748537542,
+            -1.29467725432994,
+            1.484285795084553,
+            0.1720586394778265,
+            -1.3475052438614776
+          ],
+          [
+            0.0066722512893079,
+            -0.9421786108585558,
+            -1.538085215823731,
+            -0.4971912668591284,
+            -0.0212382765588456,
+            -0.004093874846379,
+            0.586229150314361,
+            -0.835458385840095,
+            -0.4969087030425081,
+            0.1100252118726106
+          ],
+          [
+            -0.4643886897358406,
+            -0.9421786108585558,
+            -1.0129721479429488,
+            -2.062123005923372,
+            -1.5783306910385877,
+            -1.2418428967380069,
+            -0.3542240520077883,
+            -0.835458385840095,
+            -1.1017467938975585,
+            -1.004556901335808
+          ],
+          [
+            0.5562433491519808,
+            1.0613698809069274,
+            1.9550582357310349,
+            1.99247286347035,
+            -0.7132793496609534,
+            -0.6558872427573964,
+            -0.9028217533623768,
+            -0.0622103255318783,
+            0.7417783306114093,
+            2.16771526702662
+          ],
+          [
+            0.7132636628270317,
+            1.0613698809069274,
+            2.617157321319848,
+            0.5698076461392194,
+            -1.1169699756371831,
+            -0.2542771877819222,
+            -2.1567593564585774,
+            2.257533855392769,
+            -0.0197565329138824,
+            0.5387106400296962
+          ],
+          [
+            0.7132636628270317,
+            -0.9421786108585558,
+            0.3568880291373512,
+            1.138873733071672,
+            0.2671121705670303,
+            -1.129918783056317,
+            -1.4514194547169654,
+            1.484285795084553,
+            2.698102228138787,
+            0.1100252118726106
+          ],
+          [
+            -0.542898846573365,
+            -0.9421786108585558,
+            1.224466141288207,
+            -0.8528575711919112,
+            -0.8862896179364799,
+            -0.8994867842998975,
+            0.2727447495403119,
+            -0.835458385840095,
+            -0.3604431823857202,
+            0.7959218969239458
+          ],
+          [
+            -0.8569394739234646,
+            1.0613698809069274,
+            1.4756071737529288,
+            -1.208523875524694,
+            3.237121775963577,
+            3.294375593066944,
+            0.0376314489597724,
+            1.4997507562907173,
+            1.0273061892163804,
+            1.3960814963438652
+          ],
+          [
+            0.8702839765020804,
+            -0.9421786108585558,
+            -0.2138870446461059,
+            -1.208523875524694,
+            0.1806070364292681,
+            -0.6427196999713146,
+            3.250846556893792,
+            -1.6087064461483138,
+            -1.7054397195442994,
+            -0.4043973019158887
+          ],
+          [
+            1.49836523120228,
+            1.0613698809069274,
+            -0.3965350682568128,
+            0.4275411244061068,
+            0.9303181989565508,
+            1.2007362900800431,
+            0.8213424508949003,
+            -0.0622103255318783,
+            -1.495492764687703,
+            -0.4043973019158887
+          ],
+          [
+            0.9487941333396048,
+            1.0613698809069274,
+            -0.099732029889414,
+            2.2058726460700204,
+            0.7573079306810243,
+            0.4896889796316612,
+            0.586229150314361,
+            -0.0622103255318783,
+            0.5612239494347363,
+            0.3672364687668624
+          ],
+          [
+            0.7132636628270317,
+            1.0613698809069274,
+            2.3203542829524486,
+            1.5656732982710102,
+            -0.6556092602357787,
+            -0.6953898711156394,
+            -0.4325951522013,
+            -0.0622103255318783,
+            0.5612239494347363,
+            1.481818581975283
+          ],
+          [
+            -0.6214090034108893,
+            1.0613698809069274,
+            -0.1910560416947675,
+            -0.8528575711919112,
+            -0.2230835895469594,
+            -0.2740285019610438,
+            1.291569052055975,
+            -0.835458385840095,
+            -1.7502920235363912,
+            -0.5758714731787246
+          ],
+          [
+            -0.1503480623857408,
+            -0.9421786108585558,
+            1.155973132434194,
+            -0.7817243103253538,
+            -1.0016297967868315,
+            -0.8863192415138157,
+            -1.529790554910477,
+            0.788362540807158,
+            1.0378035369592116,
+            1.1388702394496155
+          ],
+          [
+            1.4198550743647531,
+            1.0613698809069274,
+            -0.5791830918675197,
+            -0.8528575711919112,
+            -1.318815288625297,
+            -1.2418428967380069,
+            -0.0407396512337371,
+            -0.835458385840095,
+            -0.427435347071782,
+            0.1957622975040286
+          ],
+          [
+            0.3207128786394054,
+            -0.9421786108585558,
+            1.5212691796556077,
+            -0.8763315472778738,
+            -0.0789083659840204,
+            -0.2674447305680019,
+            -0.2758529518142744,
+            -0.0312804031195496,
+            0.8727088860947052,
+            0.8816589825553638
+          ],
+          [
+            -0.385878532898314,
+            -0.9421786108585558,
+            -0.2595490505487847,
+            0.0007415592067668,
+            -0.7709494390861282,
+            -0.7348924994738827,
+            0.2727447495403119,
+            -0.835458385840095,
+            -0.4734328162721811,
+            -0.7473456444415583
+          ],
+          [
+            0.0851824081268323,
+            1.0613698809069274,
+            -0.2138870446461059,
+            0.4275411244061068,
+            1.1609985566572538,
+            1.5562599453042325,
+            -0.5109662523948139,
+            0.7110377347763364,
+            0.2373330563514222,
+            1.9105040101323687
+          ],
+          [
+            1.0273042901771292,
+            1.0613698809069274,
+            2.5714953154171707,
+            1.707939820004125,
+            -2.183866630002933,
+            -2.104316949226322,
+            -1.4514194547169654,
+            -0.0622103255318783,
+            0.7417783306114093,
+            -0.6616085588101404
+          ],
+          [
+            -1.328000414948613,
+            1.0613698809069274,
+            1.0189871147261615,
+            0.3564078635395494,
+            -0.3384237683973111,
+            -0.6163846143991532,
+            -0.3542240520077883,
+            -0.0622103255318783,
+            1.0166179806055011,
+            -1.2617681582300595
+          ],
+          [
+            0.2422027218018811,
+            1.0613698809069274,
+            0.7221840763587628,
+            0.9966072113385572,
+            1.1321635119446647,
+            1.576011259483356,
+            -1.4514194547169654,
+            3.0307819157009863,
+            0.9293945639059876,
+            0.9673960681867816
+          ],
+          [
+            0.7917738196645561,
+            1.0613698809069274,
+            -0.5563520889161814,
+            0.0718748200733221,
+            -0.540269081385427,
+            -0.5373793576826666,
+            0.3511158497338236,
+            -0.835458385840095,
+            -0.3604431823857202,
+            -0.5758714731787246
+          ],
+          [
+            0.399223035476932,
+            1.0613698809069274,
+            -0.3052110564514593,
+            1.4234067765378975,
+            -0.2230835895469594,
+            0.1670841813726734,
+            -0.824450653168863,
+            0.7110377347763364,
+            0.0873164140629819,
+            0.0242881262411927
+          ],
+          [
+            0.5562433491519808,
+            -0.9421786108585558,
+            0.1057469966726291,
+            0.7120741678723321,
+            1.6800293614838333,
+            1.5035897741599094,
+            0.3511158497338236,
+            0.7110377347763364,
+            0.8261388342901514,
+            0.1957622975040286
+          ],
+          [
+            1.4198550743647531,
+            -0.9421786108585558,
+            0.0372539878186119,
+            0.7120741678723321,
+            1.0456583778069022,
+            0.6740345786367976,
+            1.5266823526365123,
+            -0.835458385840095,
+            -0.0382700371148721,
+            0.3672364687668624
+          ],
+          [
+            -1.170980101273562,
+            1.0613698809069274,
+            0.790677085212778,
+            -0.8528575711919112,
+            -0.1077434106966099,
+            -0.2542771877819222,
+            0.2727447495403119,
+            -0.835458385840095,
+            0.3159677339886202,
+            0.0242881262411927
+          ],
+          [
+            -0.4643886897358406,
+            -0.9421786108585558,
+            2.02355124458505,
+            -0.1415249625263437,
+            -0.1077434106966099,
+            -0.4847091865383417,
+            -0.4325951522013,
+            -0.0622103255318783,
+            1.2660731351487475,
+            0.7959218969239458
+          ],
+          [
+            -1.170980101273562,
+            1.0613698809069274,
+            2.046382247536388,
+            1.7790730808706805,
+            1.2763387355076037,
+            1.0427257766470683,
+            -1.216306154136426,
+            2.257533855392769,
+            1.7436070270134776,
+            0.7959218969239458
+          ],
+          [
+            1.49836523120228,
+            1.0613698809069274,
+            -0.6933381066242117,
+            0.4275411244061068,
+            -0.7709494390861282,
+            -0.971908269623344,
+            0.7429713507013865,
+            -0.835458385840095,
+            -0.3386850434278571,
+            -0.061448959390221
+          ],
+          [
+            -0.385878532898314,
+            -0.9421786108585558,
+            1.110311126531515,
+            1.4234067765378975,
+            -0.6844443049483662,
+            -0.57029821464787,
+            0.194373649346798,
+            -0.835458385840095,
+            -0.5934843022765434,
+            -0.2329231306530548
+          ],
+          [
+            1.576875388039804,
+            -0.9421786108585558,
+            0.6993530734074266,
+            1.9213396026037948,
+            1.2186686460824288,
+            0.443602579880376,
+            0.5078580501208493,
+            -0.0622103255318783,
+            1.5197272287891244,
+            -0.4901343875473066
+          ],
+          [
+            -0.6214090034108893,
+            1.0613698809069274,
+            1.2472971442395453,
+            2.2058726460700204,
+            0.2671121705670303,
+            -0.3530337586775302,
+            -0.0407396512337371,
+            -0.0622103255318783,
+            1.4445280467768542,
+            2.767874866446538
+          ],
+          [
+            -0.7784293170859381,
+            1.0613698809069274,
+            -1.218451174504994,
+            -0.3549247451260137,
+            -0.1942485448343721,
+            -0.1489368454932722,
+            0.8213424508949003,
+            -0.835458385840095,
+            -1.1343840023343572,
+            0.5387106400296962
+          ],
+          [
+            1.576875388039804,
+            -0.9421786108585558,
+            0.6308600645534094,
+            2.0636061243369075,
+            0.9879882883817256,
+            0.7925424637115273,
+            0.3511158497338236,
+            -0.0622103255318783,
+            0.6791759658905344,
+            0.8816589825553638
+          ],
+          [
+            0.1636925649643567,
+            -0.9421786108585558,
+            -0.3052110564514593,
+            0.5698076461392194,
+            -0.3672588131098985,
+            -0.0896829029559074,
+            -0.9811928535558886,
+            0.7110377347763364,
+            0.4638849067284963,
+            -0.1471860450216389
+          ],
+          [
+            0.2422027218018811,
+            -0.9421786108585558,
+            -0.8074931213809036,
+            0.8543406896054447,
+            -0.2807536789721364,
+            0.2888839521439241,
+            -0.5501518024915687,
+            0.1001717671328451,
+            -0.9463860473036764,
+            0.1100252118726106
+          ],
+          [
+            0.4777331923144564,
+            1.0613698809069274,
+            -0.7161691095755521,
+            -0.8528575711919112,
+            -0.6556092602357787,
+            -0.4386227867870586,
+            -0.2758529518142744,
+            -0.0622103255318783,
+            -0.2537519571449603,
+            0.3672364687668624
+          ],
+          [
+            -0.0718379055482164,
+            -0.9421786108585558,
+            -1.1271271626996406,
+            -0.5683245277256838,
+            -0.1654135001217847,
+            -0.3859526156427337,
+            1.605053452830026,
+            -0.835458385840095,
+            -1.456175425869105,
+            -1.947664843281397
+          ],
+          [
+            -0.6999191602484137,
+            -0.9421786108585558,
+            0.9504941058721466,
+            0.2852746026729921,
+            -0.3384237683973111,
+            -0.971908269623344,
+            0.0376314489597724,
+            -0.0622103255318783,
+            1.303100143550729,
+            -0.5758714731787246
+          ],
+          [
+            0.3207128786394054,
+            -0.9421786108585558,
+            -1.3782681951643625,
+            -1.208523875524694,
+            -1.2034751097749474,
+            -1.0114108979815877,
+            0.194373649346798,
+            -0.835458385840095,
+            -1.2706586621230929,
+            -1.4332423294928935
+          ],
+          [
+            -1.0139597875985134,
+            1.0613698809069274,
+            2.868298353784569,
+            -0.3549247451260137,
+            0.8726481095313738,
+            0.6872021214228774,
+            -0.9028217533623768,
+            1.484285795084553,
+            1.4615146640334322,
+            0.9673960681867816
+          ],
+          [
+            0.5562433491519808,
+            -0.9421786108585558,
+            -0.1910560416947675,
+            -1.066257353791579,
+            1.593524227346071,
+            1.2073200614730832,
+            0.7429713507013865,
+            -0.0622103255318783,
+            0.8841605381777935,
+            0.2814993831354445
+          ],
+          [
+            -1.170980101273562,
+            -0.9421786108585558,
+            -0.2367180475974442,
+            -0.1415249625263437,
+            0.8438130648187864,
+            0.957136748537542,
+            0.586229150314361,
+            -0.0622103255318783,
+            -0.4047229037736576,
+            -0.3186602162844728
+          ],
+          [
+            -1.170980101273562,
+            1.0613698809069274,
+            -0.898817133186257,
+            -1.4219236581243615,
+            -0.6556092602357787,
+            -0.7612275850460462,
+            0.8213424508949003,
+            -0.835458385840095,
+            -0.7482724662662706,
+            1.3960814963438652
+          ],
+          [
+            -1.0139597875985134,
+            -0.9421786108585558,
+            0.2883950202833361,
+            -1.5641901798574764,
+            -1.030464841499419,
+            -0.3464499872844883,
+            -0.5893373525883256,
+            -0.0622103255318783,
+            -2.2106484372764914,
+            -1.6047165007557274
+          ],
+          [
+            1.576875388039804,
+            1.0613698809069274,
+            -0.4650280771108279,
+            0.925473950472002,
+            1.5646891826334837,
+            0.706953435601999,
+            -0.7460795529753512,
+            1.484285795084553,
+            2.2012913886008585,
+            0.71018481129253
+          ],
+          [
+            -1.2494902581110887,
+            1.0613698809069274,
+            -1.3097751863103475,
+            -0.7817243103253538,
+            -1.837846093451878,
+            -1.4722748954944265,
+            -0.2758529518142744,
+            -0.835458385840095,
+            -1.661541719892467,
+            -2.2048761001756465
+          ],
+          [
+            -0.8569394739234646,
+            -0.9421786108585558,
+            1.3842831619475775,
+            -1.279657136391249,
+            -0.5979391708106018,
+            -0.4715416437522599,
+            -0.1974818516207627,
+            -0.0622103255318783,
+            -0.0567835413158619,
+            0.3672364687668624
+          ],
+          [
+            0.3207128786394054,
+            -0.9421786108585558,
+            -0.0084080180840627,
+            0.1430080809398794,
+            0.1229369470040912,
+            0.2460894380891599,
+            0.6646002505078749,
+            -0.835458385840095,
+            -0.9765420644558064,
+            0.6244477256611121
+          ],
+          [
+            0.1636925649643567,
+            1.0613698809069274,
+            -0.0769010269380778,
+            0.4275411244061068,
+            -0.7997844837987178,
+            -0.5044605007174633,
+            -0.1191107514272488,
+            -0.835458385840095,
+            -0.858971769736113,
+            -0.3186602162844728
+          ],
+          [
+            0.3207128786394054,
+            1.0613698809069274,
+            -1.0129721479429488,
+            0.2141413418064368,
+            -0.6844443049483662,
+            -0.3201149017123268,
+            -0.1974818516207627,
+            -0.0622103255318783,
+            -0.9463860473036764,
+            -0.918819815704392
+          ],
+          [
+            -1.0924699444360375,
+            1.0613698809069274,
+            -0.5563520889161814,
+            -0.022732416879196,
+            -0.9727947520742442,
+            -0.5768819860409099,
+            -1.3730483545234515,
+            0.5873180451270216,
+            0.3764706291609309,
+            0.1957622975040286
+          ],
+          [
+            -0.0718379055482164,
+            -0.9421786108585558,
+            -1.4467612040183775,
+            0.0007415592067668,
+            -0.050073321271433,
+            0.0814951532631451,
+            0.2727447495403119,
+            -0.0622103255318783,
+            -0.4503386512379543,
+            -0.5758714731787246
+          ],
+          [
+            1.4198550743647531,
+            1.0613698809069274,
+            -0.9216481361375952,
+            0.2141413418064368,
+            0.0652668575789164,
+            0.1407490958005099,
+            0.8997135510884121,
+            -0.835458385840095,
+            -1.2706586621230929,
+            -0.4901343875473066
+          ],
+          [
+            0.0851824081268323,
+            -0.9421786108585558,
+            1.224466141288207,
+            -1.1850498994387293,
+            0.5266275729803209,
+            1.1283148047565947,
+            -0.9028217533623768,
+            1.0589993619150335,
+            -0.1138509408632448,
+            -0.6616085588101404
+          ],
+          [
+            -1.877571512811286,
+            1.0613698809069274,
+            -0.5106900830135046,
+            0.0007415592067668,
+            -0.7709494390861282,
+            -0.5373793576826666,
+            0.3511158497338236,
+            -0.835458385840095,
+            -1.5357644078465602,
+            -0.4043973019158887
+          ],
+          [
+            -0.2288582192232652,
+            -0.9421786108585558,
+            -1.3554371922130242,
+            -1.5641901798574764,
+            -0.4825989919602502,
+            -0.260860959174962,
+            0.1160025491532863,
+            -0.835458385840095,
+            -0.7753747095295778,
+            -1.004556901335808
+          ],
+          [
+            0.2422027218018811,
+            -0.9421786108585558,
+            0.5167050497967197,
+            1.2811402548047848,
+            2.631585836999232,
+            1.9447024574936267,
+            1.3699401522494867,
+            -0.0622103255318783,
+            1.1799948836575411,
+            -0.4901343875473066
+          ],
+          [
+            0.4777331923144564,
+            1.0613698809069274,
+            -0.4421970741594895,
+            0.9966072113385572,
+            -1.318815288625297,
+            -1.2681779823101682,
+            0.1160025491532863,
+            -0.835458385840095,
+            -0.5688632502979071,
+            -0.3186602162844728
+          ],
+          [
+            -0.6214090034108893,
+            1.0613698809069274,
+            -1.218451174504994,
+            0.4986743852726621,
+            -0.1365784554091973,
+            -0.4781254151452997,
+            1.1348268516689497,
+            -0.835458385840095,
+            -0.1331278885364414,
+            -1.090293986967226
+          ],
+          [
+            -1.4065105717861377,
+            1.0613698809069274,
+            2.000720241633711,
+            2.134739385203463,
+            -0.050073321271433,
+            -0.0830991315628654,
+            -0.1191107514272488,
+            -0.0622103255318783,
+            0.4495703416246371,
+            1.481818581975283
+          ],
+          [
+            0.7917738196645561,
+            1.0613698809069274,
+            0.0829159937212886,
+            0.6409409070057748,
+            0.1517719917166786,
+            0.3843486373430112,
+            -0.5109662523948139,
+            0.7110377347763364,
+            0.2848574124962351,
+            1.2246073250810314
+          ],
+          [
+            -0.0718379055482164,
+            -0.9421786108585558,
+            -1.401099198115701,
+            0.2141413418064368,
+            0.5842976624054957,
+            0.805710006497609,
+            -0.2758529518142744,
+            0.7110377347763364,
+            0.2213007434351011,
+            -1.1760310725986418
+          ],
+          [
+            -0.6214090034108893,
+            1.0613698809069274,
+            -0.533521085964843,
+            -0.3549247451260137,
+            0.2959472152796177,
+            0.2855920664474031,
+            0.586229150314361,
+            -0.0622103255318783,
+            -0.2537519571449603,
+            -0.4901343875473066
+          ],
+          [
+            0.1636925649643567,
+            1.0613698809069274,
+            0.608029061602071,
+            0.8543406896054447,
+            -0.050073321271433,
+            0.7925424637115273,
+            -1.3730483545234515,
+            1.484285795084553,
+            -0.5205754506808894,
+            0.2814993831354445
+          ],
+          [
+            0.6347535059895052,
+            -0.9421786108585558,
+            -0.7390001125268884,
+            -0.4971912668591284,
+            -0.9727947520742442,
+            -1.689539351464766,
+            2.2320222543781263,
+            -1.6087064461483138,
+            -0.858971769736113,
+            -1.1760310725986418
+          ],
+          [
+            -1.0139597875985134,
+            -0.9421786108585558,
+            -1.583747221726408,
+            -1.706456701590589,
+            1.7665344956215976,
+            0.601613093313351,
+            3.721073158054866,
+            -0.835458385840095,
+            -0.1138509408632448,
+            0.0242881262411927
+          ],
+          [
+            -1.0924699444360375,
+            -0.9421786108585558,
+            -1.2412821774563323,
+            -0.9239908320584664,
+            -0.9439597073616568,
+            -0.8929030129068576,
+            0.0376314489597724,
+            -0.835458385840095,
+            -0.2745557917625665,
+            0.2814993831354445
+          ],
+          [
+            -0.0718379055482164,
+            -0.9421786108585558,
+            0.6765220704560861,
+            2.5615389504028028,
+            0.5266275729803209,
+            0.5686942363481475,
+            -0.1974818516207627,
+            -0.0622103255318783,
+            0.5339308453033792,
+            1.2246073250810314
+          ],
+          [
+            -0.3073683760607896,
+            -0.9421786108585558,
+            -0.533521085964843,
+            -0.8528575711919112,
+            -0.3384237683973111,
+            0.1144140102283485,
+            -0.3542240520077883,
+            -0.0622103255318783,
+            -0.8307243612644967,
+            -0.8330827300729742
+          ],
+          [
+            -2.034591826486337,
+            -0.9421786108585558,
+            0.5623670556993944,
+            -0.3549247451260137,
+            0.7861429753936116,
+            0.5423591507759862,
+            1.2131979518624634,
+            -0.835458385840095,
+            -0.1331278885364414,
+            -0.061448959390221
+          ]
+        ],
+        "n_support": [
+          179
+        ],
+        "dual_coef": [
+          [
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -0.8959605460174674,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            0.29607898762124746,
+            -0.5755219454959132,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            0.9539210123787525,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            -0.35472149031422046,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -0.42379601817239887,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            1
+          ]
+        ],
+        "fit_status": 0,
+        "shape_fit": [
+          353,
+          10
+        ],
+        "gamma": 0.10000000000000002
+      },
+      "warnings": [],
+      "data": {
+        "row_count": 442,
+        "column_count": 13,
+        "feature_count": 10,
+        "file_format": "csv"
+      },
+      "runtime": {
+        "captured_at_utc": "2026-12-05T19:12:09.962999+00:00",
+        "python": {
+          "version": "3.12.16",
+          "implementation": "CPython"
+        },
+        "packages": {
+          "scikit-learn": "1.9.1",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.1",
+          "joblib": "1.6.0",
+          "matplotlib": "3.11.2",
+          "azure-servicebus": "7.14.3",
+          "parallelmodel": "1.0.0"
+        },
+        "environment": {
+          "os": "Linux",
+          "os_release": "6.6.159.1-2.azl3",
+          "architecture": "x86_64",
+          "region": "uk1"
+        }
+      },
+      "execution": {
+        "executionName": "spmrgmlcae1caj3-nbhgv",
+        "jobName": "spmrgmlcae1caj3",
+        "container": {
+          "hostname": "worker-0036",
+          "replicaName": "worker-0036",
+          "processId": 1
+        }
+      }
+    },
+    "build": {
+      "built_at_utc": null,
+      "source": "unavailable",
+      "image_tag": null
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (5 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T19:12:33.9837184+00:00",
+    "end_time": "2026-12-05T19:12:34.7426552+00:00",
+    "elapsed_milliseconds": 758.93,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "b15ce1dc-2ecc-4ab7-9b1e-db8fb57eecea",
+    "uploaded_blob_id": "44d68739-f08f-4192-a346-6120dbf8a6c3",
+    "filename": "7b1f08b8-6f1c-4cd8-91ab-5bad335b5c9b.joblib",
+    "source_path": "model/model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 9771,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:12:34.7962801+00:00",
+    "end_time": "2026-12-05T19:12:35.6022842+00:00",
+    "elapsed_milliseconds": 806,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "b15ce1dc-2ecc-4ab7-9b1e-db8fb57eecea",
+    "uploaded_blob_id": "ea4125e5-fa85-425e-b91e-518385be19d9",
+    "filename": "c927f4b8-a795-4996-bbe0-2a070af8d40e.csv",
+    "source_path": "predictions/predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 15012,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:12:35.6557697+00:00",
+    "end_time": "2026-12-05T19:12:45.2476906+00:00",
+    "elapsed_milliseconds": 9591.81,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "b15ce1dc-2ecc-4ab7-9b1e-db8fb57eecea",
+    "uploaded_blob_id": "fca148f1-4834-423e-8aa2-e6993328f041",
+    "filename": "c1225cd6-04ed-4dd0-8afe-eacc7840f960.png",
+    "source_path": "graphs/predictions.png",
+    "source_format": "png",
+    "size_bytes": 23779,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:12:45.5086061+00:00",
+    "end_time": "2026-12-05T19:12:46.4004985+00:00",
+    "elapsed_milliseconds": 891.88,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "b15ce1dc-2ecc-4ab7-9b1e-db8fb57eecea",
+    "uploaded_blob_id": "1891ea19-3875-459f-b080-0a3d9cf5b49c",
+    "filename": "8f697b1b-c60b-41e6-b9b8-721293859b1d.png",
+    "source_path": "graphs/actual_vs_predicted.png",
+    "source_format": "png",
+    "size_bytes": 40197,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T19:12:46.4518538+00:00",
+    "end_time": "2026-12-05T19:12:47.8272545+00:00",
+    "elapsed_milliseconds": 1375.38,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "b15ce1dc-2ecc-4ab7-9b1e-db8fb57eecea",
+    "uploaded_blob_id": "ea9a57ee-fd06-41f1-9a23-7670790f5efb",
+    "filename": "29747bfc-f041-4848-9331-537085557474.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 71079,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 8. Predict / Auto with Both
+
+SDK step: `PipelineSteps.predict(...)`.
+
+<details>
+<summary>Predict</summary>
+
+```json
+{
+  "status": "success",
+  "request_id": "4e6d7c58-ec07-4557-b239-fe8a1323eec6",
+  "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+  "model_blob_id": "44d68739-f08f-4192-a346-6120dbf8a6c3",
+  "model_type": "sklearn.svm._classes.NuSVR",
+  "requested_inference_type": "Auto",
+  "resolved_inference_type": "Predict",
+  "predictions": [
+    {
+      "row_index": 0,
+      "values": {
+        "prediction_0": 146.89960930217075
+      }
+    }
+  ],
+  "stats": {
+    "row_count": 1,
+    "feature_count": 10,
+    "output_count": 1,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_columns": [
+      "prediction_0"
+    ],
+    "input_layout": "numpy",
+    "output_summary": {
+      "prediction_0": {
+        "min": 146.89960930217075,
+        "max": 146.89960930217075,
+        "mean": 146.89960930217075
+      }
+    }
+  },
+  "training_metrics": {},
+  "evaluation_metrics": {},
+  "learned": {},
+  "warnings": [],
+  "elapsed_seconds": 0.076523
+}
+```
+
+</details>
+
+## Final pipeline status
+
+```text
+Pipeline status: Succeeded; EvaluationReady: false
+```
+
+The status above is the final line from the matching execution output.

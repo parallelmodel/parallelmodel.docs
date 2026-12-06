@@ -1,0 +1,3020 @@
+---
+title: "DecisionTreeRegressor with LoadDiabetes"
+sidebar_label: "DecisionTreeRegressor with LoadDiabetes"
+sidebar_position: 15
+description: "ParallelModel TypeScript SDK diagnostic pipeline for DecisionTreeRegressor using LoadDiabetes, with recorded responses."
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# DecisionTreeRegressor with LoadDiabetes
+
+This example pairs the original TypeScript SDK integration test with the recorded responses from its successful ParallelModel pipeline run.
+
+| Property | Recorded value |
+| --- | --- |
+| Test ID | `9.2.1.ML.Pipeline.LoadDiabetes.TrainTestSplit.SimpleImputer.StandardScaler.Tree.DecisionTreeRegressor` |
+| Algorithm family | Decision Trees |
+| Dataset | `LoadDiabetes` |
+| Acquisition | Generated dataset |
+| Pipeline mode | `DiagnosticTraining` |
+| Pipeline status | `Succeeded` |
+| Evaluation ready | `false` |
+| Prediction | Recorded (success) |
+| Response events | 90 |
+
+:::caution Diagnostic training
+This example explicitly enables independent partition fitting for diagnostics. The recorded pipeline succeeded, but `EvaluationReady` is `false`; do not interpret its evaluation metrics as production-ready or leakage-safe validation.
+:::
+
+## Prerequisites
+
+Install the TypeScript SDK and Jest in your Node.js project. The original source is a Jest integration test, not a standalone browser example. It uses the live ParallelModel service and reads the following environment variables from your environment or a local `.env` file.
+
+```dotenv
+PARALLELMODEL_REGION=<region>
+PARALLELMODEL_CLIENT_ID=<client-id>
+PARALLELMODEL_CLIENT_SECRET=<client-secret>
+PARALLELMODEL_MODEL_ID=<model-id>
+PARALLELMODEL_ENCRYPTION_KEY_1=<encryption-key>
+PARALLELMODEL_COMPUTE_SIZE=<compute-size>
+```
+
+## TypeScript example
+
+The following code is preserved from the supplied test file. The response callback records each SDK operation and writes the execution transcript to the `outputs` directory.
+
+```typescript
+import { test } from '@jest/globals';
+import { existsSync } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import process from 'node:process';
+import { fileURLToPath } from 'node:url';
+import { inspect } from 'node:util';
+import {
+    ParallelModelClient,
+    PipelineExecutionStatus,
+    PipelineMode,
+    PipelineSteps,
+    DatasetPredefinedValues,
+    PipelinePredictionInputKind,
+    type TrainTestSplitJobSendRequestModel,
+    type SimpleImputerJobSendRequestModel,
+    type StandardScalerJobSendRequestModel,
+    type DecisionTreeRegressorJobSendRequestModel
+} from '@parallelmodel/sdk';
+
+const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
+const logFile = resolve(projectDirectory, 'outputs', '9.2.1.ML.Pipeline.LoadDiabetes.TrainTestSplit.SimpleImputer.StandardScaler.Tree.DecisionTreeRegressor.text');
+
+function required(name: string): string {
+    const value = process.env[name];
+    if (!value?.trim()) throw new Error(`Missing environment variable ${name}`);
+    return value;
+}
+
+test('9.2.1.ML.Pipeline.LoadDiabetes.TrainTestSplit.SimpleImputer.StandardScaler.Tree.DecisionTreeRegressor', async () => {
+    const lines: string[] = [];
+    const secrets: string[] = [];
+    function writeLine(message: string): void {
+        const safe = secrets.reduce((line, secret) => line.replaceAll(secret, '[redacted]'), message);
+        lines.push(safe);
+        console.log(safe);
+    }
+
+    try {
+        const envFile = [resolve(projectDirectory, '.env'), resolve(projectDirectory, '..', '.env')]
+            .find(path => existsSync(path));
+        if (envFile) process.loadEnvFile(envFile);
+        const modelId = required('PARALLELMODEL_MODEL_ID');
+        const computeSize = required('PARALLELMODEL_COMPUTE_SIZE');
+        const encryptionKey = required('PARALLELMODEL_ENCRYPTION_KEY_1');
+        const clientSecret = required('PARALLELMODEL_CLIENT_SECRET');
+        secrets.push(encryptionKey, clientSecret);
+        const parallelModelClient = new ParallelModelClient({
+            region: required('PARALLELMODEL_REGION'),
+            clientId: required('PARALLELMODEL_CLIENT_ID'),
+            clientSecret, timeout: 300_000, autoRefreshToken: true,
+            refreshBeforeExpiry: 120_000, retryOnUnauthorized: true, maxRetries: 3
+        });
+        const parallelModelPipeline = parallelModelClient.pipelineClient.create(modelId, {
+            mode: PipelineMode.DiagnosticTraining,
+            allowIndependentPartitionFitForDiagnostics: true,
+            computeSize,
+            defaultOutputKeyReference: 'key',
+            resolveEncryptionKey: () => encryptionKey,
+            apiTimeout: 300_000,
+            pollingInterval: 30_000
+        }).configure(
+            PipelineSteps.datasetGenerate(
+                DatasetPredefinedValues.DatasetPackageTypes.ScikitLearn,
+                DatasetPredefinedValues.DatasetAlgorithmTypes.LoadDiabetes, {}
+            ),
+            PipelineSteps.modelSelection((dataset, outputName): TrainTestSplitJobSendRequestModel => ({
+                input: {
+                    input_blob_id: dataset.blobId,
+                    feature_columns: [...dataset.featureColumns],
+                    target_column: dataset.targetColumn!,
+                    file_format: dataset.fileFormat,
+                    algorithm_type: "train_test_split",
+                    algorithm_params: {
+                        test_size: 0.2,
+                        random_state: 42,
+                        shuffle: true,
+                        stratify: false
+                    },
+                    evaluation: {
+                        test_size: 0.2,
+                        random_state: 42,
+                        shuffle: true,
+                        stratify: false
+                    },
+                    generate_graphs: false
+                },
+                output: { name: outputName, tags: ["pipeline", "model-selection"] },
+                request_timeout_seconds: 300
+            })),
+            PipelineSteps.impute((partition, outputName): SimpleImputerJobSendRequestModel => ({
+                input: {
+                    input_blob_id: partition.blobId,
+                    classifier_type: "SimpleImputer",
+                    classifier_params: {
+                        strategy: "mean",
+                        add_indicator: false,
+                        keep_empty_features: true
+                    },
+                    data_type: "numeric",
+                    feature_columns: [...partition.featureColumns],
+                    file_format: partition.fileFormat,
+                    missing_tokens: ["", "NA", "NaN", "nan", "null", "?"],
+                    target_column: partition.targetColumn!,
+                    keep_other_columns: true,
+                    evaluation: {
+                        test_size: 0.2,
+                        random_state: 42,
+                        shuffle: true
+                    },
+                    generate_graphs: false
+                },
+                output: { name: outputName, tags: ["pipeline", "impute"] },
+                request_timeout_seconds: 300
+            })),
+            PipelineSteps.preprocessing((partition, outputName): StandardScalerJobSendRequestModel => ({
+                input: {
+                    input_blob_id: partition.blobId,
+                    preprocessor_type: "StandardScaler",
+                    preprocessor_params: {},
+                    feature_columns: [...partition.featureColumns],
+                    target_column: partition.targetColumn,
+                    file_format: partition.fileFormat,
+                    keep_other_columns: true,
+                    generate_graphs: true
+                },
+                output: { name: outputName, tags: ["pipeline", "preprocessing"] },
+                request_timeout_seconds: 300
+            })),
+            PipelineSteps.tree((partitions, outputName): DecisionTreeRegressorJobSendRequestModel => ({
+                input: {
+                    train_blob_id: partitions.train.blobId,
+                    test_blob_id: partitions.test.blobId,
+                    classifier_type: "DecisionTreeRegressor",
+                    classifier_params: {
+                        criterion: "squared_error",
+                        splitter: "best",
+                        random_state: 42
+                    },
+                    feature_columns: [...partitions.train.featureColumns],
+                    file_format: partitions.train.fileFormat,
+                    target_column: partitions.train.targetColumn!,
+                    tree_artifacts: {
+                        plot_max_depth: 4,
+                        text_max_depth: 10,
+                        dot_max_depth: null,
+                        precision: 3,
+                        filled: true,
+                        rounded: true,
+                        node_ids: true,
+                        proportion: false,
+                        fontsize: 8
+                    }
+                },
+                output: { name: outputName, tags: ["pipeline", "tree"] },
+                request_timeout_seconds: 300
+            })),
+            PipelineSteps.predict("Auto", [-0.2, 0.4, -0.1, 0.3, 0.1, -0.4, 0.2, 0.5, -0.3, 0.1], PipelinePredictionInputKind.Transformed)
+        );
+
+        const pipelineRunResult = await parallelModelPipeline.runAsync({
+            onResponse(event) {
+                writeLine(`${event.module}/${event.algorithm} | ${event.partition} | ${event.operation}`);
+                writeLine(JSON.stringify(event.response) ?? 'undefined');
+            }
+        }, AbortSignal.timeout(119 * 60_000));
+        writeLine(`Pipeline status: ${pipelineRunResult.status}; EvaluationReady: ${pipelineRunResult.evaluationReady}`);
+        if (pipelineRunResult.status !== PipelineExecutionStatus.Succeeded) {
+            const message = pipelineRunResult.status === PipelineExecutionStatus.Cancelled
+                ? 'Pipeline cancelled.' : 'Pipeline failed.';
+            throw new Error(message, { cause: pipelineRunResult.failure?.exception });
+        }
+    } catch (error) {
+        writeLine(inspect(error));
+        throw error;
+    } finally {
+        await mkdir(dirname(logFile), { recursive: true });
+        await writeFile(logFile, lines.join('\n') + '\n', 'utf8');
+    }
+}, 120 * 60_000);
+```
+
+## Recorded responses
+
+The responses below follow the actual SDK callback order. Each step identifies the operation and partition from the source transcript. Identifiers and infrastructure names have been anonymised consistently; session cookies and keys are redacted. Result values, statuses, and timings are retained.
+
+<a href={useBaseUrl("/examples/typescript/tree/decision-tree-regressor-load-diabetes.json")} download>Download the complete execution trace (JSON)</a>
+
+The downloadable trace includes every response event, including complete worker log arrays. The inline log previews show the first and last entries only.
+
+### Pipeline stages
+
+| Stage | Partition | Response events |
+| --- | --- | ---: |
+| `Dataset/load_diabetes` | Dataset | 10 |
+| `ModelSelection/TrainTestSplit` | Dataset | 12 |
+| `Impute/SimpleImputer` | Train | 13 |
+| `Impute/SimpleImputer` | Test | 13 |
+| `Preprocessing/StandardScaler` | Train | 12 |
+| `Preprocessing/StandardScaler` | Test | 11 |
+| `Tree/DecisionTreeRegressor` | Both | 18 |
+| `Predict/Auto` | Both | 1 |
+
+### 1. Dataset / load_diabetes with Dataset
+
+SDK step: `PipelineSteps.datasetGenerate(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T13:03:29.1272509+00:00",
+  "end_time": "2026-12-05T13:03:29.2086163+00:00",
+  "elapsed_milliseconds": 81.36,
+  "status": "published",
+  "job_id": "15d79efa-7742-4d51-a763-292380c2554e",
+  "topic": "pm.topic.ml.datasets",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "15d79efa-7742-4d51-a763-292380c2554e",
+    "json": {
+      "job_id": "15d79efa-7742-4d51-a763-292380c2554e",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "algorithm_type": "load_diabetes",
+        "package_type": "scikit-learn",
+        "algorithm_params": {}
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-bfb036b3b02642058501d7c116579081-01-Dataset-Dataset.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "datasets",
+          "pipeline",
+          "load_diabetes"
+        ],
+        "encryption_key": "[redacted]"
+      }
+    },
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (4 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:03:29.2632444+00:00",
+    "end_time": "2026-12-05T13:03:29.3345317+00:00",
+    "elapsed_milliseconds": 71.29,
+    "job_id": "15d79efa-7742-4d51-a763-292380c2554e",
+    "status": "processing",
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:03:59.4438869+00:00",
+    "end_time": "2026-12-05T13:03:59.490047+00:00",
+    "elapsed_milliseconds": 46.16,
+    "job_id": "15d79efa-7742-4d51-a763-292380c2554e",
+    "status": "processing",
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:04:29.5978399+00:00",
+    "end_time": "2026-12-05T13:04:29.6423955+00:00",
+    "elapsed_milliseconds": 44.55,
+    "job_id": "15d79efa-7742-4d51-a763-292380c2554e",
+    "status": "processing",
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:04:59.7763034+00:00",
+    "end_time": "2026-12-05T13:05:00.1891639+00:00",
+    "elapsed_milliseconds": 412.85,
+    "job_id": "15d79efa-7742-4d51-a763-292380c2554e",
+    "status": "completed",
+    "topic": "pm.topic.ml.datasets",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 36 entries (preview)</summary>
+
+Showing 2 of 36 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:04:54.21629+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:04:54.8476492+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "15d79efa-7742-4d51-a763-292380c2554e",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "15d79efa-7742-4d51-a763-292380c2554e",
+  "execution": {
+    "executionName": "spmrgmlcae3caj2-q5tpz",
+    "jobName": "spmrgmlcae3caj2",
+    "container": {
+      "hostname": "worker-0289",
+      "replicaName": "worker-0289",
+      "processId": 1
+    }
+  },
+  "package_type": "scikit-learn",
+  "algorithm_type": "load_diabetes",
+  "stats": {
+    "row_count": 442,
+    "column_count": 11,
+    "feature_count": 10,
+    "target_count": 1,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [
+      "target"
+    ],
+    "missing_cell_count": 0,
+    "file_format": "csv",
+    "task_type": "datasets",
+    "source_kind": "builtin"
+  },
+  "effective_params": {
+    "as_frame": true
+  },
+  "metadata": {
+    "dataset_name": "load_diabetes",
+    "sklearn_version": "1.9.1",
+    "description_excerpt": ".. _diabetes_dataset:\n\nDiabetes dataset\n----------------\n\nTen baseline variables, age, sex, body mass index, average blood\npressure, and six blood serum measurements were obtained for each of n =\n442 diabetes patients, as well as the response of interest, a\nquantitative measure of disease progression one year after baseline.\n\n**Data Set Characteristics:**\n\n:Number of Instances: 442\n\n:Number of Attributes: First 10 columns are numeric predictive values\n\n:Target: Column 11 is a quantitative measur"
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T13:04:54.675815+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "torch": "2.15.0",
+      "torch-geometric": "2.8.1",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "datasets-output.zip",
+  "artifact_files": [
+    "dataset.csv",
+    "result.json"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract</summary>
+
+```json
+{
+  "start_time": "2026-12-05T13:05:03.4510474+00:00",
+  "end_time": "2026-12-05T13:05:04.6571283+00:00",
+  "elapsed_milliseconds": 1206.06,
+  "status": "uploaded",
+  "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+  "source_blob_id": "e5e23535-7d07-4eed-9d59-e4abf4721488",
+  "uploaded_blob_id": "c5de1c82-040c-40d3-8c36-17d0b2d3d665",
+  "filename": "b789fb1f-f632-4ffc-ad66-0df2e940d4dc.csv",
+  "source_path": "dataset.csv",
+  "source_format": "csv",
+  "size_bytes": 95137,
+  "upload_status_code": 200
+}
+```
+
+</details>
+
+<details>
+<summary>Download</summary>
+
+```json
+{
+  "blobId": "c5de1c82-040c-40d3-8c36-17d0b2d3d665",
+  "fileName": "dataset.csv",
+  "fileSizeBytes": 95137
+}
+```
+
+</details>
+
+<details>
+<summary>Inspect</summary>
+
+```json
+{
+  "fileName": "dataset.csv",
+  "fileExtension": ".csv",
+  "fileFormat": "csv",
+  "dataKind": "Numeric",
+  "columns": [
+    "age",
+    "sex",
+    "bmi",
+    "bp",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "target"
+  ],
+  "featureColumns": [
+    "age",
+    "sex",
+    "bmi",
+    "bp",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ],
+  "targetColumn": "target",
+  "columnDataTypes": {
+    "age": "numeric",
+    "sex": "numeric",
+    "bmi": "numeric",
+    "bp": "numeric",
+    "s1": "numeric",
+    "s2": "numeric",
+    "s3": "numeric",
+    "s4": "numeric",
+    "s5": "numeric",
+    "s6": "numeric",
+    "target": "numeric"
+  },
+  "rowCount": 442,
+  "columnCount": 11,
+  "fileSizeBytes": 95137
+}
+```
+
+</details>
+
+### 2. ModelSelection / TrainTestSplit with Dataset
+
+SDK step: `PipelineSteps.modelSelection(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T13:05:04.8160854+00:00",
+  "end_time": "2026-12-05T13:05:04.9108235+00:00",
+  "elapsed_milliseconds": 94.74,
+  "status": "published",
+  "job_id": "6e97b703-4aab-42fe-9e39-703617ee6a46",
+  "topic": "pm.topic.ml.modelselection",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "6e97b703-4aab-42fe-9e39-703617ee6a46",
+    "json": {
+      "job_id": "6e97b703-4aab-42fe-9e39-703617ee6a46",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "c5de1c82-040c-40d3-8c36-17d0b2d3d665",
+        "input_encryption_key": "[redacted]",
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "file_format": "csv",
+        "algorithm_type": "train_test_split",
+        "algorithm_params": {
+          "test_size": 0.2,
+          "random_state": 42,
+          "shuffle": true,
+          "stratify": false
+        }
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-bfb036b3b02642058501d7c116579081-02-ModelSelection-Dataset.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "model-selection"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true,
+        "stratify": false
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:05:04.9485932+00:00",
+    "end_time": "2026-12-05T13:05:05.0481322+00:00",
+    "elapsed_milliseconds": 99.54,
+    "job_id": "6e97b703-4aab-42fe-9e39-703617ee6a46",
+    "status": "processing",
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:05:35.1645874+00:00",
+    "end_time": "2026-12-05T13:05:35.3361104+00:00",
+    "elapsed_milliseconds": 171.52,
+    "job_id": "6e97b703-4aab-42fe-9e39-703617ee6a46",
+    "status": "processing",
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:06:05.4870135+00:00",
+    "end_time": "2026-12-05T13:06:05.9602405+00:00",
+    "elapsed_milliseconds": 473.22,
+    "job_id": "6e97b703-4aab-42fe-9e39-703617ee6a46",
+    "status": "completed",
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 34 entries (preview)</summary>
+
+Showing 2 of 34 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:05:47.9398779+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:05:48.7764963+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "6e97b703-4aab-42fe-9e39-703617ee6a46",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "6e97b703-4aab-42fe-9e39-703617ee6a46",
+  "execution": {
+    "executionName": "spmrgmlcae3caj4-2v6n8",
+    "jobName": "spmrgmlcae3caj4",
+    "container": {
+      "hostname": "worker-0290",
+      "replicaName": "worker-0290",
+      "processId": 1
+    }
+  },
+  "algorithm_type": "train_test_split",
+  "stats": {
+    "row_count": 442,
+    "column_count": 11,
+    "feature_count": 10,
+    "training_row_count": 353,
+    "test_row_count": 89,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [
+      "target"
+    ],
+    "file_format": "csv",
+    "task_type": "split",
+    "metrics": {
+      "artifact_count": 4
+    }
+  },
+  "effective_params": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "shuffle": true,
+    "stratify": false
+  },
+  "learned": {
+    "fold_count": 1,
+    "fold_sizes": [
+      {
+        "train": 353,
+        "test": 89
+      }
+    ]
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T13:05:48.589892+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "model-selection-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "result.json",
+    "train.csv",
+    "test.csv",
+    "train_indices.csv",
+    "test_indices.csv"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (6 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:06:09.1941947+00:00",
+    "end_time": "2026-12-05T13:06:11.253297+00:00",
+    "elapsed_milliseconds": 2059.08,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "ab55409c-b5df-4e32-a15b-7e4fb21ef49b",
+    "uploaded_blob_id": "48df87ce-b4de-4936-bbde-5da3d282d4d0",
+    "filename": "00ddebef-3376-4de4-8875-7f506fabc610.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1592,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:06:11.2897374+00:00",
+    "end_time": "2026-12-05T13:06:12.0765928+00:00",
+    "elapsed_milliseconds": 786.85,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "ab55409c-b5df-4e32-a15b-7e4fb21ef49b",
+    "uploaded_blob_id": "650fc313-6f54-4999-965c-5f02e48061e0",
+    "filename": "60a38e0d-5cf1-4301-83a9-db4afbcf0ff8.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 1863,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:06:12.1125323+00:00",
+    "end_time": "2026-12-05T13:06:13.7988931+00:00",
+    "elapsed_milliseconds": 1686.34,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "ab55409c-b5df-4e32-a15b-7e4fb21ef49b",
+    "uploaded_blob_id": "1f2ab276-4730-4be4-9a5b-2701fedb0337",
+    "filename": "daa747bf-9ee6-4853-88ea-ea44f84f016c.csv",
+    "source_path": "train.csv",
+    "source_format": "csv",
+    "size_bytes": 70645,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:06:13.8341839+00:00",
+    "end_time": "2026-12-05T13:06:15.2397812+00:00",
+    "elapsed_milliseconds": 1405.58,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "ab55409c-b5df-4e32-a15b-7e4fb21ef49b",
+    "uploaded_blob_id": "60aeab2b-e065-4014-a611-c0eef8739ebe",
+    "filename": "a8dbf251-00f9-49c1-9843-cdb9645f68f1.csv",
+    "source_path": "test.csv",
+    "source_format": "csv",
+    "size_bytes": 17853,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:06:15.2787564+00:00",
+    "end_time": "2026-12-05T13:06:19.3177803+00:00",
+    "elapsed_milliseconds": 4038.97,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "ab55409c-b5df-4e32-a15b-7e4fb21ef49b",
+    "uploaded_blob_id": "69271cda-4f78-4979-bf19-eb18478dac7f",
+    "filename": "b4815edf-3b5e-45d1-96d7-aea65492cf55.csv",
+    "source_path": "train_indices.csv",
+    "source_format": "csv",
+    "size_bytes": 1341,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:06:19.3594215+00:00",
+    "end_time": "2026-12-05T13:06:20.0877264+00:00",
+    "elapsed_milliseconds": 728.3,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "ab55409c-b5df-4e32-a15b-7e4fb21ef49b",
+    "uploaded_blob_id": "4263a86b-6b52-4554-aac7-101b3b6350f3",
+    "filename": "0e28394f-049b-4ec9-8c7b-df3ecf3ae115.csv",
+    "source_path": "test_indices.csv",
+    "source_format": "csv",
+    "size_bytes": 337,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 3. Impute / SimpleImputer with Train
+
+SDK step: `PipelineSteps.impute(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T13:06:20.1438011+00:00",
+  "end_time": "2026-12-05T13:06:20.1917098+00:00",
+  "elapsed_milliseconds": 47.91,
+  "status": "published",
+  "job_id": "11ade46d-31ca-41a6-93b3-95427037817f",
+  "topic": "pm.topic.ml.impute",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "11ade46d-31ca-41a6-93b3-95427037817f",
+    "json": {
+      "job_id": "11ade46d-31ca-41a6-93b3-95427037817f",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "1f2ab276-4730-4be4-9a5b-2701fedb0337",
+        "input_encryption_key": "[redacted]",
+        "classifier_type": "SimpleImputer",
+        "classifier_params": {
+          "strategy": "mean",
+          "add_indicator": false,
+          "keep_empty_features": true
+        },
+        "data_type": "numeric",
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "target_column": "target",
+        "keep_other_columns": true,
+        "file_format": "csv",
+        "missing_tokens": [
+          "",
+          "NA",
+          "NaN",
+          "nan",
+          "null",
+          "?"
+        ]
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-bfb036b3b02642058501d7c116579081-03-Impute-Train.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "impute"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:06:20.2417738+00:00",
+    "end_time": "2026-12-05T13:06:20.3082787+00:00",
+    "elapsed_milliseconds": 66.5,
+    "job_id": "11ade46d-31ca-41a6-93b3-95427037817f",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:06:50.4366751+00:00",
+    "end_time": "2026-12-05T13:06:50.4943095+00:00",
+    "elapsed_milliseconds": 57.63,
+    "job_id": "11ade46d-31ca-41a6-93b3-95427037817f",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:07:20.6533743+00:00",
+    "end_time": "2026-12-05T13:07:21.1274027+00:00",
+    "elapsed_milliseconds": 474.02,
+    "job_id": "11ade46d-31ca-41a6-93b3-95427037817f",
+    "status": "completed",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 40 entries (preview)</summary>
+
+Showing 2 of 40 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:07:05.3471373+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:07:05.9249715+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "11ade46d-31ca-41a6-93b3-95427037817f",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "job_id": "11ade46d-31ca-41a6-93b3-95427037817f",
+  "execution": {
+    "execution_name": "spmrgmlcae2caj6-fsvqk",
+    "job_name": "spmrgmlcae2caj6",
+    "container": {
+      "hostname": "worker-0291",
+      "replica_name": "worker-0291",
+      "process_id": 1
+    }
+  },
+  "classifier_type": "SimpleImputer",
+  "stats": {
+    "row_count": 353,
+    "column_count": 11,
+    "feature_count": 10,
+    "training_row_count": 282,
+    "test_row_count": 71,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [],
+    "file_format": "csv",
+    "task_type": "tabular_imputation",
+    "metrics": {
+      "input_missing_cells": 0,
+      "input_missing_by_feature": {
+        "age": 0,
+        "sex": 0,
+        "bmi": 0,
+        "bp": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0,
+        "s6": 0
+      },
+      "input_missing_rate": 0,
+      "output_columns": 10,
+      "fit_scope": "training",
+      "training_missing_cells": 0,
+      "holdout_missing_cells": 0,
+      "output_missing_cells": 0,
+      "output_is_missing_indicators": false
+    }
+  },
+  "effective_params": {
+    "imputer": {
+      "strategy": "mean",
+      "fill_value": null,
+      "add_indicator": false,
+      "keep_empty_features": true
+    },
+    "data_type": "numeric"
+  },
+  "learned": {
+    "input_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_column": "target",
+    "target_preserved": true,
+    "keep_other_columns": true,
+    "preserved_columns": [
+      "target"
+    ],
+    "transformed_values_file": "imputed.csv",
+    "compatibility_predictions_file": "predictions.csv",
+    "input_missing_mask_file": "missingness.csv",
+    "reusable_fitted_imputer": "model.joblib"
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T13:07:05.779551+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "text-imputation-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "predictions.csv",
+    "imputed.csv",
+    "missingness.csv",
+    "feature_names.csv",
+    "row_partitions.csv",
+    "result.json"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (7 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:07:31.4717163+00:00",
+    "end_time": "2026-12-05T13:07:33.7768773+00:00",
+    "elapsed_milliseconds": 2305.13,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1c2875d5-64e3-40d5-9850-ac5f042889ea",
+    "uploaded_blob_id": "c1c190a1-962e-4878-be01-e16202052fa2",
+    "filename": "c69738db-fd67-4000-867a-33359d12337c.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 903,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:07:33.8680317+00:00",
+    "end_time": "2026-12-05T13:07:35.6638445+00:00",
+    "elapsed_milliseconds": 1795.79,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1c2875d5-64e3-40d5-9850-ac5f042889ea",
+    "uploaded_blob_id": "d3923e2b-fbea-4c51-8504-ba573e04319c",
+    "filename": "f719e00c-7186-4d28-a80e-a90d0f0438f9.csv",
+    "source_path": "predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 75427,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:07:35.7124796+00:00",
+    "end_time": "2026-12-05T13:07:36.4964202+00:00",
+    "elapsed_milliseconds": 783.93,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1c2875d5-64e3-40d5-9850-ac5f042889ea",
+    "uploaded_blob_id": "8af1e91e-2000-408b-aa1c-0264f37e5b2f",
+    "filename": "c7c7431a-dc08-4a74-9734-64fb8ac39b24.csv",
+    "source_path": "imputed.csv",
+    "source_format": "csv",
+    "size_bytes": 75427,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:07:36.5323223+00:00",
+    "end_time": "2026-12-05T13:07:37.2848536+00:00",
+    "elapsed_milliseconds": 752.52,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1c2875d5-64e3-40d5-9850-ac5f042889ea",
+    "uploaded_blob_id": "dae7b815-6880-4dc1-8753-b42126832fb0",
+    "filename": "822e88ce-908a-4764-a542-fb06805dff4b.csv",
+    "source_path": "missingness.csv",
+    "source_format": "csv",
+    "size_bytes": 8839,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:07:37.320906+00:00",
+    "end_time": "2026-12-05T13:07:38.0478911+00:00",
+    "elapsed_milliseconds": 726.97,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1c2875d5-64e3-40d5-9850-ac5f042889ea",
+    "uploaded_blob_id": "519a840e-955d-4aff-ad99-c8c51a97c5dc",
+    "filename": "f5e21dc7-b2a9-411c-bd76-e49b0200b274.csv",
+    "source_path": "feature_names.csv",
+    "source_format": "csv",
+    "size_bytes": 289,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:07:38.1034473+00:00",
+    "end_time": "2026-12-05T13:07:39.402062+00:00",
+    "elapsed_milliseconds": 1298.59,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1c2875d5-64e3-40d5-9850-ac5f042889ea",
+    "uploaded_blob_id": "a50d8e97-5d8e-4e43-a016-852d3a34cc01",
+    "filename": "4099fe2a-bbf6-4464-b74c-d0e7cba77f34.csv",
+    "source_path": "row_partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 4782,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:07:39.4360988+00:00",
+    "end_time": "2026-12-05T13:07:40.6753022+00:00",
+    "elapsed_milliseconds": 1239.18,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "1c2875d5-64e3-40d5-9850-ac5f042889ea",
+    "uploaded_blob_id": "6edb42d9-e753-4e84-be3e-38f36a47a29c",
+    "filename": "9f5ac1a4-f288-4abe-99c0-b6bda0b236c0.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 2974,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 4. Impute / SimpleImputer with Test
+
+SDK step: `PipelineSteps.impute(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T13:07:40.7116048+00:00",
+  "end_time": "2026-12-05T13:07:40.8090093+00:00",
+  "elapsed_milliseconds": 97.4,
+  "status": "published",
+  "job_id": "5118f1a7-6df4-485b-9e4b-1ab19796953b",
+  "topic": "pm.topic.ml.impute",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "5118f1a7-6df4-485b-9e4b-1ab19796953b",
+    "json": {
+      "job_id": "5118f1a7-6df4-485b-9e4b-1ab19796953b",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "60aeab2b-e065-4014-a611-c0eef8739ebe",
+        "input_encryption_key": "[redacted]",
+        "classifier_type": "SimpleImputer",
+        "classifier_params": {
+          "strategy": "mean",
+          "add_indicator": false,
+          "keep_empty_features": true
+        },
+        "data_type": "numeric",
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "target_column": "target",
+        "keep_other_columns": true,
+        "file_format": "csv",
+        "missing_tokens": [
+          "",
+          "NA",
+          "NaN",
+          "nan",
+          "null",
+          "?"
+        ]
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-bfb036b3b02642058501d7c116579081-03-Impute-Test.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "impute"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:07:40.8564505+00:00",
+    "end_time": "2026-12-05T13:07:40.905869+00:00",
+    "elapsed_milliseconds": 49.42,
+    "job_id": "5118f1a7-6df4-485b-9e4b-1ab19796953b",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:08:11.0172286+00:00",
+    "end_time": "2026-12-05T13:08:11.0824241+00:00",
+    "elapsed_milliseconds": 65.19,
+    "job_id": "5118f1a7-6df4-485b-9e4b-1ab19796953b",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:08:41.1722405+00:00",
+    "end_time": "2026-12-05T13:08:41.877338+00:00",
+    "elapsed_milliseconds": 705.09,
+    "job_id": "5118f1a7-6df4-485b-9e4b-1ab19796953b",
+    "status": "completed",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 40 entries (preview)</summary>
+
+Showing 2 of 40 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:08:19.3867762+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:08:20.4416542+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "5118f1a7-6df4-485b-9e4b-1ab19796953b",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "job_id": "5118f1a7-6df4-485b-9e4b-1ab19796953b",
+  "execution": {
+    "execution_name": "spmrgmlcae2caj6-q7f8l",
+    "job_name": "spmrgmlcae2caj6",
+    "container": {
+      "hostname": "worker-0292",
+      "replica_name": "worker-0292",
+      "process_id": 1
+    }
+  },
+  "classifier_type": "SimpleImputer",
+  "stats": {
+    "row_count": 89,
+    "column_count": 11,
+    "feature_count": 10,
+    "training_row_count": 71,
+    "test_row_count": 18,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [],
+    "file_format": "csv",
+    "task_type": "tabular_imputation",
+    "metrics": {
+      "input_missing_cells": 0,
+      "input_missing_by_feature": {
+        "age": 0,
+        "sex": 0,
+        "bmi": 0,
+        "bp": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0,
+        "s6": 0
+      },
+      "input_missing_rate": 0,
+      "output_columns": 10,
+      "fit_scope": "training",
+      "training_missing_cells": 0,
+      "holdout_missing_cells": 0,
+      "output_missing_cells": 0,
+      "output_is_missing_indicators": false
+    }
+  },
+  "effective_params": {
+    "imputer": {
+      "strategy": "mean",
+      "fill_value": null,
+      "add_indicator": false,
+      "keep_empty_features": true
+    },
+    "data_type": "numeric"
+  },
+  "learned": {
+    "input_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_column": "target",
+    "target_preserved": true,
+    "keep_other_columns": true,
+    "preserved_columns": [
+      "target"
+    ],
+    "transformed_values_file": "imputed.csv",
+    "compatibility_predictions_file": "predictions.csv",
+    "input_missing_mask_file": "missingness.csv",
+    "reusable_fitted_imputer": "model.joblib"
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T13:08:20.095381+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "text-imputation-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "predictions.csv",
+    "imputed.csv",
+    "missingness.csv",
+    "feature_names.csv",
+    "row_partitions.csv",
+    "result.json"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (7 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:08:44.7649038+00:00",
+    "end_time": "2026-12-05T13:08:45.9634763+00:00",
+    "elapsed_milliseconds": 1198.56,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "72480ee7-ae68-425c-ba18-52b0a3664097",
+    "uploaded_blob_id": "e4ae8566-4a55-4b63-909f-6f0bf83e7f78",
+    "filename": "4503cc8f-b2ed-46d6-ad3f-c0b08a2ee960.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 898,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:08:46.0144661+00:00",
+    "end_time": "2026-12-05T13:08:46.7585297+00:00",
+    "elapsed_milliseconds": 744.05,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "72480ee7-ae68-425c-ba18-52b0a3664097",
+    "uploaded_blob_id": "6214aefe-f86a-4df9-a7e6-398f9a79219d",
+    "filename": "12e2bfff-ad80-4cb4-a5bd-5d439ef0e7c4.csv",
+    "source_path": "predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 19003,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:08:46.7932924+00:00",
+    "end_time": "2026-12-05T13:08:47.5586034+00:00",
+    "elapsed_milliseconds": 765.3,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "72480ee7-ae68-425c-ba18-52b0a3664097",
+    "uploaded_blob_id": "7a4dbd19-a722-4c7f-a9ec-fa119c4d2f0f",
+    "filename": "ad47c3de-c211-44d5-8c1b-9e77c5e5877e.csv",
+    "source_path": "imputed.csv",
+    "source_format": "csv",
+    "size_bytes": 19003,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:08:47.5938893+00:00",
+    "end_time": "2026-12-05T13:08:48.3474284+00:00",
+    "elapsed_milliseconds": 753.53,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "72480ee7-ae68-425c-ba18-52b0a3664097",
+    "uploaded_blob_id": "046d9cb7-19bf-4486-a3e6-9a5b5a06b330",
+    "filename": "b3b7144e-5789-4052-9303-ddf4fe916245.csv",
+    "source_path": "missingness.csv",
+    "source_format": "csv",
+    "size_bytes": 2250,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:08:48.4044388+00:00",
+    "end_time": "2026-12-05T13:08:50.2831633+00:00",
+    "elapsed_milliseconds": 1878.7,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "72480ee7-ae68-425c-ba18-52b0a3664097",
+    "uploaded_blob_id": "d8f028f0-4bcd-48c3-91fc-01dec5390e31",
+    "filename": "744fe889-1ae1-4326-bbe0-1804fddb6e92.csv",
+    "source_path": "feature_names.csv",
+    "source_format": "csv",
+    "size_bytes": 289,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:08:50.3218093+00:00",
+    "end_time": "2026-12-05T13:08:51.1044689+00:00",
+    "elapsed_milliseconds": 782.65,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "72480ee7-ae68-425c-ba18-52b0a3664097",
+    "uploaded_blob_id": "4e4735c2-c815-4bd8-8eaa-b1c4ed57e15f",
+    "filename": "8a1ddf51-c989-4caa-8df7-ac3f41d1aba1.csv",
+    "source_path": "row_partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 1150,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:08:51.1413429+00:00",
+    "end_time": "2026-12-05T13:08:51.9429931+00:00",
+    "elapsed_milliseconds": 801.64,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "72480ee7-ae68-425c-ba18-52b0a3664097",
+    "uploaded_blob_id": "3a7b4508-831d-43bf-a076-6e6af368fa28",
+    "filename": "8e3aa38f-0673-4ba0-baf3-87e769b0dc79.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 2972,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 5. Preprocessing / StandardScaler with Train
+
+SDK step: `PipelineSteps.preprocessing(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T13:08:51.988015+00:00",
+  "end_time": "2026-12-05T13:08:52.0461732+00:00",
+  "elapsed_milliseconds": 58.16,
+  "status": "published",
+  "job_id": "5def8b0d-46f0-40b3-8298-b54417fea7be",
+  "topic": "pm.topic.ml.preprocessing",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "5def8b0d-46f0-40b3-8298-b54417fea7be",
+    "json": {
+      "job_id": "5def8b0d-46f0-40b3-8298-b54417fea7be",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "8af1e91e-2000-408b-aa1c-0264f37e5b2f",
+        "input_encryption_key": "[redacted]",
+        "preprocessor_type": "StandardScaler",
+        "preprocessor_params": {},
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-bfb036b3b02642058501d7c116579081-04-Preprocessing-Train.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "preprocessing"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "keep_other_columns": true,
+      "generate_graphs": true
+    },
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:08:52.0949651+00:00",
+    "end_time": "2026-12-05T13:08:52.1672387+00:00",
+    "elapsed_milliseconds": 72.27,
+    "job_id": "5def8b0d-46f0-40b3-8298-b54417fea7be",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:09:22.2673166+00:00",
+    "end_time": "2026-12-05T13:09:22.3194815+00:00",
+    "elapsed_milliseconds": 52.16,
+    "job_id": "5def8b0d-46f0-40b3-8298-b54417fea7be",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:09:52.4097835+00:00",
+    "end_time": "2026-12-05T13:09:53.8955439+00:00",
+    "elapsed_milliseconds": 1485.74,
+    "job_id": "5def8b0d-46f0-40b3-8298-b54417fea7be",
+    "status": "completed",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 42 entries (preview)</summary>
+
+Showing 2 of 42 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:09:34.9203224+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:09:35.770711+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "5def8b0d-46f0-40b3-8298-b54417fea7be",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "5def8b0d-46f0-40b3-8298-b54417fea7be",
+  "execution": {
+    "executionName": "spmrgmlcae1caj2-5cbjp",
+    "jobName": "spmrgmlcae1caj2",
+    "container": {
+      "hostname": "worker-0293",
+      "replicaName": "worker-0293",
+      "processId": 1
+    }
+  },
+  "preprocessor_type": "StandardScaler",
+  "operation_kind": "transformer",
+  "stats": {
+    "row_count": 353,
+    "column_count": 13,
+    "feature_count": 10,
+    "training_row_count": 353,
+    "test_row_count": 0,
+    "output_feature_count": 10,
+    "output_column_count": 13,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "retained_columns": [
+      "row_index",
+      "partition",
+      "target"
+    ],
+    "target_column": "target",
+    "file_format": "csv",
+    "task_type": "preprocessing",
+    "sparse_output": false,
+    "cross_fitted_training": false
+  },
+  "effective_params": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "learned": {
+    "n_features_in": 10,
+    "n_samples_seen": 353,
+    "mean": [
+      0.001441807607278148,
+      0.00018389145609893742,
+      0.0017356583405780778,
+      0.0011793881813458773,
+      -0.0005555101229526259,
+      -0.0008060091702002777,
+      -0.0009890039230743442,
+      0.0003765533923998853,
+      0.001216059223300718,
+      0.0018910080220641125
+    ],
+    "var": [
+      0.0021407637900217272,
+      0.0022635200481368255,
+      0.0022286204345852803,
+      0.0023425615648250096,
+      0.002277014787542453,
+      0.0022623046095960582,
+      0.0022068368869518824,
+      0.002277411124444579,
+      0.002281061417208716,
+      0.00233402323623437
+    ],
+    "scale": [
+      0.04626838866895763,
+      0.04757646527577291,
+      0.047208266591618045,
+      0.04840001616554492,
+      0.047718076108980476,
+      0.047563690033428425,
+      0.046976982522847106,
+      0.047722228829389125,
+      0.04776045872066888,
+      0.048311729799649795
+    ]
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T13:09:35.315320+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "preprocessing-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "transformed.csv",
+    "partitions.csv",
+    "result.json",
+    "graphs/dimensions.png",
+    "graphs/distribution.png"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (6 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:09:55.9008456+00:00",
+    "end_time": "2026-12-05T13:10:05.2421358+00:00",
+    "elapsed_milliseconds": 9341.18,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "0306c6ca-6a25-4b01-b435-44090ec3ef12",
+    "uploaded_blob_id": "db746fd4-7302-4f95-9812-c220b43ac58c",
+    "filename": "0b16f7a6-c4de-456f-882c-753cb899564c.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1196,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:05.2754368+00:00",
+    "end_time": "2026-12-05T13:10:06.0990712+00:00",
+    "elapsed_milliseconds": 823.62,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "0306c6ca-6a25-4b01-b435-44090ec3ef12",
+    "uploaded_blob_id": "2e71894b-479b-4e36-82c4-4b5aff279576",
+    "filename": "970129ac-f209-40c0-b4b1-2ca050bd940d.csv",
+    "source_path": "transformed.csv",
+    "source_format": "csv",
+    "size_bytes": 75678,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:06.1309258+00:00",
+    "end_time": "2026-12-05T13:10:06.8912337+00:00",
+    "elapsed_milliseconds": 760.3,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "0306c6ca-6a25-4b01-b435-44090ec3ef12",
+    "uploaded_blob_id": "326743e3-9113-4ce4-89d6-8e42b4a8da5e",
+    "filename": "b5370fa6-3613-4892-81be-20bbb4c76918.csv",
+    "source_path": "partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 4499,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:06.9245215+00:00",
+    "end_time": "2026-12-05T13:10:07.6966765+00:00",
+    "elapsed_milliseconds": 772.15,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "0306c6ca-6a25-4b01-b435-44090ec3ef12",
+    "uploaded_blob_id": "e72d3e72-31ab-4370-9951-59c3eeb09015",
+    "filename": "d7e85088-bad8-4029-82a7-c1f174892d69.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 3071,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:07.766216+00:00",
+    "end_time": "2026-12-05T13:10:08.5084289+00:00",
+    "elapsed_milliseconds": 742.2,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "0306c6ca-6a25-4b01-b435-44090ec3ef12",
+    "uploaded_blob_id": "cc159f3b-7482-4eda-8ec0-5beb0567af45",
+    "filename": "f8897d4b-238a-4d6b-9ac1-51a869d06b8a.png",
+    "source_path": "graphs/dimensions.png",
+    "source_format": "png",
+    "size_bytes": 20811,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:08.54163+00:00",
+    "end_time": "2026-12-05T13:10:09.4630954+00:00",
+    "elapsed_milliseconds": 921.45,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "0306c6ca-6a25-4b01-b435-44090ec3ef12",
+    "uploaded_blob_id": "3765e3c9-560b-4b7f-a674-2e80084bcc6c",
+    "filename": "7aa2a15b-5430-420f-9c24-96838a40b1bd.png",
+    "source_path": "graphs/distribution.png",
+    "source_format": "png",
+    "size_bytes": 25146,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 6. Preprocessing / StandardScaler with Test
+
+SDK step: `PipelineSteps.preprocessing(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T13:10:09.5146818+00:00",
+  "end_time": "2026-12-05T13:10:09.5927808+00:00",
+  "elapsed_milliseconds": 78.1,
+  "status": "published",
+  "job_id": "d2b4b069-07f2-4443-b204-1a2f913265ba",
+  "topic": "pm.topic.ml.preprocessing",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "d2b4b069-07f2-4443-b204-1a2f913265ba",
+    "json": {
+      "job_id": "d2b4b069-07f2-4443-b204-1a2f913265ba",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "input_blob_id": "7a4dbd19-a722-4c7f-a9ec-fa119c4d2f0f",
+        "input_encryption_key": "[redacted]",
+        "preprocessor_type": "StandardScaler",
+        "preprocessor_params": {},
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-bfb036b3b02642058501d7c116579081-04-Preprocessing-Test.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "preprocessing"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "keep_other_columns": true,
+      "generate_graphs": true
+    },
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (2 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:10:09.6294295+00:00",
+    "end_time": "2026-12-05T13:10:09.676918+00:00",
+    "elapsed_milliseconds": 47.49,
+    "job_id": "d2b4b069-07f2-4443-b204-1a2f913265ba",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:10:39.7679276+00:00",
+    "end_time": "2026-12-05T13:10:40.2160822+00:00",
+    "elapsed_milliseconds": 448.15,
+    "job_id": "d2b4b069-07f2-4443-b204-1a2f913265ba",
+    "status": "completed",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 42 entries (preview)</summary>
+
+Showing 2 of 42 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:10:35.4873156+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:10:36.3801455+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "d2b4b069-07f2-4443-b204-1a2f913265ba",
+      "elapsed_seconds": 0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "d2b4b069-07f2-4443-b204-1a2f913265ba",
+  "execution": {
+    "executionName": "spmrgmlcae1caj2-kxg85",
+    "jobName": "spmrgmlcae1caj2",
+    "container": {
+      "hostname": "worker-0294",
+      "replicaName": "worker-0294",
+      "processId": 1
+    }
+  },
+  "preprocessor_type": "StandardScaler",
+  "operation_kind": "transformer",
+  "stats": {
+    "row_count": 89,
+    "column_count": 13,
+    "feature_count": 10,
+    "training_row_count": 89,
+    "test_row_count": 0,
+    "output_feature_count": 10,
+    "output_column_count": 13,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "retained_columns": [
+      "row_index",
+      "partition",
+      "target"
+    ],
+    "target_column": "target",
+    "file_format": "csv",
+    "task_type": "preprocessing",
+    "sparse_output": false,
+    "cross_fitted_training": false
+  },
+  "effective_params": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "learned": {
+    "n_features_in": 10,
+    "n_samples_seen": 89,
+    "mean": [
+      -0.005718630172687523,
+      -0.0007293672359878027,
+      -0.006884128024990496,
+      -0.004677798067585558,
+      0.002203315431486213,
+      0.003196867832367613,
+      0.0039226784814072385,
+      -0.0014935207586196304,
+      -0.004823246132866442,
+      -0.007500290244816013
+    ],
+    "var": [
+      0.0027041125777464356,
+      0.002257507191253376,
+      0.002337255642070839,
+      0.0019172728117390968,
+      0.0021985706505383102,
+      0.002250197407819533,
+      0.002463728317730986,
+      0.0022002842309528444,
+      0.002159470041832987,
+      0.0019080995890122761
+    ],
+    "scale": [
+      0.052001082467064426,
+      0.047513231749201995,
+      0.04834517185894408,
+      0.04378667390587114,
+      0.04688891820609972,
+      0.04743624571801117,
+      0.04963595791088338,
+      0.046907187412515414,
+      0.04647009836263516,
+      0.04368179928771566
+    ]
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-05T13:10:36.026719+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "preprocessing-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "transformed.csv",
+    "partitions.csv",
+    "result.json",
+    "graphs/dimensions.png",
+    "graphs/distribution.png"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (6 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:10:44.4967023+00:00",
+    "end_time": "2026-12-05T13:10:45.3451599+00:00",
+    "elapsed_milliseconds": 848.45,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "601e1741-feee-4345-a5c4-b64fb4dd00cc",
+    "uploaded_blob_id": "5c8ee204-ce73-4257-b1f4-00f3ed910afb",
+    "filename": "a782244a-318c-4fb7-924c-ecdf0f463710.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1199,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:45.3933535+00:00",
+    "end_time": "2026-12-05T13:10:47.5439783+00:00",
+    "elapsed_milliseconds": 2150.6,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "601e1741-feee-4345-a5c4-b64fb4dd00cc",
+    "uploaded_blob_id": "f28258c6-fce1-4c99-a9d7-efeee60b6484",
+    "filename": "3e7130c2-3e4c-4d75-bc01-dcc0ce8fffeb.csv",
+    "source_path": "transformed.csv",
+    "source_format": "csv",
+    "size_bytes": 19106,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:47.5792444+00:00",
+    "end_time": "2026-12-05T13:10:48.5328403+00:00",
+    "elapsed_milliseconds": 953.58,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "601e1741-feee-4345-a5c4-b64fb4dd00cc",
+    "uploaded_blob_id": "e01c2ba0-76b1-4e89-8620-3a409b0f4c4b",
+    "filename": "54dc9fdc-cbec-4c1b-965c-976a59574fd9.csv",
+    "source_path": "partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 1078,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:48.5690213+00:00",
+    "end_time": "2026-12-05T13:10:49.4531117+00:00",
+    "elapsed_milliseconds": 884.08,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "601e1741-feee-4345-a5c4-b64fb4dd00cc",
+    "uploaded_blob_id": "10f5fe61-77f7-4b15-9be2-8cb62a662f5b",
+    "filename": "d4e3a98d-c4ec-49b1-8c38-7f68a229abe1.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 3063,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:49.4859396+00:00",
+    "end_time": "2026-12-05T13:10:50.2728109+00:00",
+    "elapsed_milliseconds": 786.86,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "601e1741-feee-4345-a5c4-b64fb4dd00cc",
+    "uploaded_blob_id": "c0f0b18b-cd2a-4c96-99db-99f16cf4600c",
+    "filename": "c16d16fe-9f26-4eac-9ac9-b39b68c7057b.png",
+    "source_path": "graphs/dimensions.png",
+    "source_format": "png",
+    "size_bytes": 20811,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:10:50.3119588+00:00",
+    "end_time": "2026-12-05T13:11:06.9043152+00:00",
+    "elapsed_milliseconds": 16592.12,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "601e1741-feee-4345-a5c4-b64fb4dd00cc",
+    "uploaded_blob_id": "43a6425c-5bf2-4845-abdd-40d24c00492c",
+    "filename": "ddc395f5-c130-4a83-b2d8-e4855a644f6a.png",
+    "source_path": "graphs/distribution.png",
+    "source_format": "png",
+    "size_bytes": 22673,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 7. Tree / DecisionTreeRegressor with Both
+
+SDK step: `PipelineSteps.tree(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-05T13:11:06.9501746+00:00",
+  "end_time": "2026-12-05T13:11:07.0289455+00:00",
+  "elapsed_milliseconds": 78.77,
+  "status": "published",
+  "job_id": "6e37a052-503d-4b3f-82fa-79b14b285287",
+  "topic": "pm.topic.ml.tree",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "6e37a052-503d-4b3f-82fa-79b14b285287",
+    "json": {
+      "job_id": "6e37a052-503d-4b3f-82fa-79b14b285287",
+      "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+      "input": {
+        "train_blob_id": "2e71894b-479b-4e36-82c4-4b5aff279576",
+        "train_encryption_key": "[redacted]",
+        "test_blob_id": "f28258c6-fce1-4c99-a9d7-efeee60b6484",
+        "test_encryption_key": "[redacted]",
+        "classifier_type": "DecisionTreeRegressor",
+        "classifier_params": {
+          "criterion": "squared_error",
+          "splitter": "best",
+          "random_state": 42
+        },
+        "feature_columns": [
+          "age",
+          "sex",
+          "bmi",
+          "bp",
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-bfb036b3b02642058501d7c116579081-05-Tree-Both.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "tree"
+        ],
+        "encryption_key": "[redacted]",
+        "artifact_contract_version": "2.0"
+      },
+      "target_column": "target",
+      "evaluation": null,
+      "tree_artifacts": {
+        "plot_max_depth": 4,
+        "text_max_depth": 10,
+        "dot_max_depth": null,
+        "precision": 3,
+        "filled": true,
+        "rounded": true,
+        "node_ids": true,
+        "proportion": false,
+        "fontsize": 8
+      }
+    },
+    "topic": "pm.topic.ml.tree",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:11:07.0768584+00:00",
+    "end_time": "2026-12-05T13:11:07.9612071+00:00",
+    "elapsed_milliseconds": 884.34,
+    "job_id": "6e37a052-503d-4b3f-82fa-79b14b285287",
+    "status": "processing",
+    "topic": "pm.topic.ml.tree",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:11:38.1034053+00:00",
+    "end_time": "2026-12-05T13:11:38.1765866+00:00",
+    "elapsed_milliseconds": 73.18,
+    "job_id": "6e37a052-503d-4b3f-82fa-79b14b285287",
+    "status": "processing",
+    "topic": "pm.topic.ml.tree",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-05T13:12:08.2754489+00:00",
+    "end_time": "2026-12-05T13:12:08.755314+00:00",
+    "elapsed_milliseconds": 479.86,
+    "job_id": "6e37a052-503d-4b3f-82fa-79b14b285287",
+    "status": "completed",
+    "topic": "pm.topic.ml.tree",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 59 entries (preview)</summary>
+
+Showing 2 of 59 entries. The complete log response is available in the execution trace above.
+
+```json
+[
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:11:48.8006529+00:00",
+    "log": "{\"status\":\"stage_started\",\"stage\":\"checking delivery count\",\"jobId\":null}"
+  },
+  {
+    "start_time": "0001-01-01T00:00:00+00:00",
+    "end_time": "0001-01-01T00:00:00+00:00",
+    "elapsed_milliseconds": 0,
+    "timestamp": "2026-12-05T13:11:52.6357531+00:00",
+    "log": "]}}"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "schema_version": "2.0",
+  "job_id": "6e37a052-503d-4b3f-82fa-79b14b285287",
+  "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+  "status": "succeeded",
+  "worker": {
+    "name": "tree",
+    "task_family": "regression",
+    "algorithm": "DecisionTreeRegressor"
+  },
+  "input": {
+    "mode": "prepared_train_test",
+    "partitions": {
+      "train": {
+        "blob_id": "2e71894b-479b-4e36-82c4-4b5aff279576",
+        "row_count": 353
+      },
+      "test": {
+        "blob_id": "f28258c6-fce1-4c99-a9d7-efeee60b6484",
+        "row_count": 89
+      }
+    },
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "target_columns": [
+      "target"
+    ]
+  },
+  "training": {
+    "effective_params": {
+      "ccp_alpha": 0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "metrics": {
+      "scope": "training",
+      "sample_count": 353,
+      "mean_absolute_error": 0,
+      "mean_squared_error": 0,
+      "root_mean_squared_error": 0,
+      "r2": 1
+    }
+  },
+  "evaluation": {
+    "partition": "test",
+    "metrics": {
+      "scope": "holdout",
+      "sample_count": 89,
+      "mean_absolute_error": 61.13483146067416,
+      "mean_squared_error": 6191,
+      "root_mean_squared_error": 78.68290792796108,
+      "r2": -0.16852070190956336
+    }
+  },
+  "artifact_files": [
+    "model/model.joblib",
+    "predictions/predictions.csv",
+    "extras/tree.dot",
+    "extras/tree.txt",
+    "graphs/tree.png",
+    "graphs/tree.svg",
+    "graphs/feature_importance.png",
+    "graphs/actual_vs_predicted.png",
+    "graphs/residuals.png",
+    "graphs/prediction_distribution.png",
+    "metrics/metrics.json",
+    "result.json"
+  ],
+  "extras": {
+    "algorithm": {
+      "learned": {
+        "n_features_in": 10,
+        "n_outputs": 1,
+        "node_count": 691,
+        "max_depth": 19,
+        "n_leaves": 346,
+        "max_features": 10,
+        "feature_importances": [
+          0.06458641413281103,
+          0.0066727567513250085,
+          0.4182322617922219,
+          0.06249360065493809,
+          0.08317684639358076,
+          0.05338883203596589,
+          0.06393600447762827,
+          0.0297881976770936,
+          0.1557951706522135,
+          0.06192991543222189
+        ]
+      },
+      "warnings": [],
+      "tree_artifacts": {
+        "plot_max_depth": 4,
+        "text_max_depth": 10,
+        "dot_max_depth": null,
+        "precision": 3,
+        "filled": true,
+        "rounded": true,
+        "node_ids": true,
+        "proportion": false,
+        "fontsize": 8
+      },
+      "data": {
+        "row_count": 442,
+        "column_count": 13,
+        "feature_count": 10,
+        "file_format": "csv"
+      },
+      "runtime": {
+        "captured_at_utc": "2026-12-05T13:11:49.779868+00:00",
+        "python": {
+          "version": "3.12.16",
+          "implementation": "CPython"
+        },
+        "packages": {
+          "scikit-learn": "1.9.1",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.1",
+          "joblib": "1.6.0",
+          "matplotlib": "3.11.2",
+          "azure-servicebus": "7.14.3",
+          "parallelmodel": "1.0.0"
+        },
+        "environment": {
+          "os": "Linux",
+          "os_release": "6.6.159.1-2.azl3",
+          "architecture": "x86_64",
+          "region": "uk1"
+        }
+      },
+      "execution": {
+        "executionName": "spmrgmlcae1caj4-6nv9s",
+        "jobName": "spmrgmlcae1caj4",
+        "container": {
+          "hostname": "worker-0295",
+          "replicaName": "worker-0295",
+          "processId": 1
+        }
+      }
+    },
+    "build": {
+      "built_at_utc": null,
+      "source": "unavailable",
+      "image_tag": null
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (12 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-05T13:12:10.9510455+00:00",
+    "end_time": "2026-12-05T13:12:11.832514+00:00",
+    "elapsed_milliseconds": 881.46,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "6380078d-927e-4c14-9370-1d58bc182afc",
+    "filename": "f2e397d2-bf63-4f28-81da-ac27f92303dd.joblib",
+    "source_path": "model/model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 10405,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:11.8697964+00:00",
+    "end_time": "2026-12-05T13:12:12.7657777+00:00",
+    "elapsed_milliseconds": 895.97,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "40bac5e4-e63a-49d6-a169-bacd9458f0ed",
+    "filename": "cea1757f-d2c8-4262-b8dd-72e2ebd46e7e.csv",
+    "source_path": "predictions/predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 9274,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:12.7985974+00:00",
+    "end_time": "2026-12-05T13:12:15.510789+00:00",
+    "elapsed_milliseconds": 2712.16,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "41a9405c-6dbc-4dc3-8553-74561a49bf39",
+    "filename": "6d7a4f28-62ce-4e94-b353-95409ec195a7.dot",
+    "source_path": "extras/tree.dot",
+    "source_format": "dot",
+    "size_bytes": 80939,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:15.5466625+00:00",
+    "end_time": "2026-12-05T13:12:16.3793827+00:00",
+    "elapsed_milliseconds": 832.71,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "f6b13880-cde8-4212-b13d-b71f9fbad71c",
+    "filename": "047423d8-63d0-4aae-ba3e-46dc6436af25.txt",
+    "source_path": "extras/tree.txt",
+    "source_format": "txt",
+    "size_bytes": 38676,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:16.4140562+00:00",
+    "end_time": "2026-12-05T13:12:18.3628095+00:00",
+    "elapsed_milliseconds": 1948.73,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "eab74f6c-596b-4909-81a8-566ccfca00f0",
+    "filename": "f4079aca-09ce-4f8e-a904-53ad1ee15867.png",
+    "source_path": "graphs/tree.png",
+    "source_format": "png",
+    "size_bytes": 585564,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:18.4069579+00:00",
+    "end_time": "2026-12-05T13:12:19.2698109+00:00",
+    "elapsed_milliseconds": 862.84,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "292744d5-522a-4bfb-96a0-3a93fca52f35",
+    "filename": "72a1c4a7-f777-4dcb-bf79-1d2e1793a937.svg",
+    "source_path": "graphs/tree.svg",
+    "source_format": "svg",
+    "size_bytes": 271217,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:19.3073042+00:00",
+    "end_time": "2026-12-05T13:12:20.6125212+00:00",
+    "elapsed_milliseconds": 1305.2,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "dc608180-99b0-42e1-82e8-fdcfc5fa53d6",
+    "filename": "dfc45407-474a-4f4e-8295-308b6c6d6a8b.png",
+    "source_path": "graphs/feature_importance.png",
+    "source_format": "png",
+    "size_bytes": 38955,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:20.6496063+00:00",
+    "end_time": "2026-12-05T13:12:21.5336387+00:00",
+    "elapsed_milliseconds": 884.02,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "331d9e9d-8534-41a7-bde7-bde28eb271bb",
+    "filename": "e7a6326d-3bd0-4cf9-b72c-0b0f19db4f12.png",
+    "source_path": "graphs/actual_vs_predicted.png",
+    "source_format": "png",
+    "size_bytes": 106196,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:21.5740256+00:00",
+    "end_time": "2026-12-05T13:12:22.3938595+00:00",
+    "elapsed_milliseconds": 819.82,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "55e63b46-f42b-427c-ac67-e7106555916a",
+    "filename": "48f12eec-ca78-4919-80ca-df0a0b2d76e9.png",
+    "source_path": "graphs/residuals.png",
+    "source_format": "png",
+    "size_bytes": 77203,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:22.4339253+00:00",
+    "end_time": "2026-12-05T13:12:23.8868331+00:00",
+    "elapsed_milliseconds": 1452.89,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "4f3c092e-70fa-499d-ab01-645835f282d6",
+    "filename": "4a27719e-18fc-4d4e-a22e-b1043f9f89d1.png",
+    "source_path": "graphs/prediction_distribution.png",
+    "source_format": "png",
+    "size_bytes": 30807,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:23.9259922+00:00",
+    "end_time": "2026-12-05T13:12:24.7556002+00:00",
+    "elapsed_milliseconds": 829.6,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "2b56bc90-9f9b-4d52-84d7-5b2b5314133c",
+    "filename": "156f0d58-096c-4bc6-a421-0333ab50b0f6.json",
+    "source_path": "metrics/metrics.json",
+    "source_format": "json",
+    "size_bytes": 201,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-05T13:12:24.7910802+00:00",
+    "end_time": "2026-12-05T13:12:26.2529596+00:00",
+    "elapsed_milliseconds": 1461.86,
+    "status": "uploaded",
+    "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+    "source_blob_id": "9e81ba85-1056-4f8f-8030-5dc911d06f28",
+    "uploaded_blob_id": "37896849-45a5-49be-af65-613ae20d6eec",
+    "filename": "c1954b84-1b42-405c-9ea9-a0c684e113c7.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 4128,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+### 8. Predict / Auto with Both
+
+SDK step: `PipelineSteps.predict(...)`.
+
+<details>
+<summary>Predict</summary>
+
+```json
+{
+  "status": "success",
+  "request_id": "465ef1ca-08a8-4f42-9fbe-20653a5dfc46",
+  "model_id": "3b43bdba-aae1-462a-adb6-7e4f5516b5d2",
+  "model_blob_id": "6380078d-927e-4c14-9370-1d58bc182afc",
+  "model_type": "sklearn.tree._classes.DecisionTreeRegressor",
+  "requested_inference_type": "Auto",
+  "resolved_inference_type": "Predict",
+  "predictions": [
+    {
+      "row_index": 0,
+      "values": {
+        "prediction_0": 96
+      }
+    }
+  ],
+  "stats": {
+    "row_count": 1,
+    "feature_count": 10,
+    "output_count": 1,
+    "feature_columns": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "output_columns": [
+      "prediction_0"
+    ],
+    "input_layout": "numpy",
+    "output_summary": {
+      "prediction_0": {
+        "min": 96,
+        "max": 96,
+        "mean": 96
+      }
+    }
+  },
+  "training_metrics": {},
+  "evaluation_metrics": {},
+  "learned": {},
+  "warnings": [
+    "UserWarning"
+  ],
+  "elapsed_seconds": 0.008456
+}
+```
+
+</details>
+
+## Final pipeline status
+
+```text
+Pipeline status: Succeeded; EvaluationReady: false
+```
+
+The status above is the final line from the matching execution output.

@@ -1,0 +1,2802 @@
+---
+title: "KNeighborsRegressor with PipelineRegression"
+sidebar_label: "KNeighborsRegressor with PipelineRegression"
+sidebar_position: 13
+description: "ParallelModel .NET SDK diagnostic pipeline for KNeighborsRegressor using PipelineRegression, with recorded responses."
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# KNeighborsRegressor with PipelineRegression
+
+This example pairs the original C# integration test with its matching recorded execution output. It uses the live ParallelModel service, not mocks.
+
+| Property | Recorded value |
+| --- | --- |
+| Test file | `9.8.2.ML.Pipeline.Dataset.ModelSelection.Impute.Preprocessing.Neighbors.KNeighborsRegressor.cs` |
+| Output file | `outputs/pipeline/9.8.2.ML.Pipeline.Dataset.ModelSelection.Impute.Preprocessing.Neighbors.KNeighborsRegressor.text` |
+| Algorithm family | Nearest Neighbors |
+| Dataset | `PipelineRegression` |
+| Acquisition | Uploaded CSV |
+| Pipeline mode | `DiagnosticTraining` |
+| Pipeline status | `Succeeded` |
+| Evaluation ready | `false` |
+| Prediction | success |
+| Response events | 80 |
+
+:::caution Diagnostic training
+Independent partition fitting is enabled in this test. The pipeline succeeded, but `EvaluationReady` is `false`. Do not treat the results as leakage-safe validation or production readiness.
+:::
+
+## Prerequisites
+
+Use the ParallelModel .NET SDK and the original xUnit integration-test project. The test relies on `PipelineTestLogger` and `SharedEnvironmentHelper` from that project, which were not supplied in the test archive. Configure these environment variables before running:
+
+```dotenv
+PARALLELMODEL_REGION=<region>
+PARALLELMODEL_CLIENT_ID=<client-id>
+PARALLELMODEL_CLIENT_SECRET=<client-secret>
+PARALLELMODEL_MODEL_ID=<model-id>
+PARALLELMODEL_ENCRYPTION_KEY_1=<encryption-key>
+PARALLELMODEL_COMPUTE_SIZE=<compute-size>
+```
+
+Place `pipeline.regression.csv` in the test project’s `Datasets` directory (the source searches ancestor directories for it). The original fixture was not supplied. The recorded dataset has 240 rows and 8 feature columns.
+
+## How the pipeline works
+
+`DatasetUpload` → `ModelSelection` → `Impute` → `Preprocessing` → `Neighbors` → `Predict`
+
+| Dataset metadata | Recorded value |
+| --- | --- |
+| Rows | 240 |
+| Columns | 9 |
+| Feature count | 8 |
+| Target | `target` |
+| Format | `csv` |
+
+The configured steps execute in order. The SDK passes dataset and partition blob references to downstream steps. `RunAsync` invokes the response callback for each operation and the test throws unless the pipeline succeeds.
+
+## Run the integration test
+
+From the original test project directory:
+
+```bash
+dotnet test --filter "FullyQualifiedName~PipelineNeighborsDatasetUploadKNeighborsRegressor"
+```
+
+## .NET example
+
+The original test source is preserved below.
+
+```csharp
+namespace ParallelModel.Sdk.UnitTests;
+
+ 
+public sealed class PipelineNeighborsDatasetUploadKNeighborsRegressor(Xunit.ITestOutputHelper testOutputHelper)
+{
+    [Xunit.Fact]
+    [Xunit.Trait("Category", "Integration")]
+    public async System.Threading.Tasks.Task Run()
+    {
+        ParallelModel.Sdk.UnitTests.PipelineTestLogger pipelineTestLogger = new ParallelModel.Sdk.UnitTests.PipelineTestLogger(
+            testOutputHelper,
+            "9.8.2.ML.Pipeline.Dataset.ModelSelection.Impute.Preprocessing.Neighbors.KNeighborsRegressor.text");
+        try
+        {
+            ParallelModel.Sdk.UnitTests.Helpers.SharedEnvironmentHelper.LoadEnvIfAvailable();
+            System.Threading.CancellationToken cancellationToken = Xunit.TestContext.Current.CancellationToken;
+            System.Guid modelId = ParallelModel.Sdk.UnitTests.Helpers.SharedEnvironmentHelper.RequiredGuid("PARALLELMODEL_MODEL_ID");
+            string computeSize = ParallelModel.Sdk.UnitTests.Helpers.SharedEnvironmentHelper.Required("PARALLELMODEL_COMPUTE_SIZE");
+            string encryptionKey = ParallelModel.Sdk.UnitTests.Helpers.SharedEnvironmentHelper.Required("PARALLELMODEL_ENCRYPTION_KEY_1");
+            System.TimeSpan timeSpan1 = System.TimeSpan.FromSeconds(300);
+            System.TimeSpan timeSpan2 = System.TimeSpan.FromSeconds(30);
+            ParallelModel.Sdk.ParallelModelClient parallelModelClient = new ParallelModel.Sdk.ParallelModelClient(new ParallelModel.Sdk.Authentication.DefaultParallelModelAuthenticationOptions
+            {
+                Region = ParallelModel.Sdk.UnitTests.Helpers.SharedEnvironmentHelper.Required("PARALLELMODEL_REGION"),
+                ClientId = ParallelModel.Sdk.UnitTests.Helpers.SharedEnvironmentHelper.Required("PARALLELMODEL_CLIENT_ID"),
+                ClientSecret = ParallelModel.Sdk.UnitTests.Helpers.SharedEnvironmentHelper.Required("PARALLELMODEL_CLIENT_SECRET"),
+                Timeout = timeSpan1,
+                AutoRefreshToken = true,
+                RefreshBeforeExpiry = System.TimeSpan.FromMinutes(2),
+                RetryOnUnauthorized = true,
+                MaxRetries = 3
+            });
+            try
+            {
+                ParallelModel.Sdk.ML.Pipeline.Models.PipelineOptions pipelineOptions = new ParallelModel.Sdk.ML.Pipeline.Models.PipelineOptions
+                {
+                    Mode = ParallelModel.Sdk.ML.Pipeline.Models.PipelineMode.DiagnosticTraining,
+                    AllowIndependentPartitionFitForDiagnostics = true,
+                    ComputeSize = computeSize,
+                    DefaultOutputKeyReference = "key",
+                    ResolveEncryptionKey = _ => encryptionKey,
+                    ApiTimeout = timeSpan1,
+                    PollingInterval = timeSpan2
+                };
+                System.IO.DirectoryInfo? directoryInfo = new System.IO.DirectoryInfo(System.AppContext.BaseDirectory);
+                string datasetFileName = "pipeline.regression.csv";
+                while (directoryInfo is not null &&
+                    !System.IO.File.Exists(System.IO.Path.Combine(directoryInfo.FullName, "Datasets", datasetFileName)))
+                    directoryInfo = directoryInfo.Parent;
+                string datasetFilePath = directoryInfo is null
+                    ? throw new System.IO.FileNotFoundException($"Dataset not found: Datasets/{datasetFileName}")
+                    : System.IO.Path.Combine(directoryInfo.FullName, "Datasets", datasetFileName);
+                ParallelModel.Sdk.ML.Pipeline.ParallelModelPipeline parallelModelPipeline = parallelModelClient.PipelineClient
+                    .Create(modelId, pipelineOptions);
+                parallelModelPipeline.Configure(
+                    ParallelModel.Sdk.ML.Pipeline.PipelineSteps.DatasetUpload(
+                        filePath: datasetFilePath,
+                        targetColumn: "target",
+                        dataKind: ParallelModel.Sdk.ML.Pipeline.Models.PipelineDataKind.Numeric
+                    ),
+                    ParallelModel.Sdk.ML.Pipeline.PipelineSteps.ModelSelection((dataset, outputName) => new ParallelModel.Sdk.ML.ModelSelection.Models.Requests.TrainTestSplitJobSendRequestModel
+                    {
+                        Input = new ParallelModel.Sdk.ML.ModelSelection.Models.Requests.TrainTestSplitJobSendRequestModel.TrainTestSplitInputModel
+                        {
+                            InputBlobId = dataset.BlobId,
+                            FeatureColumns = System.Linq.Enumerable.ToList(dataset.FeatureColumns),
+                            TargetColumn = dataset.TargetColumn!,
+                            FileFormat = dataset.FileFormat,
+                            AlgorithmType = "train_test_split",
+                            AlgorithmParams = new ParallelModel.Sdk.ML.ModelSelection.Models.Requests.TrainTestSplitJobSendRequestModel.TrainTestSplitAlgorithmParamsModel
+                            {
+                                TestSize = 0.2,
+                                RandomState = 42,
+                                Shuffle = true,
+                                Stratify = false
+                            },
+                            Evaluation = new ParallelModel.Sdk.ML.ModelSelection.Models.Requests.TrainTestSplitJobSendRequestModel.TrainTestSplitInputEvaluationModel
+                            {
+                                TestSize = 0.2,
+                                RandomState = 42,
+                                Shuffle = true,
+                                Stratify = false
+                            },
+                            GenerateGraphs = false
+                        },
+                        Output = new ParallelModel.Sdk.ML.ModelSelection.Models.Requests.ParallelModelModelSelectionOutputModel { Name = outputName, Tags = ["pipeline", "model-selection"] },
+                        RequestTimeoutSeconds = 300
+                    }),
+                    ParallelModel.Sdk.ML.Pipeline.PipelineSteps.Impute((partition, outputName) => new ParallelModel.Sdk.ML.Impute.Models.Requests.SimpleImputerJobSendRequestModel
+                    {
+                        Input = new ParallelModel.Sdk.ML.Impute.Models.Requests.SimpleImputerJobSendRequestModel.SimpleImputerInputModel
+                        {
+                            InputBlobId = partition.BlobId,
+                            ClassifierType = "SimpleImputer",
+                            ClassifierParams = new ParallelModel.Sdk.ML.Impute.Models.Requests.SimpleImputerJobSendRequestModel.SimpleImputerClassifierParamsModel
+                            {
+                                Strategy = "mean",
+                                AddIndicator = false,
+                                KeepEmptyFeatures = true
+                            },
+                            DataType = "numeric",
+                            FeatureColumns = System.Linq.Enumerable.ToList(partition.FeatureColumns),
+                            FileFormat = partition.FileFormat,
+                            MissingTokens = ["", "NA", "NaN", "nan", "null", "?"],
+                            TargetColumn = partition.TargetColumn!,
+                            KeepOtherColumns = true,
+                            Evaluation = new ParallelModel.Sdk.ML.Impute.Models.Requests.SimpleImputerJobSendRequestModel.SimpleImputerEvaluationModel
+                            {
+                                TestSize = 0.2,
+                                RandomState = 42,
+                                Shuffle = true
+                            },
+                            GenerateGraphs = false
+                        },
+                        Output = new ParallelModel.Sdk.ML.Impute.Models.Requests.ParallelModelImputeOutputModel { Name = outputName, Tags = ["pipeline", "impute"] },
+                        RequestTimeoutSeconds = 300
+                    }),
+                    ParallelModel.Sdk.ML.Pipeline.PipelineSteps.Preprocessing((partition, outputName) => new ParallelModel.Sdk.ML.Preprocessing.Models.Requests.StandardScalerJobSendRequestModel
+                    {
+                        Input = new ParallelModel.Sdk.ML.Preprocessing.Models.Requests.StandardScalerJobSendRequestModel.StandardScalerInputModel
+                        {
+                            InputBlobId = partition.BlobId,
+                            PreprocessorType = "StandardScaler",
+                            PreprocessorParams = new ParallelModel.Sdk.ML.Preprocessing.Models.Requests.StandardScalerJobSendRequestModel.StandardScalerParams(),
+                            FeatureColumns = System.Linq.Enumerable.ToList(partition.FeatureColumns),
+                            TargetColumn = partition.TargetColumn,
+                            FileFormat = partition.FileFormat,
+                            KeepOtherColumns = true,
+                            GenerateGraphs = true
+                        },
+                        Output = new ParallelModel.Sdk.ML.Preprocessing.Models.Requests.ParallelModelPreprocessingOutputModel { Name = outputName, Tags = ["pipeline", "preprocessing"] },
+                        RequestTimeoutSeconds = 300
+                    }),
+                    ParallelModel.Sdk.ML.Pipeline.PipelineSteps.Neighbors((partitions, outputName) => new ParallelModel.Sdk.ML.Neighbors.Models.Requests.KNeighborsRegressorJobSendRequestModel
+                    {
+                        Input = new ParallelModel.Sdk.ML.Neighbors.Models.Requests.KNeighborsRegressorJobSendRequestModel.KNeighborsRegressorInputModel
+                        {
+                            TrainBlobId = partitions.Train.BlobId,
+                            TestBlobId = partitions.Test.BlobId,
+                            ClassifierType = "KNeighborsRegressor",
+                            ClassifierParams = new ParallelModel.Sdk.ML.Neighbors.Models.Requests.KNeighborsRegressorJobSendRequestModel.KNeighborsRegressorParamsModel
+                            {
+                                NNeighbors = 5,
+                                Weights = "distance"
+                            },
+                            FeatureColumns = System.Linq.Enumerable.ToList(partitions.Train.FeatureColumns),
+                            FileFormat = partitions.Train.FileFormat,
+                            TargetColumn = partitions.Train.TargetColumn!,
+                            GenerateGraphs = true
+                        },
+                        Output = new ParallelModel.Sdk.ML.Neighbors.Models.Requests.ParallelModelNeighborsOutputModel { Name = outputName, Tags = ["pipeline", "neighbors"] },
+                        RequestTimeoutSeconds = 300
+                    }),
+                    ParallelModel.Sdk.ML.Pipeline.PipelineSteps.Predict(
+                        inferenceType: "Auto",
+                        inputKind: ParallelModel.Sdk.ML.Pipeline.Models.PipelinePredictionInputKind.Transformed,
+                        inputValues: new double[] { 0.2, -0.1, 0.4, -0.2, 0.1, 0.3, -0.4, 0.5 }
+                    )
+                );
+                ParallelModel.Sdk.ML.Pipeline.Models.PipelineRunResult pipelineRunResult = await parallelModelPipeline.RunAsync(new ParallelModel.Sdk.ML.Pipeline.Models.PipelineCallbacks
+                {
+                    OnResponse = (pipelineResponseEvent, _) =>
+                    {
+                        pipelineTestLogger.WriteLine($"{pipelineResponseEvent.Module}/{pipelineResponseEvent.Algorithm} | {pipelineResponseEvent.Partition} | {pipelineResponseEvent.Operation}");
+                        pipelineTestLogger.WriteLine(System.Text.Json.JsonSerializer.Serialize(pipelineResponseEvent.Response, pipelineResponseEvent.Response.GetType()));
+                        return System.Threading.Tasks.Task.CompletedTask;
+                    }
+                }, cancellationToken);
+                pipelineTestLogger.WriteLine($"Pipeline status: {pipelineRunResult.Status}; EvaluationReady: {pipelineRunResult.EvaluationReady}");
+                if (pipelineRunResult.Status == ParallelModel.Sdk.ML.Pipeline.Models.PipelineExecutionStatus.Cancelled)
+                    throw new System.OperationCanceledException("Pipeline cancelled.", pipelineRunResult.Failure?.Exception);
+                if (pipelineRunResult.Status != ParallelModel.Sdk.ML.Pipeline.Models.PipelineExecutionStatus.Succeeded)
+                    throw new System.InvalidOperationException("Pipeline failed.", pipelineRunResult.Failure?.Exception);
+            }
+            finally
+            {
+                parallelModelClient.Dispose();
+            }
+        }
+        catch (System.Exception exception)
+        {
+            pipelineTestLogger.WriteLine(exception.ToString());
+            throw;
+        }
+        finally
+        {
+            pipelineTestLogger.Save();
+        }
+    }
+}
+```
+
+## Recorded responses
+
+The JSON trace retains all callback responses in recorded order. Encryption keys and storage account names are redacted; identifiers are consistently pseudonymised. Worker log previews show first and last entries; the download contains the complete arrays.
+
+<a href={useBaseUrl("/examples/dotnet/neighbors/k-neighbors-regressor-pipeline-regression.json")} download>Download the complete execution trace (JSON)</a>
+
+### Pipeline stages
+
+| Stage | Partition | Response events | Operations |
+| --- | --- | --- | --- |
+| `Dataset/Upload` | Dataset | 3 | Upload, Download, Inspect |
+| `ModelSelection/TrainTestSplit` | Dataset | 10 | Send, Status, Logs, Result, Extract |
+| `ModelSelection/TrainTestSplit` | Train | 1 | Extract |
+| `ModelSelection/TrainTestSplit` | Test | 1 | Extract |
+| `Impute/SimpleImputer` | Train | 12 | Send, Status, Logs, Result, Extract |
+| `Impute/SimpleImputer` | Test | 13 | Send, Status, Logs, Result, Extract |
+| `Preprocessing/StandardScaler` | Train | 12 | Send, Status, Logs, Result, Extract |
+| `Preprocessing/StandardScaler` | Test | 12 | Send, Status, Logs, Result, Extract |
+| `Neighbors/KNeighborsRegressor` | Both | 15 | Send, Status, Logs, Result, Extract |
+| `Predict/Auto` | Both | 1 | Predict |
+
+### 1. Dataset / Upload with Dataset
+
+SDK step: `PipelineSteps.DatasetUpload(...)`.
+
+<details>
+<summary>Upload</summary>
+
+```json
+{
+  "StatusCode": 200,
+  "Data": {
+    "id": "c152c121-66b3-51a9-8a0d-939b96bc277f",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "application_id": "7460fed7760d57dfab3d064bc37ba6f4",
+    "name": "pipeline.regression.csv",
+    "description": "",
+    "blob_name": "55a55c03b08a5f6fab023fa9d973e812/9d0c0ba9d5365e0c83961246561a2dae.csv",
+    "container_name": "models",
+    "storage_account_name": "[storage-account]",
+    "blob_version_id": "2026-12-04T14:01:46.1963608Z",
+    "file_size_bytes": 25224,
+    "record_status": "Available",
+    "record_type": "Generic",
+    "extension_type": "Csv",
+    "access_tier": "Hot",
+    "is_encrypted": true,
+    "encryption_algorithm_name": "CustomerProvidedAes256",
+    "created_by": "7460fed7760d57dfab3d064bc37ba6f4",
+    "created_at": "2026-12-04T14:01:46.2318572+00:00",
+    "modified_by": "7460fed7760d57dfab3d064bc37ba6f4",
+    "modified_at": "2026-12-04T14:01:46.2318572+00:00",
+    "is_deleted": false,
+    "deleted_by": "",
+    "deleted_at": null,
+    "last_access_by": "7460fed7760d57dfab3d064bc37ba6f4",
+    "last_access_at": "2026-12-04T14:01:46.2318572+00:00",
+    "tags": [
+      "datasets",
+      "pipeline"
+    ]
+  },
+  "Text": "{\"id\":\"c152c121-66b3-51a9-8a0d-939b96bc277f\",\"model_id\":\"55a55c03-b08a-5f6f-ab02-3fa9d973e812\",\"application_id\":\"7460fed7760d57dfab3d064bc37ba6f4\",\"name\":\"pipeline.regression.csv\",\"description\":\"\",\"blob_name\":\"55a55c03b08a5f6fab023fa9d973e812/9d0c0ba9d5365e0c83961246561a2dae.csv\",\"container_name\":\"models\",\"storage_account_name\":\"[storage-account]\",\"blob_version_id\":\"2026-12-04T14:01:46.1963608Z\",\"file_size_bytes\":25224,\"record_status\":\"Available\",\"record_type\":\"Generic\",\"extension_type\":\"Csv\",\"access_tier\":\"Hot\",\"is_encrypted\":true,\"encryption_algorithm_name\":\"CustomerProvidedAes256\",\"created_by\":\"7460fed7760d57dfab3d064bc37ba6f4\",\"created_at\":\"2026-12-04T14:01:46.2318572+00:00\",\"modified_by\":\"7460fed7760d57dfab3d064bc37ba6f4\",\"modified_at\":\"2026-12-04T14:01:46.2318572+00:00\",\"is_deleted\":false,\"deleted_by\":\"\",\"deleted_at\":null,\"last_access_by\":\"7460fed7760d57dfab3d064bc37ba6f4\",\"last_access_at\":\"2026-12-04T14:01:46.2318572+00:00\",\"tags\":[\"datasets\",\"pipeline\"]}",
+  "Headers": {
+    "Date": "Fri, 04 Dec 2026 14:01:46 GMT",
+    "Cache-Control": "private",
+    "Transfer-Encoding": "chunked",
+    "api-supported-versions": "1.0",
+    "X-Powered-By": "ASP.NET",
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "Ok": true,
+  "StatusCodeNumber": 200
+}
+```
+
+</details>
+
+<details>
+<summary>Download</summary>
+
+```json
+{
+  "BlobId": "c152c121-66b3-51a9-8a0d-939b96bc277f",
+  "FileName": "pipeline.regression.csv",
+  "FileSizeBytes": 25224
+}
+```
+
+</details>
+
+<details>
+<summary>Inspect</summary>
+
+```json
+{
+  "FileName": "pipeline.regression.csv",
+  "FileExtension": ".csv",
+  "FileFormat": "csv",
+  "DataKind": 1,
+  "Columns": [
+    "feature_1",
+    "feature_2",
+    "feature_3",
+    "feature_4",
+    "feature_5",
+    "feature_6",
+    "feature_7",
+    "feature_8",
+    "target"
+  ],
+  "FeatureColumns": [
+    "feature_1",
+    "feature_2",
+    "feature_3",
+    "feature_4",
+    "feature_5",
+    "feature_6",
+    "feature_7",
+    "feature_8"
+  ],
+  "TargetColumn": "target",
+  "ColumnDataTypes": {
+    "feature_1": "numeric",
+    "feature_2": "numeric",
+    "feature_3": "numeric",
+    "feature_4": "numeric",
+    "feature_5": "numeric",
+    "feature_6": "numeric",
+    "feature_7": "numeric",
+    "feature_8": "numeric",
+    "target": "numeric"
+  },
+  "RowCount": 240,
+  "ColumnCount": 9,
+  "FileSizeBytes": 25224
+}
+```
+
+</details>
+
+
+### 2. ModelSelection / TrainTestSplit with Dataset
+
+SDK step: `PipelineSteps.ModelSelection(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-04T14:01:57.6064668+00:00",
+  "end_time": "2026-12-04T14:01:57.6972559+00:00",
+  "elapsed_milliseconds": 90.79,
+  "status": "published",
+  "job_id": "c282da96-0d94-5d15-a3fe-b113e831fed8",
+  "topic": "pm.topic.ml.modelselection",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "c282da96-0d94-5d15-a3fe-b113e831fed8",
+    "json": {
+      "job_id": "c282da96-0d94-5d15-a3fe-b113e831fed8",
+      "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+      "input": {
+        "input_blob_id": "c152c121-66b3-51a9-8a0d-939b96bc277f",
+        "input_encryption_key": "[redacted]",
+        "feature_columns": [
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8"
+        ],
+        "file_format": "csv",
+        "algorithm_type": "train_test_split",
+        "algorithm_params": {
+          "test_size": 0.2,
+          "random_state": 42,
+          "shuffle": true,
+          "stratify": false
+        }
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-864f9a68e5d05a2696796bff24fe5e8f-02-ModelSelection-Dataset.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "model-selection"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true,
+        "stratify": false
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:01:57.7307694+00:00",
+    "end_time": "2026-12-04T14:01:58.2225993+00:00",
+    "elapsed_milliseconds": 491.82,
+    "job_id": "c282da96-0d94-5d15-a3fe-b113e831fed8",
+    "status": "processing",
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:02:28.2870444+00:00",
+    "end_time": "2026-12-04T14:02:29.2270929+00:00",
+    "elapsed_milliseconds": 940.03,
+    "job_id": "c282da96-0d94-5d15-a3fe-b113e831fed8",
+    "status": "processing",
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:02:59.4029951+00:00",
+    "end_time": "2026-12-04T14:02:59.9747815+00:00",
+    "elapsed_milliseconds": 571.78,
+    "job_id": "c282da96-0d94-5d15-a3fe-b113e831fed8",
+    "status": "completed",
+    "topic": "pm.topic.ml.modelselection",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 34 entries (preview)</summary>
+
+```json
+[
+  {
+    "timestamp": "2026-12-04T14:02:33.9579246+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "timestamp": "2026-12-04T14:02:34.6552072+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "c282da96-0d94-5d15-a3fe-b113e831fed8",
+      "elapsed_seconds": 0.0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "c282da96-0d94-5d15-a3fe-b113e831fed8",
+  "execution": {
+    "executionName": "spmrgmlcae3caj4-m2dxj",
+    "jobName": "spmrgmlcae3caj4",
+    "container": {
+      "hostname": "spmrgmlcae3caj4-m2dxj-vqksg",
+      "replicaName": "spmrgmlcae3caj4-m2dxj-vqksg",
+      "processId": 1
+    }
+  },
+  "algorithm_type": "train_test_split",
+  "stats": {
+    "row_count": 240,
+    "column_count": 9,
+    "feature_count": 8,
+    "training_row_count": 192,
+    "test_row_count": 48,
+    "feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "target_columns": [
+      "target"
+    ],
+    "file_format": "csv",
+    "task_type": "split",
+    "metrics": {
+      "artifact_count": 4
+    }
+  },
+  "effective_params": {
+    "estimator": null,
+    "cv": null,
+    "n_jobs": null,
+    "param_name": null,
+    "param_range": null,
+    "classifier": null,
+    "method": null,
+    "threshold": null,
+    "response_method": null,
+    "param_grid": null,
+    "param_distributions": null,
+    "n_iter": null,
+    "random_state": 42,
+    "n_splits": null,
+    "shuffle": true,
+    "train_sizes": null,
+    "p": null,
+    "n_permutations": null,
+    "n_repeats": null,
+    "test_size": 0.2,
+    "stratify": false,
+    "thresholds": null,
+    "store_cv_results": null
+  },
+  "learned": {
+    "estimator": null,
+    "mean_validation_scores": null,
+    "fold_count": 1,
+    "fold_sizes": [
+      {
+        "train": 192,
+        "test": 48
+      }
+    ],
+    "fit_time": null,
+    "score_time": null,
+    "test_score": null,
+    "prediction_count": null,
+    "scores": null,
+    "mean_score": null,
+    "std_score": null,
+    "threshold": null,
+    "best_score": null,
+    "best_index": null,
+    "best_params": null,
+    "best_estimator": null,
+    "train_sizes": null,
+    "candidate_count": null,
+    "score": null,
+    "p_value": null
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-04T14:02:34.5191+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "model-selection-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "result.json",
+    "train.csv",
+    "test.csv",
+    "train_indices.csv",
+    "test_indices.csv"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (4 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:03:03.7865236+00:00",
+    "end_time": "2026-12-04T14:03:05.3393527+00:00",
+    "elapsed_milliseconds": 1552.81,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "d11ee09c-47d1-5862-9843-47a643b6a9dd",
+    "uploaded_blob_id": "ff3b5a05-1f6d-5c75-8cd1-a2a6d39881b8",
+    "filename": "0e75ccdd-2c48-506e-99db-a3d5aa3fd1ef.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1115,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:05.3804836+00:00",
+    "end_time": "2026-12-04T14:03:07.8313928+00:00",
+    "elapsed_milliseconds": 2450.89,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "d11ee09c-47d1-5862-9843-47a643b6a9dd",
+    "uploaded_blob_id": "643bb0e1-8061-5223-8734-55ec130682bc",
+    "filename": "9cbec2e2-bfd5-5e57-b9a4-d936119d608f.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 1890,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:09.6393183+00:00",
+    "end_time": "2026-12-04T14:03:10.501032+00:00",
+    "elapsed_milliseconds": 861.7,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "d11ee09c-47d1-5862-9843-47a643b6a9dd",
+    "uploaded_blob_id": "428f2ffb-2989-588f-ae18-5187ace24797",
+    "filename": "8bff0d48-7c62-572f-88ab-ad8fee9a9236.csv",
+    "source_path": "train_indices.csv",
+    "source_format": "csv",
+    "size_bytes": 689,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:10.5504829+00:00",
+    "end_time": "2026-12-04T14:03:11.3498532+00:00",
+    "elapsed_milliseconds": 799.36,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "d11ee09c-47d1-5862-9843-47a643b6a9dd",
+    "uploaded_blob_id": "fb834d0c-45ad-58ed-a379-6215daa4b2a8",
+    "filename": "814162a4-892b-5201-9e49-837e01bfa9a3.csv",
+    "source_path": "test_indices.csv",
+    "source_format": "csv",
+    "size_bytes": 181,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+
+### 3. ModelSelection / TrainTestSplit with Train
+
+SDK step: `PipelineSteps.ModelSelection(...)`.
+
+<details>
+<summary>Extract</summary>
+
+```json
+{
+  "start_time": "2026-12-04T14:03:07.8708468+00:00",
+  "end_time": "2026-12-04T14:03:08.7614264+00:00",
+  "elapsed_milliseconds": 890.57,
+  "status": "uploaded",
+  "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+  "source_blob_id": "d11ee09c-47d1-5862-9843-47a643b6a9dd",
+  "uploaded_blob_id": "a7ca132d-3c27-54bb-9bae-6fabf4339c9f",
+  "filename": "168a0296-2c13-579b-b061-604843d31187.csv",
+  "source_path": "train.csv",
+  "source_format": "csv",
+  "size_bytes": 20015,
+  "upload_status_code": 200
+}
+```
+
+</details>
+
+
+### 4. ModelSelection / TrainTestSplit with Test
+
+SDK step: `PipelineSteps.ModelSelection(...)`.
+
+<details>
+<summary>Extract</summary>
+
+```json
+{
+  "start_time": "2026-12-04T14:03:08.8029343+00:00",
+  "end_time": "2026-12-04T14:03:09.6056557+00:00",
+  "elapsed_milliseconds": 802.71,
+  "status": "uploaded",
+  "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+  "source_blob_id": "d11ee09c-47d1-5862-9843-47a643b6a9dd",
+  "uploaded_blob_id": "53f90e71-3a31-5d0f-bb73-f242fe74d9a4",
+  "filename": "5fe6cbf5-7ab9-57cf-a9c3-bbbe9d05bcdd.csv",
+  "source_path": "test.csv",
+  "source_format": "csv",
+  "size_bytes": 5055,
+  "upload_status_code": 200
+}
+```
+
+</details>
+
+
+### 5. Impute / SimpleImputer with Train
+
+SDK step: `PipelineSteps.Impute(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-04T14:03:11.3862157+00:00",
+  "end_time": "2026-12-04T14:03:11.4699862+00:00",
+  "elapsed_milliseconds": 83.77,
+  "status": "published",
+  "job_id": "96131703-c329-572b-bd22-0592f229f1a9",
+  "topic": "pm.topic.ml.impute",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "96131703-c329-572b-bd22-0592f229f1a9",
+    "json": {
+      "job_id": "96131703-c329-572b-bd22-0592f229f1a9",
+      "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+      "input": {
+        "input_blob_id": "a7ca132d-3c27-54bb-9bae-6fabf4339c9f",
+        "input_encryption_key": "[redacted]",
+        "classifier_type": "SimpleImputer",
+        "classifier_params": {
+          "strategy": "mean",
+          "add_indicator": false,
+          "keep_empty_features": true
+        },
+        "data_type": "numeric",
+        "feature_columns": [
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8"
+        ],
+        "target_column": "target",
+        "keep_other_columns": true,
+        "file_format": "csv",
+        "missing_tokens": [
+          "",
+          "NA",
+          "NaN",
+          "nan",
+          "null",
+          "?"
+        ]
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-864f9a68e5d05a2696796bff24fe5e8f-03-Impute-Train.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "impute"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (2 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:03:11.5130102+00:00",
+    "end_time": "2026-12-04T14:03:11.61312+00:00",
+    "elapsed_milliseconds": 100.11,
+    "job_id": "96131703-c329-572b-bd22-0592f229f1a9",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:03:41.7491481+00:00",
+    "end_time": "2026-12-04T14:03:42.323205+00:00",
+    "elapsed_milliseconds": 574.05,
+    "job_id": "96131703-c329-572b-bd22-0592f229f1a9",
+    "status": "completed",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 13 entries (preview)</summary>
+
+```json
+[
+  {
+    "timestamp": "2026-12-04T14:03:40.0722536+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "timestamp": "2026-12-04T14:03:40.0735117+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "authenticating with ParallelModel (attempt 1/3)",
+      "jobId": "96131703-c329-572b-bd22-0592f229f1a9"
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "job_id": "96131703-c329-572b-bd22-0592f229f1a9",
+  "execution": {
+    "execution_name": "spmrgmlcae2caj6-zpnzz",
+    "job_name": "spmrgmlcae2caj6",
+    "container": {
+      "hostname": "spmrgmlcae2caj6-zpnzz-zbmk9",
+      "replica_name": "spmrgmlcae2caj6-zpnzz-zbmk9",
+      "process_id": 1
+    }
+  },
+  "classifier_type": "SimpleImputer",
+  "stats": {
+    "row_count": 192,
+    "column_count": 9,
+    "feature_count": 8,
+    "training_row_count": 153,
+    "test_row_count": 39,
+    "feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "target_columns": [],
+    "file_format": "csv",
+    "task_type": "tabular_imputation",
+    "metrics": {
+      "input_missing_cells": 0,
+      "input_missing_by_feature": {
+        "feature_1": 0,
+        "feature_2": 0,
+        "feature_3": 0,
+        "feature_4": 0,
+        "feature_5": 0,
+        "feature_6": 0,
+        "feature_7": 0,
+        "feature_8": 0
+      },
+      "input_missing_rate": 0.0,
+      "output_columns": 8,
+      "fit_scope": "training",
+      "training_missing_cells": 0,
+      "holdout_missing_cells": 0,
+      "output_missing_cells": 0,
+      "output_is_missing_indicators": false
+    }
+  },
+  "effective_params": {
+    "imputer": {
+      "strategy": "mean",
+      "fill_value": null,
+      "add_indicator": false,
+      "keep_empty_features": true
+    },
+    "data_type": "numeric"
+  },
+  "learned": {
+    "input_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "output_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "target_column": "target",
+    "target_preserved": true,
+    "keep_other_columns": true,
+    "preserved_columns": [
+      "target"
+    ],
+    "transformed_values_file": "imputed.csv",
+    "compatibility_predictions_file": "predictions.csv",
+    "input_missing_mask_file": "missingness.csv",
+    "reusable_fitted_imputer": "model.joblib"
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-04T14:03:40.671793+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "text-imputation-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "predictions.csv",
+    "imputed.csv",
+    "missingness.csv",
+    "feature_names.csv",
+    "row_partitions.csv",
+    "result.json"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (7 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:03:48.4134395+00:00",
+    "end_time": "2026-12-04T14:03:49.8827036+00:00",
+    "elapsed_milliseconds": 1469.25,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "619ffd7b-3c26-548d-8888-664d9422e239",
+    "uploaded_blob_id": "37c9db60-b0d1-51de-aac4-293625d823c4",
+    "filename": "648082f6-878e-5378-bc3e-3f60e173f5be.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 884,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:49.9453994+00:00",
+    "end_time": "2026-12-04T14:03:50.7758717+00:00",
+    "elapsed_milliseconds": 830.46,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "619ffd7b-3c26-548d-8888-664d9422e239",
+    "uploaded_blob_id": "7b15dbd5-8d58-50ef-a65c-a0bf17903225",
+    "filename": "4420efc5-7a4c-57c3-9e91-17aa855f489d.csv",
+    "source_path": "predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 22575,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:50.8120625+00:00",
+    "end_time": "2026-12-04T14:03:52.2028673+00:00",
+    "elapsed_milliseconds": 1390.79,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "619ffd7b-3c26-548d-8888-664d9422e239",
+    "uploaded_blob_id": "4d10f2c6-86a4-5047-9e3d-abf83d831850",
+    "filename": "98120b43-8dae-59e3-98d5-609b01d9be9d.csv",
+    "source_path": "imputed.csv",
+    "source_format": "csv",
+    "size_bytes": 22575,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:52.2474257+00:00",
+    "end_time": "2026-12-04T14:03:53.4317458+00:00",
+    "elapsed_milliseconds": 1184.31,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "619ffd7b-3c26-548d-8888-664d9422e239",
+    "uploaded_blob_id": "1a200b0a-fd57-5cf2-81f6-ea75912f0874",
+    "filename": "4e19bb34-e7ae-5916-86e2-19123a9a6f67.csv",
+    "source_path": "missingness.csv",
+    "source_format": "csv",
+    "size_bytes": 4077,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:53.4636543+00:00",
+    "end_time": "2026-12-04T14:03:55.5954887+00:00",
+    "elapsed_milliseconds": 2131.81,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "619ffd7b-3c26-548d-8888-664d9422e239",
+    "uploaded_blob_id": "0dedbffe-e5b7-58b2-8d4c-b2286f8f8bb8",
+    "filename": "c65848f6-1319-5b34-b4a2-fc7b4d3a5784.csv",
+    "source_path": "feature_names.csv",
+    "source_format": "csv",
+    "size_bytes": 345,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:55.6361344+00:00",
+    "end_time": "2026-12-04T14:03:56.4375218+00:00",
+    "elapsed_milliseconds": 801.38,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "619ffd7b-3c26-548d-8888-664d9422e239",
+    "uploaded_blob_id": "22654856-e12a-580a-adca-bccbaa31b4cc",
+    "filename": "fa273909-b9c6-5c53-adbd-52be12057197.csv",
+    "source_path": "row_partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 2560,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:03:56.479083+00:00",
+    "end_time": "2026-12-04T14:03:57.5226619+00:00",
+    "elapsed_milliseconds": 1043.57,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "619ffd7b-3c26-548d-8888-664d9422e239",
+    "uploaded_blob_id": "69b9a209-98bd-5f39-b0eb-642b1a4a7b37",
+    "filename": "b2216e80-9566-53db-86a5-774baf5c15a1.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 3077,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+
+### 6. Impute / SimpleImputer with Test
+
+SDK step: `PipelineSteps.Impute(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-04T14:03:57.5620751+00:00",
+  "end_time": "2026-12-04T14:03:57.6579191+00:00",
+  "elapsed_milliseconds": 95.84,
+  "status": "published",
+  "job_id": "309a3b88-27e3-5618-8921-bde0889c2c45",
+  "topic": "pm.topic.ml.impute",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "309a3b88-27e3-5618-8921-bde0889c2c45",
+    "json": {
+      "job_id": "309a3b88-27e3-5618-8921-bde0889c2c45",
+      "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+      "input": {
+        "input_blob_id": "53f90e71-3a31-5d0f-bb73-f242fe74d9a4",
+        "input_encryption_key": "[redacted]",
+        "classifier_type": "SimpleImputer",
+        "classifier_params": {
+          "strategy": "mean",
+          "add_indicator": false,
+          "keep_empty_features": true
+        },
+        "data_type": "numeric",
+        "feature_columns": [
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8"
+        ],
+        "target_column": "target",
+        "keep_other_columns": true,
+        "file_format": "csv",
+        "missing_tokens": [
+          "",
+          "NA",
+          "NaN",
+          "nan",
+          "null",
+          "?"
+        ]
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-864f9a68e5d05a2696796bff24fe5e8f-03-Impute-Test.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "impute"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "evaluation": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true
+      },
+      "generate_graphs": false
+    },
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:03:57.6919889+00:00",
+    "end_time": "2026-12-04T14:03:57.7911648+00:00",
+    "elapsed_milliseconds": 99.17,
+    "job_id": "309a3b88-27e3-5618-8921-bde0889c2c45",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:04:27.8741399+00:00",
+    "end_time": "2026-12-04T14:04:28.3788752+00:00",
+    "elapsed_milliseconds": 504.73,
+    "job_id": "309a3b88-27e3-5618-8921-bde0889c2c45",
+    "status": "processing",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:04:58.4561028+00:00",
+    "end_time": "2026-12-04T14:04:58.9950016+00:00",
+    "elapsed_milliseconds": 538.89,
+    "job_id": "309a3b88-27e3-5618-8921-bde0889c2c45",
+    "status": "completed",
+    "topic": "pm.topic.ml.impute",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 40 entries (preview)</summary>
+
+```json
+[
+  {
+    "timestamp": "2026-12-04T14:04:40.1038399+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "timestamp": "2026-12-04T14:04:40.8810814+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "309a3b88-27e3-5618-8921-bde0889c2c45",
+      "elapsed_seconds": 0.0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "job_id": "309a3b88-27e3-5618-8921-bde0889c2c45",
+  "execution": {
+    "execution_name": "spmrgmlcae2caj6-chd89",
+    "job_name": "spmrgmlcae2caj6",
+    "container": {
+      "hostname": "spmrgmlcae2caj6-chd89-86tfc",
+      "replica_name": "spmrgmlcae2caj6-chd89-86tfc",
+      "process_id": 1
+    }
+  },
+  "classifier_type": "SimpleImputer",
+  "stats": {
+    "row_count": 48,
+    "column_count": 9,
+    "feature_count": 8,
+    "training_row_count": 38,
+    "test_row_count": 10,
+    "feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "target_columns": [],
+    "file_format": "csv",
+    "task_type": "tabular_imputation",
+    "metrics": {
+      "input_missing_cells": 0,
+      "input_missing_by_feature": {
+        "feature_1": 0,
+        "feature_2": 0,
+        "feature_3": 0,
+        "feature_4": 0,
+        "feature_5": 0,
+        "feature_6": 0,
+        "feature_7": 0,
+        "feature_8": 0
+      },
+      "input_missing_rate": 0.0,
+      "output_columns": 8,
+      "fit_scope": "training",
+      "training_missing_cells": 0,
+      "holdout_missing_cells": 0,
+      "output_missing_cells": 0,
+      "output_is_missing_indicators": false
+    }
+  },
+  "effective_params": {
+    "imputer": {
+      "strategy": "mean",
+      "fill_value": null,
+      "add_indicator": false,
+      "keep_empty_features": true
+    },
+    "data_type": "numeric"
+  },
+  "learned": {
+    "input_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "output_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "target_column": "target",
+    "target_preserved": true,
+    "keep_other_columns": true,
+    "preserved_columns": [
+      "target"
+    ],
+    "transformed_values_file": "imputed.csv",
+    "compatibility_predictions_file": "predictions.csv",
+    "input_missing_mask_file": "missingness.csv",
+    "reusable_fitted_imputer": "model.joblib"
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-04T14:04:40.752599+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "text-imputation-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "predictions.csv",
+    "imputed.csv",
+    "missingness.csv",
+    "feature_names.csv",
+    "row_partitions.csv",
+    "result.json"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (7 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:05:03.6253251+00:00",
+    "end_time": "2026-12-04T14:05:04.427803+00:00",
+    "elapsed_milliseconds": 802.47,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "54e241a9-2d80-58cf-aa46-2226cff25e09",
+    "uploaded_blob_id": "c08c9210-f3c2-51e7-9240-706368dab10d",
+    "filename": "12f21635-8a95-58e1-9023-545efae856b3.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 879,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:05:04.4704909+00:00",
+    "end_time": "2026-12-04T14:05:05.3112494+00:00",
+    "elapsed_milliseconds": 840.75,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "54e241a9-2d80-58cf-aa46-2226cff25e09",
+    "uploaded_blob_id": "e2b3b723-64d6-5fde-9e15-954a12d82ece",
+    "filename": "b0f13b2f-5e7e-5af4-bf95-061e22de28ad.csv",
+    "source_path": "predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 5680,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:05:05.343595+00:00",
+    "end_time": "2026-12-04T14:05:06.3798128+00:00",
+    "elapsed_milliseconds": 1036.2,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "54e241a9-2d80-58cf-aa46-2226cff25e09",
+    "uploaded_blob_id": "a6142bca-b305-52d8-aebd-45fd63f6dae9",
+    "filename": "4340c1a2-beb2-5c2c-9423-f0592309103c.csv",
+    "source_path": "imputed.csv",
+    "source_format": "csv",
+    "size_bytes": 5680,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:05:06.4147774+00:00",
+    "end_time": "2026-12-04T14:05:08.2261593+00:00",
+    "elapsed_milliseconds": 1811.36,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "54e241a9-2d80-58cf-aa46-2226cff25e09",
+    "uploaded_blob_id": "0d32ee37-682f-5267-8cad-5330970eab17",
+    "filename": "308f4172-2ecb-50ed-9f5e-6248e33d8c99.csv",
+    "source_path": "missingness.csv",
+    "source_format": "csv",
+    "size_bytes": 1105,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:05:08.2650394+00:00",
+    "end_time": "2026-12-04T14:05:09.1623814+00:00",
+    "elapsed_milliseconds": 897.33,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "54e241a9-2d80-58cf-aa46-2226cff25e09",
+    "uploaded_blob_id": "5203fc70-e9cb-5246-8577-cd15f9dd2bf9",
+    "filename": "85c8d831-e028-58b0-8d41-d30b113853fb.csv",
+    "source_path": "feature_names.csv",
+    "source_format": "csv",
+    "size_bytes": 345,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:05:09.2121651+00:00",
+    "end_time": "2026-12-04T14:05:10.1452691+00:00",
+    "elapsed_milliseconds": 933.09,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "54e241a9-2d80-58cf-aa46-2226cff25e09",
+    "uploaded_blob_id": "87eba358-52d8-53e7-8a32-2a5ac8cc5242",
+    "filename": "10ecfdb7-3f1d-54da-a8ef-8f95ce39d0fb.csv",
+    "source_path": "row_partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 625,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:05:10.1790493+00:00",
+    "end_time": "2026-12-04T14:05:10.9652122+00:00",
+    "elapsed_milliseconds": 786.15,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "54e241a9-2d80-58cf-aa46-2226cff25e09",
+    "uploaded_blob_id": "b03d7f01-e0dc-5d6f-92ec-d9428fd1c6e2",
+    "filename": "6dad1a29-d7c2-534c-8f69-e39325860cec.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 3075,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+
+### 7. Preprocessing / StandardScaler with Train
+
+SDK step: `PipelineSteps.Preprocessing(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-04T14:05:11.0016844+00:00",
+  "end_time": "2026-12-04T14:05:11.0870913+00:00",
+  "elapsed_milliseconds": 85.41,
+  "status": "published",
+  "job_id": "2d07cb14-5984-5921-b870-12065e2d2cfe",
+  "topic": "pm.topic.ml.preprocessing",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "2d07cb14-5984-5921-b870-12065e2d2cfe",
+    "json": {
+      "job_id": "2d07cb14-5984-5921-b870-12065e2d2cfe",
+      "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+      "input": {
+        "input_blob_id": "4d10f2c6-86a4-5047-9e3d-abf83d831850",
+        "input_encryption_key": "[redacted]",
+        "preprocessor_type": "StandardScaler",
+        "preprocessor_params": {},
+        "feature_columns": [
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-864f9a68e5d05a2696796bff24fe5e8f-04-Preprocessing-Train.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "preprocessing"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "keep_other_columns": true,
+      "generate_graphs": true
+    },
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:05:11.1647568+00:00",
+    "end_time": "2026-12-04T14:05:11.3167579+00:00",
+    "elapsed_milliseconds": 152,
+    "job_id": "2d07cb14-5984-5921-b870-12065e2d2cfe",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:05:41.3682265+00:00",
+    "end_time": "2026-12-04T14:05:41.5805287+00:00",
+    "elapsed_milliseconds": 212.3,
+    "job_id": "2d07cb14-5984-5921-b870-12065e2d2cfe",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:06:11.6435754+00:00",
+    "end_time": "2026-12-04T14:06:12.6256357+00:00",
+    "elapsed_milliseconds": 982.05,
+    "job_id": "2d07cb14-5984-5921-b870-12065e2d2cfe",
+    "status": "completed",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 42 entries (preview)</summary>
+
+```json
+[
+  {
+    "timestamp": "2026-12-04T14:05:53.8903416+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "timestamp": "2026-12-04T14:05:54.729123+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "2d07cb14-5984-5921-b870-12065e2d2cfe",
+      "elapsed_seconds": 0.001
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "2d07cb14-5984-5921-b870-12065e2d2cfe",
+  "execution": {
+    "executionName": "spmrgmlcae1caj2-m6hlc",
+    "jobName": "spmrgmlcae1caj2",
+    "container": {
+      "hostname": "spmrgmlcae1caj2-m6hlc-2sk2g",
+      "replicaName": "spmrgmlcae1caj2-m6hlc-2sk2g",
+      "processId": 1
+    }
+  },
+  "preprocessor_type": "StandardScaler",
+  "operation_kind": "transformer",
+  "stats": {
+    "row_count": 192,
+    "column_count": 11,
+    "feature_count": 8,
+    "training_row_count": 192,
+    "test_row_count": 0,
+    "output_feature_count": 8,
+    "output_column_count": 11,
+    "feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "output_feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "retained_columns": [
+      "row_index",
+      "partition",
+      "target"
+    ],
+    "target_column": "target",
+    "file_format": "csv",
+    "task_type": "preprocessing",
+    "sparse_output": false,
+    "cross_fitted_training": false
+  },
+  "effective_params": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "learned": {
+    "n_features_in": 8,
+    "n_samples_seen": 192.0,
+    "mean": [
+      0.009941374687499999,
+      0.12114202937500002,
+      0.040450631093749995,
+      -0.06029971567708334,
+      -0.009952385260416686,
+      -0.010529185729166677,
+      0.052475835364583334,
+      0.05236350791666667
+    ],
+    "var": [
+      1.1278121942577872,
+      1.0331566872123743,
+      0.8652866131878246,
+      1.0333109819314614,
+      0.7985644525326056,
+      0.7864023490972419,
+      1.042329326480021,
+      1.04574718336689
+    ],
+    "scale": [
+      1.0619850254395244,
+      1.0164431549340938,
+      0.9302078333296407,
+      1.0165190514355653,
+      0.8936243352397055,
+      0.8867932955865431,
+      1.0209453102297013,
+      1.0226178090405478
+    ]
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-04T14:05:54.301172+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "preprocessing-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "transformed.csv",
+    "partitions.csv",
+    "result.json",
+    "graphs/dimensions.png",
+    "graphs/distribution.png"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (6 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:06:16.7409323+00:00",
+    "end_time": "2026-12-04T14:06:18.1528156+00:00",
+    "elapsed_milliseconds": 1411.87,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "c26f468a-ea5f-524d-b16c-bb5af63850a5",
+    "uploaded_blob_id": "4c6b72df-f345-514c-856f-b3340c9cc2ab",
+    "filename": "7392f95d-be16-5614-bfe8-4216fce440d5.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1150,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:06:18.3022133+00:00",
+    "end_time": "2026-12-04T14:06:19.1388386+00:00",
+    "elapsed_milliseconds": 836.61,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "c26f468a-ea5f-524d-b16c-bb5af63850a5",
+    "uploaded_blob_id": "bd94aea9-aabd-5a03-8478-8cc1a9ee9691",
+    "filename": "0cf71f3f-2cba-57ec-bac4-7511245ff314.csv",
+    "source_path": "transformed.csv",
+    "source_format": "csv",
+    "size_bytes": 35082,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:06:19.1759328+00:00",
+    "end_time": "2026-12-04T14:06:19.9932366+00:00",
+    "elapsed_milliseconds": 817.29,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "c26f468a-ea5f-524d-b16c-bb5af63850a5",
+    "uploaded_blob_id": "3f25e5d3-bed7-5427-8db5-3f93ad676126",
+    "filename": "f2553273-7a47-5ec8-9ac6-2360cef7bf44.csv",
+    "source_path": "partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 2406,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:06:20.0260219+00:00",
+    "end_time": "2026-12-04T14:06:20.8308863+00:00",
+    "elapsed_milliseconds": 804.85,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "c26f468a-ea5f-524d-b16c-bb5af63850a5",
+    "uploaded_blob_id": "5643199d-60ff-54d4-8465-ded16317ec15",
+    "filename": "e4ca5522-96b7-56e5-b72f-e15faf6cf6dd.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 2910,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:06:20.8668854+00:00",
+    "end_time": "2026-12-04T14:06:21.7539668+00:00",
+    "elapsed_milliseconds": 887.07,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "c26f468a-ea5f-524d-b16c-bb5af63850a5",
+    "uploaded_blob_id": "fd990836-aade-590e-ae80-17e4837e3c7b",
+    "filename": "94c5e996-00d2-57b7-b3ac-56d8feac91b1.png",
+    "source_path": "graphs/dimensions.png",
+    "source_format": "png",
+    "size_bytes": 21603,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:06:21.7879499+00:00",
+    "end_time": "2026-12-04T14:06:22.5960715+00:00",
+    "elapsed_milliseconds": 808.11,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "c26f468a-ea5f-524d-b16c-bb5af63850a5",
+    "uploaded_blob_id": "e553e8c3-e853-531b-a16c-6deed88a60c1",
+    "filename": "77c3f212-5de7-587a-9dd9-b4698251da04.png",
+    "source_path": "graphs/distribution.png",
+    "source_format": "png",
+    "size_bytes": 26516,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+
+### 8. Preprocessing / StandardScaler with Test
+
+SDK step: `PipelineSteps.Preprocessing(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-04T14:06:22.6393058+00:00",
+  "end_time": "2026-12-04T14:06:22.711237+00:00",
+  "elapsed_milliseconds": 71.93,
+  "status": "published",
+  "job_id": "d9f11a16-9fbb-5ba1-bee2-1eaa7003e941",
+  "topic": "pm.topic.ml.preprocessing",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "d9f11a16-9fbb-5ba1-bee2-1eaa7003e941",
+    "json": {
+      "job_id": "d9f11a16-9fbb-5ba1-bee2-1eaa7003e941",
+      "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+      "input": {
+        "input_blob_id": "a6142bca-b305-52d8-aebd-45fd63f6dae9",
+        "input_encryption_key": "[redacted]",
+        "preprocessor_type": "StandardScaler",
+        "preprocessor_params": {},
+        "feature_columns": [
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-864f9a68e5d05a2696796bff24fe5e8f-04-Preprocessing-Test.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "preprocessing"
+        ],
+        "encryption_key": "[redacted]"
+      },
+      "target_column": "target",
+      "keep_other_columns": true,
+      "generate_graphs": true
+    },
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:06:22.7458591+00:00",
+    "end_time": "2026-12-04T14:06:22.8167909+00:00",
+    "elapsed_milliseconds": 70.93,
+    "job_id": "d9f11a16-9fbb-5ba1-bee2-1eaa7003e941",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:06:52.9564879+00:00",
+    "end_time": "2026-12-04T14:06:53.1587251+00:00",
+    "elapsed_milliseconds": 202.23,
+    "job_id": "d9f11a16-9fbb-5ba1-bee2-1eaa7003e941",
+    "status": "processing",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  },
+  {
+    "start_time": "2026-12-04T14:07:23.2326671+00:00",
+    "end_time": "2026-12-04T14:07:24.013966+00:00",
+    "elapsed_milliseconds": 781.29,
+    "job_id": "d9f11a16-9fbb-5ba1-bee2-1eaa7003e941",
+    "status": "completed",
+    "topic": "pm.topic.ml.preprocessing",
+    "subscription": "cpu.0p5c.1gi",
+    "dead_letter_reason": null,
+    "dead_letter_error_description": null
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 42 entries (preview)</summary>
+
+```json
+[
+  {
+    "timestamp": "2026-12-04T14:06:54.5953397+00:00",
+    "log": {
+      "status": "stage_started",
+      "stage": "checking delivery count",
+      "jobId": null
+    }
+  },
+  {
+    "timestamp": "2026-12-04T14:06:55.6711118+00:00",
+    "log": {
+      "status": "stage_completed",
+      "stage": "completing message",
+      "jobId": "d9f11a16-9fbb-5ba1-bee2-1eaa7003e941",
+      "elapsed_seconds": 0.0
+    }
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "jobId": "d9f11a16-9fbb-5ba1-bee2-1eaa7003e941",
+  "execution": {
+    "executionName": "spmrgmlcae1caj2-rvn7h",
+    "jobName": "spmrgmlcae1caj2",
+    "container": {
+      "hostname": "spmrgmlcae1caj2-rvn7h-nn2ww",
+      "replicaName": "spmrgmlcae1caj2-rvn7h-nn2ww",
+      "processId": 1
+    }
+  },
+  "preprocessor_type": "StandardScaler",
+  "operation_kind": "transformer",
+  "stats": {
+    "row_count": 48,
+    "column_count": 11,
+    "feature_count": 8,
+    "training_row_count": 48,
+    "test_row_count": 0,
+    "output_feature_count": 8,
+    "output_column_count": 11,
+    "feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "output_feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "retained_columns": [
+      "row_index",
+      "partition",
+      "target"
+    ],
+    "target_column": "target",
+    "file_format": "csv",
+    "task_type": "preprocessing",
+    "sparse_output": false,
+    "cross_fitted_training": false
+  },
+  "effective_params": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "learned": {
+    "n_features_in": 8,
+    "n_samples_seen": 48.0,
+    "mean": [
+      -0.17836678812500004,
+      -0.018179043541666672,
+      -0.014022385416666663,
+      0.3267358275,
+      0.18061691416666667,
+      0.14210146333333334,
+      0.4092076989583333,
+      0.05104559124999999
+    ],
+    "var": [
+      0.8116810505232488,
+      0.6552421828968424,
+      1.064597886060059,
+      1.1044254044306963,
+      1.1407277102696491,
+      0.8956115816128443,
+      0.7452780085842798,
+      1.1173010466866489
+    ],
+    "scale": [
+      0.9009334329034797,
+      0.8094703100774249,
+      1.0317935287934592,
+      1.05091645930145,
+      1.0680485523934056,
+      0.9463675721477592,
+      0.863294856109012,
+      1.057024619716423
+    ]
+  },
+  "warnings": [],
+  "runtime": {
+    "captured_at_utc": "2026-12-04T14:06:55.245021+00:00",
+    "python": {
+      "version": "3.12.16",
+      "implementation": "CPython"
+    },
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "azure-servicebus": "7.14.3",
+      "parallelmodel": "1.0.0"
+    },
+    "environment": {
+      "os": "Linux",
+      "os_release": "6.6.159.1-2.azl3",
+      "architecture": "x86_64",
+      "region": "uk1"
+    }
+  },
+  "artifact_format": "zip",
+  "artifact_archive": "preprocessing-output.zip",
+  "artifact_files": [
+    "model.joblib",
+    "transformed.csv",
+    "partitions.csv",
+    "result.json",
+    "graphs/dimensions.png",
+    "graphs/distribution.png"
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (6 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:07:30.2010632+00:00",
+    "end_time": "2026-12-04T14:07:32.51597+00:00",
+    "elapsed_milliseconds": 2314.88,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "233ffc49-154d-5ae7-8bca-3516b8f336c0",
+    "uploaded_blob_id": "151ba12a-d016-5d99-9daa-6bc8521d6540",
+    "filename": "4eed7308-79dc-5641-8a23-11a855576110.joblib",
+    "source_path": "model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 1150,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:07:32.5578+00:00",
+    "end_time": "2026-12-04T14:07:33.6607362+00:00",
+    "elapsed_milliseconds": 1102.92,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "233ffc49-154d-5ae7-8bca-3516b8f336c0",
+    "uploaded_blob_id": "2276dfcd-b33a-570f-ad3e-b9402ed54033",
+    "filename": "b3fb8655-9507-5c24-b51b-26fc693667f0.csv",
+    "source_path": "transformed.csv",
+    "source_format": "csv",
+    "size_bytes": 8782,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:07:33.6927997+00:00",
+    "end_time": "2026-12-04T14:07:34.6456908+00:00",
+    "elapsed_milliseconds": 952.88,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "233ffc49-154d-5ae7-8bca-3516b8f336c0",
+    "uploaded_blob_id": "6c1310c7-9137-5199-88a4-81d93b20443c",
+    "filename": "24b010f1-fb81-5f1a-9c5f-41c0613c4ebe.csv",
+    "source_path": "partitions.csv",
+    "source_format": "csv",
+    "size_bytes": 586,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:07:34.6838956+00:00",
+    "end_time": "2026-12-04T14:07:35.5897615+00:00",
+    "elapsed_milliseconds": 905.85,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "233ffc49-154d-5ae7-8bca-3516b8f336c0",
+    "uploaded_blob_id": "09e48803-c7f3-5710-8e70-ff86bce9b9ea",
+    "filename": "549a2d53-0710-5051-b82a-39295a41c48f.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 2894,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:07:35.6227213+00:00",
+    "end_time": "2026-12-04T14:07:36.5010953+00:00",
+    "elapsed_milliseconds": 878.36,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "233ffc49-154d-5ae7-8bca-3516b8f336c0",
+    "uploaded_blob_id": "57ee7598-86dd-5023-a80f-35a3d856c43d",
+    "filename": "3baaed23-8d79-5544-8b76-1d7ffd7f22cd.png",
+    "source_path": "graphs/dimensions.png",
+    "source_format": "png",
+    "size_bytes": 21603,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:07:36.555587+00:00",
+    "end_time": "2026-12-04T14:07:54.8202351+00:00",
+    "elapsed_milliseconds": 18264.41,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "233ffc49-154d-5ae7-8bca-3516b8f336c0",
+    "uploaded_blob_id": "79bd8282-f9d3-549f-b46b-1073a8a43f4d",
+    "filename": "a24f50cd-5e4d-5cfa-896f-3b08ad08c2fe.png",
+    "source_path": "graphs/distribution.png",
+    "source_format": "png",
+    "size_bytes": 27642,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+
+### 9. Neighbors / KNeighborsRegressor with Both
+
+SDK step: `PipelineSteps.Neighbors(...)`.
+
+<details>
+<summary>Send</summary>
+
+```json
+{
+  "start_time": "2026-12-04T14:07:54.8752557+00:00",
+  "end_time": "2026-12-04T14:07:54.9880267+00:00",
+  "elapsed_milliseconds": 112.77,
+  "status": "published",
+  "job_id": "3826bf51-c143-5706-88f8-fc7fa9e79058",
+  "topic": "pm.topic.ml.neighbors",
+  "subscription": "cpu.0p5c.1gi",
+  "send_request_model": {
+    "job_id": "3826bf51-c143-5706-88f8-fc7fa9e79058",
+    "json": {
+      "job_id": "3826bf51-c143-5706-88f8-fc7fa9e79058",
+      "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+      "input": {
+        "train_blob_id": "bd94aea9-aabd-5a03-8478-8cc1a9ee9691",
+        "train_encryption_key": "[redacted]",
+        "test_blob_id": "2276dfcd-b33a-570f-ad3e-b9402ed54033",
+        "test_encryption_key": "[redacted]",
+        "classifier_type": "KNeighborsRegressor",
+        "classifier_params": {
+          "n_neighbors": 5,
+          "weights": "distance"
+        },
+        "feature_columns": [
+          "feature_1",
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8"
+        ],
+        "file_format": "csv"
+      },
+      "request_timeout_seconds": 300,
+      "output": {
+        "name": "pipeline-864f9a68e5d05a2696796bff24fe5e8f-05-Neighbors-Both.zip",
+        "description": null,
+        "record_type": "Generic",
+        "access_tier": "Hot",
+        "tags": [
+          "pipeline",
+          "neighbors"
+        ],
+        "encryption_key": "[redacted]",
+        "artifact_contract_version": "2.0"
+      },
+      "target_column": "target",
+      "evaluation": null,
+      "generate_graphs": true
+    },
+    "topic": "pm.topic.ml.neighbors",
+    "subscription": "cpu.0p5c.1gi"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Status (3 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:07:55.0253362+00:00",
+    "end_time": "2026-12-04T14:07:55.3881808+00:00",
+    "elapsed_milliseconds": 362.84,
+    "job_id": "3826bf51-c143-5706-88f8-fc7fa9e79058",
+    "status": "processing",
+    "topic": "pm.topic.ml.neighbors",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-04T14:08:25.4575172+00:00",
+    "end_time": "2026-12-04T14:08:25.522662+00:00",
+    "elapsed_milliseconds": 65.14,
+    "job_id": "3826bf51-c143-5706-88f8-fc7fa9e79058",
+    "status": "processing",
+    "topic": "pm.topic.ml.neighbors",
+    "subscription": "cpu.0p5c.1gi"
+  },
+  {
+    "start_time": "2026-12-04T14:08:55.5780832+00:00",
+    "end_time": "2026-12-04T14:08:56.2449839+00:00",
+    "elapsed_milliseconds": 666.89,
+    "job_id": "3826bf51-c143-5706-88f8-fc7fa9e79058",
+    "status": "completed",
+    "topic": "pm.topic.ml.neighbors",
+    "subscription": "cpu.0p5c.1gi"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Logs with 53 entries (preview)</summary>
+
+```json
+[
+  {
+    "timestamp": "2026-12-04T14:08:34.5222709+00:00",
+    "log": "{\"status\":\"stage_started\",\"stage\":\"checking delivery count\",\"jobId\":null}"
+  },
+  {
+    "timestamp": "2026-12-04T14:08:36.3568999+00:00",
+    "log": "neighbor_distances\":null,\"graph_columns\":null,\"graph_values\":null},{\"row_index\":236,\"prediction\":-117.3160479281951,\"partition\":\"holdout\",\"decision_score\":null,\"probabilities\":null,\"neighbor_indices\":null,\"neighbor_distances\":null,\"graph_columns\":null,\"graph_values\":null},{\"row_index\":237,\"prediction\":58.069114153188025,\"partition\":\"holdout\",\"decision_score\":null,\"probabilities\":null,\"neighbor_indices\":null,\"neighbor_distances\":null,\"graph_columns\":null,\"graph_values\":null},{\"row_index\":238,\"prediction\":20.52560539846023,\"partition\":\"holdout\",\"decision_score\":null,\"probabilities\":null,\"neighbor_indices\":null,\"neighbor_distances\":null,\"graph_columns\":null,\"graph_values\":null},{\"row_index\":239,\"prediction\":36.388486404869376,\"partition\":\"holdout\",\"decision_score\":null,\"probabilities\":null,\"neighbor_indices\":null,\"neighbor_distances\":null,\"graph_columns\":null,\"graph_values\":null}],\"warnings\":[],\"runtime\":{\"captured_at_utc\":\"2026-12-04T14:08:35.324900+00:00\",\"python\":{\"version\":\"3.12.16\",\"implementation\":\"CPython\"},\"packages\":{\"scikit-learn\":\"1.9.1\",\"numpy\":\"2.5.4\",\"pandas\":\"3.0.6\",\"scipy\":\"1.18.1\",\"pydantic\":\"2.14.1\",\"joblib\":\"1.6.0\",\"matplotlib\":\"3.11.2\",\"azure-servicebus\":\"7.14.3\",\"parallelmodel\":\"1.0.0\"},\"environment\":{\"os\":\"Linux\",\"os_release\":\"6.6.159.1-2.azl3\",\"architecture\":\"x86_64\",\"region\":\"uk1\"}},\"artifact_format\":\"zip\",\"artifact_archive\":\"classifier-output.zip\",\"artifact_files\":[\"model/model.joblib\",\"predictions/predictions.csv\",\"graphs/actual_vs_predicted.png\",\"graphs/actual_vs_predicted.svg\",\"graphs/residuals.png\",\"graphs/residuals.svg\",\"graphs/prediction_distribution.png\",\"graphs/prediction_distribution.svg\",\"result.json\"],\"classifier_type\":\"KNeighborsRegressor\"},\"elapsed_seconds\":1.821,\"upload_status_code\":200,\"upload_response\":{\"id\":\"3ddbd547-9c32-5b28-ad90-fd6eca01514a\",\"model_id\":\"55a55c03-b08a-5f6f-ab02-3fa9d973e812\",\"application_id\":\"spmrgmlcae1caj6\",\"name\":\"pipeline-864f9a68e5d05a2696796bff24fe5e8f-05-Neighbors-Both.zip\",\"description\":\"\",\"blob_name\":\"55a55c03b08a5f6fab023fa9d973e812/586a61bdd6045196a6a2e1e6f0c39a06.zip\",\"container_name\":\"models\",\"storage_account_name\":\"spmrgstoragesa1\",\"blob_version_id\":\"2026-12-04T14:08:36.2777323Z\",\"file_size_bytes\":198260,\"record_status\":\"Available\",\"record_type\":\"Generic\",\"extension_type\":\"Unknown\",\"access_tier\":\"Hot\",\"is_encrypted\":true,\"encryption_algorithm_name\":\"CustomerProvidedAes256\",\"created_by\":\"spmrgmlcae1caj6\",\"created_at\":\"2026-12-04T14:08:36.2995765+00:00\",\"modified_by\":\"spmrgmlcae1caj6\",\"modified_at\":\"2026-12-04T14:08:36.2995765+00:00\",\"is_deleted\":false,\"deleted_by\":\"\",\"deleted_at\":null,\"last_access_by\":\"spmrgmlcae1caj6\",\"last_access_at\":\"2026-12-04T14:08:36.2995765+00:00\",\"tags\":[\"pipeline\",\"neighbors\"]}}"
+  }
+]
+```
+
+</details>
+
+<details>
+<summary>Result</summary>
+
+```json
+{
+  "schema_version": "2.0",
+  "job_id": "3826bf51-c143-5706-88f8-fc7fa9e79058",
+  "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+  "status": "succeeded",
+  "worker": {
+    "name": "neighbors",
+    "task_family": "regression",
+    "algorithm": "KNeighborsRegressor"
+  },
+  "input": {
+    "mode": "prepared_train_test",
+    "partitions": {
+      "train": {
+        "blob_id": "bd94aea9-aabd-5a03-8478-8cc1a9ee9691",
+        "row_count": 192
+      },
+      "test": {
+        "blob_id": "2276dfcd-b33a-570f-ad3e-b9402ed54033",
+        "row_count": 48
+      }
+    },
+    "feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "target_columns": [
+      "target"
+    ]
+  },
+  "training": {
+    "effective_params": {
+      "algorithm": "auto",
+      "leaf_size": 30,
+      "metric": "minkowski",
+      "metric_params": null,
+      "n_jobs": null,
+      "n_neighbors": 5,
+      "p": 2.0,
+      "weights": "distance"
+    },
+    "metrics": {}
+  },
+  "evaluation": {
+    "partition": "test",
+    "metrics": {
+      "scope": "holdout",
+      "sample_count": 48,
+      "predicted_sample_count": 48,
+      "no_prediction_count": 0,
+      "mean_absolute_error": 56.032787511122535,
+      "mean_squared_error": 4516.058043389103,
+      "root_mean_squared_error": 67.20162232706218,
+      "r2": 0.737989718494173
+    }
+  },
+  "artifact_files": [
+    "model/model.joblib",
+    "predictions/predictions.csv",
+    "graphs/actual_vs_predicted.png",
+    "graphs/actual_vs_predicted.svg",
+    "graphs/residuals.png",
+    "graphs/residuals.svg",
+    "graphs/prediction_distribution.png",
+    "graphs/prediction_distribution.svg",
+    "result.json"
+  ],
+  "extras": {
+    "algorithm": {
+      "learned": {
+        "n_features_in": 8,
+        "n_samples_fit": 192,
+        "effective_metric": "euclidean",
+        "effective_metric_params": {},
+        "classes": null,
+        "centroids": null,
+        "class_prior": null,
+        "components": null,
+        "n_iter": null,
+        "bandwidth": null,
+        "n_neighbors": null,
+        "offset": null
+      },
+      "warnings": [],
+      "data": {
+        "row_count": 240,
+        "column_count": 11,
+        "feature_count": 8,
+        "file_format": "csv",
+        "prediction_scope": "all_input_rows",
+        "training_row_indices": null
+      },
+      "runtime": {
+        "captured_at_utc": "2026-12-04T14:08:35.324900+00:00",
+        "python": {
+          "version": "3.12.16",
+          "implementation": "CPython"
+        },
+        "packages": {
+          "scikit-learn": "1.9.1",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.1",
+          "joblib": "1.6.0",
+          "matplotlib": "3.11.2",
+          "azure-servicebus": "7.14.3",
+          "parallelmodel": "1.0.0"
+        },
+        "environment": {
+          "os": "Linux",
+          "os_release": "6.6.159.1-2.azl3",
+          "architecture": "x86_64",
+          "region": "uk1"
+        }
+      },
+      "execution": {
+        "executionName": "spmrgmlcae1caj6-f9g5r",
+        "jobName": "spmrgmlcae1caj6",
+        "container": {
+          "hostname": "spmrgmlcae1caj6-f9g5r-97hhh",
+          "replicaName": "spmrgmlcae1caj6-f9g5r-97hhh",
+          "processId": 1
+        }
+      }
+    },
+    "build": {
+      "built_at_utc": null,
+      "source": "unavailable",
+      "image_tag": null
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Extract (9 responses)</summary>
+
+```json
+[
+  {
+    "start_time": "2026-12-04T14:08:59.7815273+00:00",
+    "end_time": "2026-12-04T14:09:01.1163302+00:00",
+    "elapsed_milliseconds": 1334.79,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "f1670c90-7a98-5019-b075-a6b3b55a1b87",
+    "filename": "ec2f9e78-4435-53e7-b254-b57b56765141.joblib",
+    "source_path": "model/model.joblib",
+    "source_format": "joblib",
+    "size_bytes": 16131,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:09:01.1531412+00:00",
+    "end_time": "2026-12-04T14:09:02.3735482+00:00",
+    "elapsed_milliseconds": 1220.39,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "bb11b600-d698-52f0-ba14-97aa2f2b253c",
+    "filename": "6c4128fd-acaf-5cf4-9fe9-17596f060cda.csv",
+    "source_path": "predictions/predictions.csv",
+    "source_format": "csv",
+    "size_bytes": 8695,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:09:02.4105289+00:00",
+    "end_time": "2026-12-04T14:09:03.9064678+00:00",
+    "elapsed_milliseconds": 1495.92,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "150783af-2587-5289-841b-d51f40dc6665",
+    "filename": "1d3c922c-8e9a-52e5-8a4d-93884e83776b.png",
+    "source_path": "graphs/actual_vs_predicted.png",
+    "source_format": "png",
+    "size_bytes": 82160,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:09:03.9389065+00:00",
+    "end_time": "2026-12-04T14:09:05.4737029+00:00",
+    "elapsed_milliseconds": 1534.78,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "239116ba-d0ee-5520-964e-ed59d60aa37d",
+    "filename": "9de12f98-2029-5214-9ec9-b2f22907eae0.svg",
+    "source_path": "graphs/actual_vs_predicted.svg",
+    "source_format": "svg",
+    "size_bytes": 57275,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:09:05.5376322+00:00",
+    "end_time": "2026-12-04T14:09:06.4620076+00:00",
+    "elapsed_milliseconds": 924.36,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "553dcbb6-a970-5ede-953d-b48fb8d8f5e3",
+    "filename": "d172d2da-f1c7-504f-8117-0eba3789bd4f.png",
+    "source_path": "graphs/residuals.png",
+    "source_format": "png",
+    "size_bytes": 65387,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:09:06.4956101+00:00",
+    "end_time": "2026-12-04T14:09:07.4076923+00:00",
+    "elapsed_milliseconds": 912.07,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "b3cb96e0-d2fe-5d45-96ef-225565d5e954",
+    "filename": "b707b80b-9a00-5867-a2d2-6a19bb2b00a2.svg",
+    "source_path": "graphs/residuals.svg",
+    "source_format": "svg",
+    "size_bytes": 64325,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:09:07.446097+00:00",
+    "end_time": "2026-12-04T14:09:08.452956+00:00",
+    "elapsed_milliseconds": 1006.85,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "e0d9c121-15b8-5e7a-9bc2-e5a6da7270e8",
+    "filename": "9688ca88-60f5-59f9-a219-9e6f9232cf5d.png",
+    "source_path": "graphs/prediction_distribution.png",
+    "source_format": "png",
+    "size_bytes": 29301,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:09:08.4852176+00:00",
+    "end_time": "2026-12-04T14:09:09.3154136+00:00",
+    "elapsed_milliseconds": 830.19,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "3daee90c-146a-593e-9099-41666c0e1bb5",
+    "filename": "ee6a4fbd-178a-5284-8a62-1a8f3ad8854a.svg",
+    "source_path": "graphs/prediction_distribution.svg",
+    "source_format": "svg",
+    "size_bytes": 30642,
+    "upload_status_code": 200
+  },
+  {
+    "start_time": "2026-12-04T14:09:09.3478927+00:00",
+    "end_time": "2026-12-04T14:09:10.280574+00:00",
+    "elapsed_milliseconds": 932.67,
+    "status": "uploaded",
+    "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+    "source_blob_id": "3ddbd547-9c32-5b28-ad90-fd6eca01514a",
+    "uploaded_blob_id": "7e300e2f-62dd-5c23-b6c6-ba5c0e5a779c",
+    "filename": "ca64e912-d4b2-58a6-88a9-cb8d1b7bfc4a.json",
+    "source_path": "result.json",
+    "source_format": "json",
+    "size_bytes": 3498,
+    "upload_status_code": 200
+  }
+]
+```
+
+</details>
+
+
+### 10. Predict / Auto with Both
+
+SDK step: `PipelineSteps.Predict(...)`.
+
+<details>
+<summary>Predict</summary>
+
+```json
+{
+  "status": "success",
+  "request_id": "b8f872ef-4274-5283-b37d-24d5538ea3a9",
+  "model_id": "55a55c03-b08a-5f6f-ab02-3fa9d973e812",
+  "model_blob_id": "f1670c90-7a98-5019-b075-a6b3b55a1b87",
+  "model_type": "sklearn.neighbors._regression.KNeighborsRegressor",
+  "requested_inference_type": "Auto",
+  "resolved_inference_type": "Predict",
+  "predictions": [
+    {
+      "row_index": 0,
+      "values": {
+        "prediction_0": -6.8493065818201995
+      }
+    }
+  ],
+  "stats": {
+    "row_count": 1,
+    "feature_count": 8,
+    "output_count": 1,
+    "feature_columns": [
+      "feature_1",
+      "feature_2",
+      "feature_3",
+      "feature_4",
+      "feature_5",
+      "feature_6",
+      "feature_7",
+      "feature_8"
+    ],
+    "output_columns": [
+      "prediction_0"
+    ],
+    "input_layout": "numpy",
+    "output_summary": {
+      "prediction_0": {
+        "min": -6.8493065818201995,
+        "max": -6.8493065818201995,
+        "mean": -6.8493065818201995
+      }
+    }
+  },
+  "training_metrics": {},
+  "evaluation_metrics": {},
+  "learned": {},
+  "warnings": [],
+  "elapsed_seconds": 0.003325
+}
+```
+
+</details>
+
+## Prediction result
+
+| Property | Recorded value |
+| --- | --- |
+| Status | success |
+| Model type | `sklearn.neighbors._regression.KNeighborsRegressor` |
+| Resolved inference | `Predict` |
+| Rows | 1 |
+
+```json
+[
+  {
+    "row_index": 0,
+    "values": {
+      "prediction_0": -6.8493065818201995
+    }
+  }
+]
+```
+
+## Final pipeline status
+
+```text
+Pipeline status: Succeeded; EvaluationReady: False
+```
+
+The status above is taken from the matching execution output.

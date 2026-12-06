@@ -1,0 +1,39 @@
+[**ParallelModel TypeScript SDK**](../index.md)
+
+***
+
+# Interface: MiniBatchKMeansJobSendRequestModel
+
+Defined in: models.ts:5096
+
+Request contract for submitting a Mini Batch K Means job.
+
+## Properties
+
+### input
+
+> **input**: [`MiniBatchKMeansJobSendRequestModel_MiniBatchKMeansInputModel`](MiniBatchKMeansJobSendRequestModel_MiniBatchKMeansInputModel.md)
+
+Defined in: models.ts:5098
+
+Input data and configuration for the operation.
+
+***
+
+### output
+
+> **output**: [`ParallelModelClusterOutputModel`](ParallelModelClusterOutputModel.md)
+
+Defined in: models.ts:5100
+
+Output artifact configuration and storage metadata.
+
+***
+
+### request\_timeout\_seconds?
+
+> `optional` **request\_timeout\_seconds?**: `number`
+
+Defined in: models.ts:5102
+
+Requested server-side execution timeout, in seconds.
