@@ -3,6 +3,7 @@ name: Deploy ParallelModel Documentation
 on:
   push:
     branches:
+      - main
       - master
   workflow_dispatch:
 
@@ -21,21 +22,49 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout documentation repository
         uses: actions/checkout@v4
         with:
+          path: parallelmodel.docs
           fetch-depth: 0
+          persist-credentials: false
+
+      - name: Checkout TypeScript SDK repository
+        uses: actions/checkout@v4
+        with:
+          repository: parallelmodel/parallelmodel-typescript
+          path: parallelmodel-typescript
+          token: ${{ secrets.SDK_REPO_TOKEN || github.token }}
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            parallelmodel.docs/package-lock.json
+            parallelmodel-typescript/package-lock.json
 
-      - name: Install dependencies
+      - name: Verify TypeScript SDK files
+        run: |
+          test -f parallelmodel-typescript/parallelmodel.sdk/tsconfig.json
+          test -f parallelmodel-typescript/parallelmodel.sdk/src/index.ts
+
+      - name: Install TypeScript SDK dependencies
+        working-directory: parallelmodel-typescript
+        run: npm ci
+
+      - name: Build TypeScript SDK
+        working-directory: parallelmodel-typescript
+        run: npm run build
+
+      - name: Install documentation dependencies
+        working-directory: parallelmodel.docs
         run: npm ci
 
       - name: Build documentation
+        working-directory: parallelmodel.docs
         run: npm run build
 
       - name: Configure GitHub Pages
@@ -44,7 +73,7 @@ jobs:
       - name: Upload documentation
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build
+          path: parallelmodel.docs/build
 
   deploy:
     name: Deploy Documentation
