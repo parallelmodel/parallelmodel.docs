@@ -4,7 +4,7 @@
 
 # Interface: CountVectorizerJobSendRequestModel\_CountVectorizerInputModel
 
-Defined in: models.ts:5479
+Defined in: [models.ts:5479](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5479)
 
 Count Vectorizer input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Count Vectorizer input configuration supplied in the job request.
 
 > **classifier\_params**: [`CountVectorizerJobSendRequestModel_CountVectorizerClassifierParamsModel`](CountVectorizerJobSendRequestModel_CountVectorizerClassifierParamsModel.md)
 
-Defined in: models.ts:5485
+Defined in: [models.ts:5485](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5485)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: models.ts:5483
+Defined in: [models.ts:5483](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5483)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **evaluation**: [`CountVectorizerJobSendRequestModel_CountVectorizerEvaluationModel`](CountVectorizerJobSendRequestModel_CountVectorizerEvaluationModel.md)
 
-Defined in: models.ts:5491
+Defined in: [models.ts:5491](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5491)
 
 Evaluation value for this contract.
 
@@ -44,7 +44,7 @@ Evaluation value for this contract.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:5489
+Defined in: [models.ts:5489](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5489)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:5493
+Defined in: [models.ts:5493](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5493)
 
 Whether graph artifacts are requested.
 
@@ -64,7 +64,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:5481
+Defined in: [models.ts:5481](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5481)
 
 Blob identifier of the input dataset.
 
@@ -74,6 +74,6 @@ Blob identifier of the input dataset.
 
 > **text\_column**: `string`
 
-Defined in: models.ts:5487
+Defined in: [models.ts:5487](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5487)
 
 Name of the input text column.

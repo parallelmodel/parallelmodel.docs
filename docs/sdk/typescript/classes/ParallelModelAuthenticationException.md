@@ -4,7 +4,7 @@
 
 # Class: ParallelModelAuthenticationException
 
-Defined in: transport.ts:35
+Defined in: [transport.ts:35](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L35)
 
 API error corresponding to HTTP 401 Unauthorized.
 
@@ -18,7 +18,7 @@ API error corresponding to HTTP 401 Unauthorized.
 
 > **new ParallelModelAuthenticationException**(`statusCode`, `body`, `headers`, `message?`): `ParallelModelAuthenticationException`
 
-Defined in: transport.ts:29
+Defined in: [transport.ts:29](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L29)
 
 Creates a ParallelModelApiException instance.
 
@@ -62,7 +62,7 @@ Error message to expose to callers.
 
 > `readonly` **body**: `unknown`
 
-Defined in: transport.ts:29
+Defined in: [transport.ts:29](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L29)
 
 HTTP response body or request body, depending on the operation.
 
@@ -76,7 +76,7 @@ HTTP response body or request body, depending on the operation.
 
 > `readonly` **headers**: `Record`\<`string`, `string`\>
 
-Defined in: transport.ts:29
+Defined in: [transport.ts:29](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L29)
 
 HTTP headers associated with the request or response.
 
@@ -90,7 +90,7 @@ HTTP headers associated with the request or response.
 
 > `readonly` **statusCode**: `number`
 
-Defined in: transport.ts:29
+Defined in: [transport.ts:29](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L29)
 
 HTTP status code returned by the server.
 
@@ -106,7 +106,7 @@ HTTP status code returned by the server.
 
 > **get** **detail**(): `string` \| `undefined`
 
-Defined in: transport.ts:31
+Defined in: [transport.ts:31](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L31)
 
 Returns the detail field of an object response body when present.
 
@@ -126,7 +126,7 @@ Returns the detail field of an object response body when present.
 
 > **get** **retryAfter**(): `string`
 
-Defined in: transport.ts:33
+Defined in: [transport.ts:33](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L33)
 
 Returns the Retry-After response header when present.
 

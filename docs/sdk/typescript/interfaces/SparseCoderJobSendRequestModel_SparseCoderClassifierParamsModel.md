@@ -4,7 +4,7 @@
 
 # Interface: SparseCoderJobSendRequestModel\_SparseCoderClassifierParamsModel
 
-Defined in: models.ts:7593
+Defined in: [models.ts:7593](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7593)
 
 Sparse Coder classifier params configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Sparse Coder classifier params configuration supplied in the job request.
 
 > **n\_components**: `number`
 
-Defined in: models.ts:7595
+Defined in: [models.ts:7595](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7595)
 
 Requested number of components.
 
@@ -24,7 +24,7 @@ Requested number of components.
 
 > **transform\_algorithm**: `string`
 
-Defined in: models.ts:7597
+Defined in: [models.ts:7597](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7597)
 
 Transform algorithm parameter.
 
@@ -34,6 +34,6 @@ Transform algorithm parameter.
 
 > **transform\_alpha**: `number`
 
-Defined in: models.ts:7599
+Defined in: [models.ts:7599](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7599)
 
 Transform alpha parameter.

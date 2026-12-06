@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDatasetResultResponseModel\_StatsModel
 
-Defined in: models.ts:1944
+Defined in: [models.ts:1944](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1944)
 
 Dataset Result Response Model Stats contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Dataset Result Response Model Stats contract used by the ParallelModel SDK.
 
 > `optional` **column\_count?**: `number` \| `null`
 
-Defined in: models.ts:1948
+Defined in: [models.ts:1948](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1948)
 
 Number of dataset columns reported.
 
@@ -24,7 +24,7 @@ Number of dataset columns reported.
 
 > `optional` **feature\_columns?**: `string`[] \| `null`
 
-Defined in: models.ts:1954
+Defined in: [models.ts:1954](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1954)
 
 Ordered names of input feature columns.
 
@@ -34,7 +34,7 @@ Ordered names of input feature columns.
 
 > `optional` **feature\_count?**: `number` \| `null`
 
-Defined in: models.ts:1950
+Defined in: [models.ts:1950](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1950)
 
 Number of feature columns reported.
 
@@ -44,7 +44,7 @@ Number of feature columns reported.
 
 > `optional` **file\_format?**: `string` \| `null`
 
-Defined in: models.ts:1960
+Defined in: [models.ts:1960](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1960)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > `optional` **missing\_cell\_count?**: `number` \| `null`
 
-Defined in: models.ts:1958
+Defined in: [models.ts:1958](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1958)
 
 Number of missing dataset cells reported.
 
@@ -64,7 +64,7 @@ Number of missing dataset cells reported.
 
 > `optional` **row\_count?**: `number` \| `null`
 
-Defined in: models.ts:1946
+Defined in: [models.ts:1946](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1946)
 
 Number of dataset rows reported.
 
@@ -74,7 +74,7 @@ Number of dataset rows reported.
 
 > `optional` **source\_kind?**: `string` \| `null`
 
-Defined in: models.ts:1964
+Defined in: [models.ts:1964](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1964)
 
 Source kind reported by the API or worker.
 
@@ -84,7 +84,7 @@ Source kind reported by the API or worker.
 
 > `optional` **target\_columns?**: `string`[] \| `null`
 
-Defined in: models.ts:1956
+Defined in: [models.ts:1956](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1956)
 
 Names of target or label columns.
 
@@ -94,7 +94,7 @@ Names of target or label columns.
 
 > `optional` **target\_count?**: `number` \| `null`
 
-Defined in: models.ts:1952
+Defined in: [models.ts:1952](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1952)
 
 Number of target columns reported.
 
@@ -104,6 +104,6 @@ Number of target columns reported.
 
 > `optional` **task\_type?**: `string` \| `null`
 
-Defined in: models.ts:1962
+Defined in: [models.ts:1962](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1962)
 
 Task type reported by the API or worker.

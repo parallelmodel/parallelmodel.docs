@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDecompositionOutputModel
 
-Defined in: models.ts:7779
+Defined in: [models.ts:7779](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7779)
 
 Output artifact and storage configuration for Decomposition jobs.
 
@@ -14,7 +14,7 @@ Output artifact and storage configuration for Decomposition jobs.
 
 > `optional` **access\_tier?**: `string`
 
-Defined in: models.ts:7787
+Defined in: [models.ts:7787](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7787)
 
 Storage access tier for the blob or artifact.
 
@@ -24,7 +24,7 @@ Storage access tier for the blob or artifact.
 
 > `optional` **description?**: `string` \| `null`
 
-Defined in: models.ts:7783
+Defined in: [models.ts:7783](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7783)
 
 Human-readable description of the resource.
 
@@ -34,7 +34,7 @@ Human-readable description of the resource.
 
 > **name**: `string`
 
-Defined in: models.ts:7781
+Defined in: [models.ts:7781](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7781)
 
 Name of the resource or output artifact.
 
@@ -44,7 +44,7 @@ Name of the resource or output artifact.
 
 > `optional` **record\_type?**: `string`
 
-Defined in: models.ts:7785
+Defined in: [models.ts:7785](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7785)
 
 Storage record classification for the blob or artifact.
 
@@ -54,6 +54,6 @@ Storage record classification for the blob or artifact.
 
 > `optional` **tags?**: `string`[]
 
-Defined in: models.ts:7789
+Defined in: [models.ts:7789](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7789)
 
 Metadata tags associated with the resource.

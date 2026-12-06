@@ -4,7 +4,7 @@
 
 # Class: JobClient\<S, C, L, R, E, X\>
 
-Defined in: jobs.ts:14
+Defined in: [jobs.ts:14](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L14)
 
 Base client for job submission infrastructure, cancellation, status, logs and artifact downloads.
 
@@ -57,7 +57,7 @@ Job status response type.
 
 > **new JobClient**\<`S`, `C`, `L`, `R`, `E`, `X`\>(`transport`, `module`, `eventType`, `dataset?`, `typed?`): `JobClient`\<`S`, `C`, `L`, `R`, `E`, `X`\>
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Creates a JobClient instance.
 
@@ -103,7 +103,7 @@ Whether selected lifecycle responses receive additional decoding.
 
 > `readonly` **dataset**: `boolean` = `false`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Whether to use dataset-specific result and artifact routes.
 
@@ -113,7 +113,7 @@ Whether to use dataset-specific result and artifact routes.
 
 > `readonly` **eventType**: `string`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Artifact event identifier; defaults to the job client's configured event type when applicable.
 
@@ -123,7 +123,7 @@ Artifact event identifier; defaults to the job client's configured event type wh
 
 > `readonly` **module**: `string`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 API module or pipeline module identifier.
 
@@ -133,7 +133,7 @@ API module or pipeline module identifier.
 
 > `readonly` **typed**: `boolean` = `false`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Whether selected lifecycle responses receive additional decoding.
 
@@ -143,7 +143,7 @@ Whether selected lifecycle responses receive additional decoding.
 
 > **cancelAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<`C`\>
 
-Defined in: jobs.ts:40
+Defined in: [jobs.ts:40](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L40)
 
 Requests cancellation of a remote job.
 
@@ -191,7 +191,7 @@ The job cancellation response data.
 
 > **downloadBytesAsync**(`modelId`, `jobId`, `blobId`, `computeSize`, `inputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<`Uint8Array`\<`ArrayBuffer`\>\>
 
-Defined in: jobs.ts:78
+Defined in: [jobs.ts:78](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L78)
 
 Downloads a stored artifact or blob as a Uint8Array.
 
@@ -251,7 +251,7 @@ The downloaded file contents as bytes.
 
 > **downloadToStreamAsync**(`modelId`, `jobId`, `blobId`, `destination`, `computeSize`, `inputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<`void`\>
 
-Defined in: jobs.ts:92
+Defined in: [jobs.ts:92](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L92)
 
 Streams a job artifact to a writable stream without closing the destination.
 
@@ -317,7 +317,7 @@ A promise that resolves when the stream transfer completes.
 
 > **logAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<`L`\>
 
-Defined in: jobs.ts:62
+Defined in: [jobs.ts:62](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L62)
 
 Retrieves logs emitted by the remote job.
 
@@ -365,7 +365,7 @@ The job log response data.
 
 > **statusAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<`X`\>
 
-Defined in: jobs.ts:51
+Defined in: [jobs.ts:51](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L51)
 
 Retrieves the current status of a remote job.
 

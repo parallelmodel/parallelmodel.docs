@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelModelSelectionResultLearnedModel
 
-Defined in: models.ts:2648
+Defined in: [models.ts:2648](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2648)
 
 Model Selection Result Learned contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Model Selection Result Learned contract used by the ParallelModel SDK.
 
 > `optional` **best\_estimator?**: `string` \| `null`
 
-Defined in: models.ts:2680
+Defined in: [models.ts:2680](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2680)
 
 Best estimator value for this contract.
 
@@ -24,7 +24,7 @@ Best estimator value for this contract.
 
 > `optional` **best\_index?**: `number` \| `null`
 
-Defined in: models.ts:2676
+Defined in: [models.ts:2676](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2676)
 
 Best index value for this contract.
 
@@ -34,7 +34,7 @@ Best index value for this contract.
 
 > `optional` **best\_params?**: `Record`\<`string`, `unknown`\> \| `null`
 
-Defined in: models.ts:2678
+Defined in: [models.ts:2678](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2678)
 
 Best params value for this contract.
 
@@ -44,7 +44,7 @@ Best params value for this contract.
 
 > `optional` **best\_score?**: `number` \| `null`
 
-Defined in: models.ts:2674
+Defined in: [models.ts:2674](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2674)
 
 Best score value for this contract.
 
@@ -54,7 +54,7 @@ Best score value for this contract.
 
 > `optional` **candidate\_count?**: `number` \| `null`
 
-Defined in: models.ts:2684
+Defined in: [models.ts:2684](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2684)
 
 Candidate count value for this contract.
 
@@ -64,7 +64,7 @@ Candidate count value for this contract.
 
 > `optional` **estimator?**: `string` \| `null`
 
-Defined in: models.ts:2650
+Defined in: [models.ts:2650](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2650)
 
 Estimator value for this contract.
 
@@ -74,7 +74,7 @@ Estimator value for this contract.
 
 > `optional` **fit\_time?**: `number` \| `null`
 
-Defined in: models.ts:2658
+Defined in: [models.ts:2658](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2658)
 
 Fit time value for this contract.
 
@@ -84,7 +84,7 @@ Fit time value for this contract.
 
 > `optional` **fold\_count?**: `number` \| `null`
 
-Defined in: models.ts:2654
+Defined in: [models.ts:2654](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2654)
 
 Fold count value for this contract.
 
@@ -94,7 +94,7 @@ Fold count value for this contract.
 
 > `optional` **fold\_sizes?**: [`ParallelModelModelSelectionResultFoldSizeModel`](ParallelModelModelSelectionResultFoldSizeModel.md)[] \| `null`
 
-Defined in: models.ts:2656
+Defined in: [models.ts:2656](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2656)
 
 Fold sizes value for this contract.
 
@@ -104,7 +104,7 @@ Fold sizes value for this contract.
 
 > `optional` **mean\_score?**: `number` \| `null`
 
-Defined in: models.ts:2668
+Defined in: [models.ts:2668](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2668)
 
 Mean score value for this contract.
 
@@ -114,7 +114,7 @@ Mean score value for this contract.
 
 > `optional` **mean\_validation\_scores?**: `number`[] \| `null`
 
-Defined in: models.ts:2652
+Defined in: [models.ts:2652](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2652)
 
 Mean validation scores value for this contract.
 
@@ -124,7 +124,7 @@ Mean validation scores value for this contract.
 
 > `optional` **p\_value?**: `number` \| `null`
 
-Defined in: models.ts:2688
+Defined in: [models.ts:2688](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2688)
 
 P value value for this contract.
 
@@ -134,7 +134,7 @@ P value value for this contract.
 
 > `optional` **prediction\_count?**: `number` \| `null`
 
-Defined in: models.ts:2664
+Defined in: [models.ts:2664](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2664)
 
 Prediction count value for this contract.
 
@@ -144,7 +144,7 @@ Prediction count value for this contract.
 
 > `optional` **score?**: `number` \| `null`
 
-Defined in: models.ts:2686
+Defined in: [models.ts:2686](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2686)
 
 Score value for this contract.
 
@@ -154,7 +154,7 @@ Score value for this contract.
 
 > `optional` **score\_time?**: `number` \| `null`
 
-Defined in: models.ts:2660
+Defined in: [models.ts:2660](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2660)
 
 Score time value for this contract.
 
@@ -164,7 +164,7 @@ Score time value for this contract.
 
 > `optional` **scores?**: `number`[] \| `null`
 
-Defined in: models.ts:2666
+Defined in: [models.ts:2666](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2666)
 
 Scores value for this contract.
 
@@ -174,7 +174,7 @@ Scores value for this contract.
 
 > `optional` **std\_score?**: `number` \| `null`
 
-Defined in: models.ts:2670
+Defined in: [models.ts:2670](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2670)
 
 Std score value for this contract.
 
@@ -184,7 +184,7 @@ Std score value for this contract.
 
 > `optional` **test\_score?**: `number` \| `null`
 
-Defined in: models.ts:2662
+Defined in: [models.ts:2662](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2662)
 
 Test score value for this contract.
 
@@ -194,7 +194,7 @@ Test score value for this contract.
 
 > `optional` **threshold?**: `number` \| `null`
 
-Defined in: models.ts:2672
+Defined in: [models.ts:2672](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2672)
 
 Threshold value for this contract.
 
@@ -204,6 +204,6 @@ Threshold value for this contract.
 
 > `optional` **train\_sizes?**: `number`[] \| `null`
 
-Defined in: models.ts:2682
+Defined in: [models.ts:2682](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2682)
 
 Train sizes value for this contract.

@@ -4,7 +4,7 @@
 
 # Interface: NuSVRJobSendRequestModel
 
-Defined in: models.ts:4226
+Defined in: [models.ts:4226](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4226)
 
 Request contract for submitting a Nu SVR job.
 
@@ -14,7 +14,7 @@ Request contract for submitting a Nu SVR job.
 
 > **input**: [`NuSVRJobSendRequestModel_NuSVRInputModel`](NuSVRJobSendRequestModel_NuSVRInputModel.md)
 
-Defined in: models.ts:4228
+Defined in: [models.ts:4228](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4228)
 
 Input data and configuration for the operation.
 
@@ -24,7 +24,7 @@ Input data and configuration for the operation.
 
 > **output**: [`ParallelModelSvmOutputModel`](ParallelModelSvmOutputModel.md)
 
-Defined in: models.ts:4230
+Defined in: [models.ts:4230](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4230)
 
 Output artifact configuration and storage metadata.
 
@@ -34,6 +34,6 @@ Output artifact configuration and storage metadata.
 
 > `optional` **request\_timeout\_seconds?**: `number`
 
-Defined in: models.ts:4232
+Defined in: [models.ts:4232](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4232)
 
 Requested server-side execution timeout, in seconds.

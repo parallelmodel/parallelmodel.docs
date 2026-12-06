@@ -4,7 +4,7 @@
 
 # Interface: IPipelineStep
 
-Defined in: pipeline.ts:393
+Defined in: [pipeline.ts:393](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L393)
 
 Descriptor defining a pipeline step and its request factory, artifact selection and optional callbacks.
 
@@ -14,7 +14,7 @@ Descriptor defining a pipeline step and its request factory, artifact selection 
 
 > **algorithm**: `string`
 
-Defined in: pipeline.ts:399
+Defined in: [pipeline.ts:399](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L399)
 
 Algorithm identifier associated with this operation.
 
@@ -24,7 +24,7 @@ Algorithm identifier associated with this operation.
 
 > `optional` **blobId?**: `string`
 
-Defined in: pipeline.ts:411
+Defined in: [pipeline.ts:411](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L411)
 
 UUID of the stored blob.
 
@@ -34,7 +34,7 @@ UUID of the stored blob.
 
 > `optional` **callbacks?**: [`PipelineCallbacks`](PipelineCallbacks.md)
 
-Defined in: pipeline.ts:401
+Defined in: [pipeline.ts:401](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L401)
 
 Optional pipeline lifecycle and operation-specific callbacks.
 
@@ -44,7 +44,7 @@ Optional pipeline lifecycle and operation-specific callbacks.
 
 > `optional` **dataKind?**: [`PipelineDataKind`](../enumerations/PipelineDataKind.md)
 
-Defined in: pipeline.ts:417
+Defined in: [pipeline.ts:417](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L417)
 
 Classification of the dataset's feature data.
 
@@ -54,7 +54,7 @@ Classification of the dataset's feature data.
 
 > `optional` **dataset?**: [`PipelineDatasetReference`](PipelineDatasetReference.md)
 
-Defined in: pipeline.ts:413
+Defined in: [pipeline.ts:413](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L413)
 
 Dataset value for this contract.
 
@@ -64,7 +64,7 @@ Dataset value for this contract.
 
 > `optional` **factory?**: (...`args`) => `unknown`
 
-Defined in: pipeline.ts:403
+Defined in: [pipeline.ts:403](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L403)
 
 Callback that builds the request from the current input reference and generated output name, or output name alone for dataset generation.
 
@@ -84,7 +84,7 @@ Callback that builds the request from the current input reference and generated 
 
 > `optional` **inputKind?**: [`PipelinePredictionInputKind`](../enumerations/PipelinePredictionInputKind.md)
 
-Defined in: pipeline.ts:421
+Defined in: [pipeline.ts:421](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L421)
 
 Whether prediction rows represent raw or already transformed input.
 
@@ -94,7 +94,7 @@ Whether prediction rows represent raw or already transformed input.
 
 > **kind**: [`PipelineStepKind`](../enumerations/PipelineStepKind.md)
 
-Defined in: pipeline.ts:395
+Defined in: [pipeline.ts:395](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L395)
 
 Kind value for this contract.
 
@@ -104,7 +104,7 @@ Kind value for this contract.
 
 > **module**: `string`
 
-Defined in: pipeline.ts:397
+Defined in: [pipeline.ts:397](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L397)
 
 API module or pipeline module identifier.
 
@@ -114,7 +114,7 @@ API module or pipeline module identifier.
 
 > `optional` **outputArtifact?**: `string`
 
-Defined in: pipeline.ts:405
+Defined in: [pipeline.ts:405](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L405)
 
 Expected output artifact file name or path used for selection.
 
@@ -124,7 +124,7 @@ Expected output artifact file name or path used for selection.
 
 > `optional` **requestTimeoutSeconds?**: `number`
 
-Defined in: pipeline.ts:423
+Defined in: [pipeline.ts:423](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L423)
 
 Requested server-side execution timeout, in seconds.
 
@@ -134,7 +134,7 @@ Requested server-side execution timeout, in seconds.
 
 > `optional` **resolveSchema?**: `SchemaResolver`
 
-Defined in: pipeline.ts:407
+Defined in: [pipeline.ts:407](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L407)
 
 Callback that resolves the feature schema from a transformation job result.
 
@@ -144,7 +144,7 @@ Callback that resolves the feature schema from a transformation job result.
 
 > `optional` **rows?**: readonly (readonly `unknown`[])[]
 
-Defined in: pipeline.ts:419
+Defined in: [pipeline.ts:419](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L419)
 
 Prediction rows in the same feature order as the trained model.
 
@@ -154,7 +154,7 @@ Prediction rows in the same feature order as the trained model.
 
 > `optional` **source?**: [`UploadSource`](../type-aliases/UploadSource.md)
 
-Defined in: pipeline.ts:409
+Defined in: [pipeline.ts:409](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L409)
 
 Upload source: Node.js file path, Blob, or named byte array.
 
@@ -164,6 +164,6 @@ Upload source: Node.js file path, Blob, or named byte array.
 
 > `optional` **targetColumn?**: `string`
 
-Defined in: pipeline.ts:415
+Defined in: [pipeline.ts:415](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L415)
 
 Name of the target or label column.

@@ -4,7 +4,7 @@
 
 # Interface: SVRJobSendRequestModel\_SVRInputModel
 
-Defined in: models.ts:4336
+Defined in: [models.ts:4336](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4336)
 
 SVR input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ SVR input configuration supplied in the job request.
 
 > **classifier\_params**: `unknown`
 
-Defined in: models.ts:4344
+Defined in: [models.ts:4344](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4344)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: models.ts:4342
+Defined in: [models.ts:4342](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4342)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:4346
+Defined in: [models.ts:4346](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4346)
 
 Ordered names of input feature columns.
 
@@ -44,7 +44,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:4348
+Defined in: [models.ts:4348](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4348)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:4352
+Defined in: [models.ts:4352](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4352)
 
 Whether graph artifacts are requested.
 
@@ -64,7 +64,7 @@ Whether graph artifacts are requested.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:4350
+Defined in: [models.ts:4350](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4350)
 
 Name of the target or label column.
 
@@ -74,7 +74,7 @@ Name of the target or label column.
 
 > **test\_blob\_id**: `string`
 
-Defined in: models.ts:4340
+Defined in: [models.ts:4340](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4340)
 
 Blob identifier of the test dataset.
 
@@ -84,6 +84,6 @@ Blob identifier of the test dataset.
 
 > **train\_blob\_id**: `string`
 
-Defined in: models.ts:4338
+Defined in: [models.ts:4338](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4338)
 
 Blob identifier of the training dataset.

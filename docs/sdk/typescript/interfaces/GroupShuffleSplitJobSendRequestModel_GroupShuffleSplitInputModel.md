@@ -4,7 +4,7 @@
 
 # Interface: GroupShuffleSplitJobSendRequestModel\_GroupShuffleSplitInputModel
 
-Defined in: models.ts:3842
+Defined in: [models.ts:3842](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3842)
 
 Group Shuffle Split input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Group Shuffle Split input configuration supplied in the job request.
 
 > **algorithm\_params**: [`GroupShuffleSplitJobSendRequestModel_GroupShuffleSplitAlgorithmParamsModel`](GroupShuffleSplitJobSendRequestModel_GroupShuffleSplitAlgorithmParamsModel.md)
 
-Defined in: models.ts:3852
+Defined in: [models.ts:3852](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3852)
 
 Parameters supplied to the dataset algorithm.
 
@@ -24,7 +24,7 @@ Parameters supplied to the dataset algorithm.
 
 > **algorithm\_type**: `string`
 
-Defined in: models.ts:3850
+Defined in: [models.ts:3850](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3850)
 
 Identifier of the dataset generation or loading algorithm.
 
@@ -34,7 +34,7 @@ Identifier of the dataset generation or loading algorithm.
 
 > `optional` **evaluation?**: `unknown`
 
-Defined in: models.ts:3856
+Defined in: [models.ts:3856](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3856)
 
 Evaluation value for this contract.
 
@@ -44,7 +44,7 @@ Evaluation value for this contract.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:3846
+Defined in: [models.ts:3846](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3846)
 
 Ordered names of input feature columns.
 
@@ -54,7 +54,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:3848
+Defined in: [models.ts:3848](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3848)
 
 Format of the input dataset file.
 
@@ -64,7 +64,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:3858
+Defined in: [models.ts:3858](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3858)
 
 Whether graph artifacts are requested.
 
@@ -74,7 +74,7 @@ Whether graph artifacts are requested.
 
 > **group\_column**: `string`
 
-Defined in: models.ts:3854
+Defined in: [models.ts:3854](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3854)
 
 Group column value for this contract.
 
@@ -84,7 +84,7 @@ Group column value for this contract.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:3844
+Defined in: [models.ts:3844](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3844)
 
 Blob identifier of the input dataset.
 
@@ -94,6 +94,6 @@ Blob identifier of the input dataset.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:3860
+Defined in: [models.ts:3860](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3860)
 
 Name of the target or label column.

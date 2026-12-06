@@ -4,7 +4,7 @@
 
 # Interface: NormalizeJobSendRequestModel
 
-Defined in: models.ts:4565
+Defined in: [models.ts:4565](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4565)
 
 Request contract for submitting a Normalize job.
 
@@ -14,7 +14,7 @@ Request contract for submitting a Normalize job.
 
 > **input**: [`NormalizeJobSendRequestModel_NormalizeInputModel`](NormalizeJobSendRequestModel_NormalizeInputModel.md)
 
-Defined in: models.ts:4567
+Defined in: [models.ts:4567](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4567)
 
 Input data and configuration for the operation.
 
@@ -24,7 +24,7 @@ Input data and configuration for the operation.
 
 > **output**: [`ParallelModelPreprocessingOutputModel`](ParallelModelPreprocessingOutputModel.md)
 
-Defined in: models.ts:4569
+Defined in: [models.ts:4569](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4569)
 
 Output artifact configuration and storage metadata.
 
@@ -34,6 +34,6 @@ Output artifact configuration and storage metadata.
 
 > `optional` **request\_timeout\_seconds?**: `number`
 
-Defined in: models.ts:4571
+Defined in: [models.ts:4571](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4571)
 
 Requested server-side execution timeout, in seconds.

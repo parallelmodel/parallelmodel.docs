@@ -4,7 +4,7 @@
 
 # Interface: TorchGeometricDatasetAlgorithmParams
 
-Defined in: models.ts:2182
+Defined in: [models.ts:2182](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2182)
 
 Torch Geometric Dataset Algorithm Params contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Torch Geometric Dataset Algorithm Params contract used by the ParallelModel SDK.
 
 > `optional` **augmented?**: `boolean` \| `null`
 
-Defined in: models.ts:2184
+Defined in: [models.ts:2184](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2184)
 
 Augmented parameter.
 
@@ -24,7 +24,7 @@ Augmented parameter.
 
 > `optional` **average\_degree?**: `number` \| `null`
 
-Defined in: models.ts:2186
+Defined in: [models.ts:2186](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2186)
 
 Average degree parameter.
 
@@ -34,7 +34,7 @@ Average degree parameter.
 
 > `optional` **avg\_degree?**: `number` \| `null`
 
-Defined in: models.ts:2188
+Defined in: [models.ts:2188](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2188)
 
 Avg degree parameter.
 
@@ -44,7 +44,7 @@ Avg degree parameter.
 
 > `optional` **avg\_num\_channels?**: `number` \| `null`
 
-Defined in: models.ts:2190
+Defined in: [models.ts:2190](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2190)
 
 Avg num channels parameter.
 
@@ -54,7 +54,7 @@ Avg num channels parameter.
 
 > `optional` **avg\_num\_nodes?**: `number` \| `null`
 
-Defined in: models.ts:2192
+Defined in: [models.ts:2192](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2192)
 
 Avg num nodes parameter.
 
@@ -64,7 +64,7 @@ Avg num nodes parameter.
 
 > `optional` **block\_sizes?**: `number`[] \| `null`
 
-Defined in: models.ts:2194
+Defined in: [models.ts:2194](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2194)
 
 Block sizes parameter.
 
@@ -74,7 +74,7 @@ Block sizes parameter.
 
 > `optional` **case\_name?**: `string` \| `null`
 
-Defined in: models.ts:2196
+Defined in: [models.ts:2196](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2196)
 
 Case name parameter.
 
@@ -84,7 +84,7 @@ Case name parameter.
 
 > `optional` **categories?**: `string` \| `null`
 
-Defined in: models.ts:2198
+Defined in: [models.ts:2198](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2198)
 
 Categories parameter.
 
@@ -94,7 +94,7 @@ Categories parameter.
 
 > `optional` **category?**: `string` \| `null`
 
-Defined in: models.ts:2200
+Defined in: [models.ts:2200](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2200)
 
 Category parameter.
 
@@ -104,7 +104,7 @@ Category parameter.
 
 > `optional` **dataset?**: `string` \| `null`
 
-Defined in: models.ts:2202
+Defined in: [models.ts:2202](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2202)
 
 Dataset parameter.
 
@@ -114,7 +114,7 @@ Dataset parameter.
 
 > `optional` **depth?**: `number` \| `null`
 
-Defined in: models.ts:2204
+Defined in: [models.ts:2204](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2204)
 
 Depth parameter.
 
@@ -124,7 +124,7 @@ Depth parameter.
 
 > `optional` **edge\_prob?**: `number` \| `null`
 
-Defined in: models.ts:2206
+Defined in: [models.ts:2206](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2206)
 
 Edge prob parameter.
 
@@ -134,7 +134,7 @@ Edge prob parameter.
 
 > `optional` **edge\_probs?**: `number`[][] \| `null`
 
-Defined in: models.ts:2208
+Defined in: [models.ts:2208](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2208)
 
 Edge probs parameter.
 
@@ -144,7 +144,7 @@ Edge probs parameter.
 
 > `optional` **feature?**: `string` \| `null`
 
-Defined in: models.ts:2210
+Defined in: [models.ts:2210](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2210)
 
 Feature parameter.
 
@@ -154,7 +154,7 @@ Feature parameter.
 
 > `optional` **graph\_generator?**: `string` \| `null`
 
-Defined in: models.ts:2212
+Defined in: [models.ts:2212](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2212)
 
 Graph generator parameter.
 
@@ -164,7 +164,7 @@ Graph generator parameter.
 
 > `optional` **graph\_generator\_kwargs?**: [`DatasetGraphGeneratorKwargs`](DatasetGraphGeneratorKwargs.md) \| `null`
 
-Defined in: models.ts:2214
+Defined in: [models.ts:2214](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2214)
 
 Graph generator kwargs parameter.
 
@@ -174,7 +174,7 @@ Graph generator kwargs parameter.
 
 > `optional` **group?**: `string` \| `null`
 
-Defined in: models.ts:2216
+Defined in: [models.ts:2216](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2216)
 
 Group parameter.
 
@@ -184,7 +184,7 @@ Group parameter.
 
 > `optional` **height?**: `number` \| `null`
 
-Defined in: models.ts:2218
+Defined in: [models.ts:2218](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2218)
 
 Height parameter.
 
@@ -194,7 +194,7 @@ Height parameter.
 
 > `optional` **hetero?**: `boolean` \| `null`
 
-Defined in: models.ts:2220
+Defined in: [models.ts:2220](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2220)
 
 Hetero parameter.
 
@@ -204,7 +204,7 @@ Hetero parameter.
 
 > `optional` **homophily?**: `number` \| `null`
 
-Defined in: models.ts:2222
+Defined in: [models.ts:2222](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2222)
 
 Homophily parameter.
 
@@ -214,7 +214,7 @@ Homophily parameter.
 
 > `optional` **max\_path\_length?**: `number` \| `null`
 
-Defined in: models.ts:2224
+Defined in: [models.ts:2224](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2224)
 
 Maximum path length setting.
 
@@ -224,7 +224,7 @@ Maximum path length setting.
 
 > `optional` **motif\_generator?**: `string` \| `null`
 
-Defined in: models.ts:2226
+Defined in: [models.ts:2226](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2226)
 
 Motif generator parameter.
 
@@ -234,7 +234,7 @@ Motif generator parameter.
 
 > `optional` **name?**: `string` \| `null`
 
-Defined in: models.ts:2228
+Defined in: [models.ts:2228](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2228)
 
 Name of the resource or output artifact.
 
@@ -244,7 +244,7 @@ Name of the resource or output artifact.
 
 > `optional` **node\_homophily\_ratio?**: `number` \| `null`
 
-Defined in: models.ts:2230
+Defined in: [models.ts:2230](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2230)
 
 Node homophily ratio parameter.
 
@@ -254,7 +254,7 @@ Node homophily ratio parameter.
 
 > `optional` **num\_channels?**: `number` \| `null`
 
-Defined in: models.ts:2232
+Defined in: [models.ts:2232](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2232)
 
 Requested or reported number of channels.
 
@@ -264,7 +264,7 @@ Requested or reported number of channels.
 
 > `optional` **num\_classes?**: `number` \| `null`
 
-Defined in: models.ts:2234
+Defined in: [models.ts:2234](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2234)
 
 Requested or reported number of classes.
 
@@ -274,7 +274,7 @@ Requested or reported number of classes.
 
 > `optional` **num\_edge\_types?**: `number` \| `null`
 
-Defined in: models.ts:2236
+Defined in: [models.ts:2236](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2236)
 
 Requested or reported number of edge types.
 
@@ -284,7 +284,7 @@ Requested or reported number of edge types.
 
 > `optional` **num\_edges?**: `number` \| `null`
 
-Defined in: models.ts:2238
+Defined in: [models.ts:2238](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2238)
 
 Requested or reported number of edges.
 
@@ -294,7 +294,7 @@ Requested or reported number of edges.
 
 > `optional` **num\_graphs?**: `number` \| `null`
 
-Defined in: models.ts:2240
+Defined in: [models.ts:2240](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2240)
 
 Requested or reported number of graphs.
 
@@ -304,7 +304,7 @@ Requested or reported number of graphs.
 
 > `optional` **num\_groups?**: `number` \| `null`
 
-Defined in: models.ts:2242
+Defined in: [models.ts:2242](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2242)
 
 Requested or reported number of groups.
 
@@ -314,7 +314,7 @@ Requested or reported number of groups.
 
 > `optional` **num\_infected\_nodes?**: `number` \| `null`
 
-Defined in: models.ts:2244
+Defined in: [models.ts:2244](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2244)
 
 Requested or reported number of infected nodes.
 
@@ -324,7 +324,7 @@ Requested or reported number of infected nodes.
 
 > `optional` **num\_motifs?**: `number` \| `null`
 
-Defined in: models.ts:2246
+Defined in: [models.ts:2246](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2246)
 
 Requested or reported number of motifs.
 
@@ -334,7 +334,7 @@ Requested or reported number of motifs.
 
 > `optional` **num\_node\_types?**: `number` \| `null`
 
-Defined in: models.ts:2248
+Defined in: [models.ts:2248](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2248)
 
 Requested or reported number of node types.
 
@@ -344,7 +344,7 @@ Requested or reported number of node types.
 
 > `optional` **num\_nodes?**: `number` \| `null`
 
-Defined in: models.ts:2250
+Defined in: [models.ts:2250](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2250)
 
 Requested or reported number of nodes.
 
@@ -354,7 +354,7 @@ Requested or reported number of nodes.
 
 > `optional` **num\_nodes\_per\_class?**: `number` \| `null`
 
-Defined in: models.ts:2252
+Defined in: [models.ts:2252](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2252)
 
 Requested or reported number of nodes per class.
 
@@ -364,7 +364,7 @@ Requested or reported number of nodes per class.
 
 > `optional` **pair?**: `string` \| `null`
 
-Defined in: models.ts:2254
+Defined in: [models.ts:2254](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2254)
 
 Pair parameter.
 
@@ -374,7 +374,7 @@ Pair parameter.
 
 > `optional` **partiality?**: `string` \| `null`
 
-Defined in: models.ts:2256
+Defined in: [models.ts:2256](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2256)
 
 Partiality parameter.
 
@@ -384,7 +384,7 @@ Partiality parameter.
 
 > `optional` **preprocess?**: `string` \| `null`
 
-Defined in: models.ts:2258
+Defined in: [models.ts:2258](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2258)
 
 Preprocess parameter.
 
@@ -394,7 +394,7 @@ Preprocess parameter.
 
 > `optional` **root?**: `string` \| `null`
 
-Defined in: models.ts:2260
+Defined in: [models.ts:2260](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2260)
 
 Root parameter.
 
@@ -404,7 +404,7 @@ Root parameter.
 
 > `optional` **setting?**: `string` \| `null`
 
-Defined in: models.ts:2262
+Defined in: [models.ts:2262](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2262)
 
 Setting parameter.
 
@@ -414,7 +414,7 @@ Setting parameter.
 
 > `optional` **size?**: `string` \| `null`
 
-Defined in: models.ts:2264
+Defined in: [models.ts:2264](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2264)
 
 Size parameter.
 
@@ -424,7 +424,7 @@ Size parameter.
 
 > `optional` **split?**: `unknown`
 
-Defined in: models.ts:2266
+Defined in: [models.ts:2266](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2266)
 
 Split parameter.
 
@@ -434,7 +434,7 @@ Split parameter.
 
 > `optional` **subset?**: `boolean` \| `null`
 
-Defined in: models.ts:2268
+Defined in: [models.ts:2268](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2268)
 
 Subset parameter.
 
@@ -444,7 +444,7 @@ Subset parameter.
 
 > `optional` **task?**: `string` \| `null`
 
-Defined in: models.ts:2270
+Defined in: [models.ts:2270](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2270)
 
 Task parameter.
 
@@ -454,7 +454,7 @@ Task parameter.
 
 > `optional` **test\_area?**: `number` \| `null`
 
-Defined in: models.ts:2272
+Defined in: [models.ts:2272](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2272)
 
 Test area parameter.
 
@@ -464,7 +464,7 @@ Test area parameter.
 
 > `optional` **tokenizer\_name?**: `string` \| `null`
 
-Defined in: models.ts:2274
+Defined in: [models.ts:2274](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2274)
 
 Tokenizer name parameter.
 
@@ -474,7 +474,7 @@ Tokenizer name parameter.
 
 > `optional` **train?**: `boolean` \| `null`
 
-Defined in: models.ts:2276
+Defined in: [models.ts:2276](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2276)
 
 Train parameter.
 
@@ -484,7 +484,7 @@ Train parameter.
 
 > `optional` **use\_node\_attr?**: `boolean` \| `null`
 
-Defined in: models.ts:2278
+Defined in: [models.ts:2278](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2278)
 
 Use node attr parameter.
 
@@ -494,7 +494,7 @@ Use node attr parameter.
 
 > `optional` **use\_pcst?**: `boolean` \| `null`
 
-Defined in: models.ts:2280
+Defined in: [models.ts:2280](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2280)
 
 Use pcst parameter.
 
@@ -504,6 +504,6 @@ Use pcst parameter.
 
 > `optional` **width?**: `number` \| `null`
 
-Defined in: models.ts:2282
+Defined in: [models.ts:2282](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2282)
 
 Width parameter.

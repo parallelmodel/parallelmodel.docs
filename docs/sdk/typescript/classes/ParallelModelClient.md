@@ -4,7 +4,7 @@
 
 # Class: ParallelModelClient
 
-Defined in: client.ts:18
+Defined in: [client.ts:18](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L18)
 
 Main SDK entry point providing authentication, model management, blob storage, machine learning job clients and pipeline orchestration.
 
@@ -25,7 +25,7 @@ await client.authenticateAsync();
 
 > **new ParallelModelClient**(`options`): `ParallelModelClient`
 
-Defined in: client.ts:74
+Defined in: [client.ts:74](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L74)
 
 Creates a ParallelModelClient instance.
 
@@ -47,7 +47,7 @@ OAuth credentials, region and optional transport configuration.
 
 > `readonly` **blobClient**: [`ParallelModelBlobClient`](ParallelModelBlobClient.md)
 
-Defined in: client.ts:26
+Defined in: [client.ts:26](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L26)
 
 SDK client for blob operations.
 
@@ -57,7 +57,7 @@ SDK client for blob operations.
 
 > `readonly` **clusterClient**: [`ParallelModelClusterClient`](ParallelModelClusterClient.md)
 
-Defined in: client.ts:46
+Defined in: [client.ts:46](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L46)
 
 SDK client for cluster operations.
 
@@ -67,7 +67,7 @@ SDK client for cluster operations.
 
 > `readonly` **datasetClient**: [`ParallelModelDatasetClient`](ParallelModelDatasetClient.md)
 
-Defined in: client.ts:54
+Defined in: [client.ts:54](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L54)
 
 SDK client for dataset operations.
 
@@ -77,7 +77,7 @@ SDK client for dataset operations.
 
 > `readonly` **decompositionClient**: [`ParallelModelDecompositionClient`](ParallelModelDecompositionClient.md)
 
-Defined in: client.ts:36
+Defined in: [client.ts:36](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L36)
 
 SDK client for decomposition operations.
 
@@ -87,7 +87,7 @@ SDK client for decomposition operations.
 
 > `readonly` **defaultParallelModelAuthentication**: [`DefaultParallelModelAuthentication`](DefaultParallelModelAuthentication.md)
 
-Defined in: client.ts:22
+Defined in: [client.ts:22](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L22)
 
 Default Parallel Model Authentication value for this contract.
 
@@ -97,7 +97,7 @@ Default Parallel Model Authentication value for this contract.
 
 > `readonly` **ensembleClient**: [`ParallelModelEnsembleClient`](ParallelModelEnsembleClient.md)
 
-Defined in: client.ts:58
+Defined in: [client.ts:58](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L58)
 
 SDK client for ensemble operations.
 
@@ -107,7 +107,7 @@ SDK client for ensemble operations.
 
 > `readonly` **featureExtractionClient**: [`ParallelModelFeatureExtractionClient`](ParallelModelFeatureExtractionClient.md)
 
-Defined in: client.ts:44
+Defined in: [client.ts:44](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L44)
 
 SDK client for feature extraction operations.
 
@@ -117,7 +117,7 @@ SDK client for feature extraction operations.
 
 > `readonly` **featureSelectionClient**: [`ParallelModelFeatureSelectionClient`](ParallelModelFeatureSelectionClient.md)
 
-Defined in: client.ts:38
+Defined in: [client.ts:38](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L38)
 
 SDK client for feature selection operations.
 
@@ -127,7 +127,7 @@ SDK client for feature selection operations.
 
 > `readonly` **gaussianProcessClient**: [`ParallelModelGaussianProcessClient`](ParallelModelGaussianProcessClient.md)
 
-Defined in: client.ts:62
+Defined in: [client.ts:62](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L62)
 
 SDK client for gaussian process operations.
 
@@ -137,7 +137,7 @@ SDK client for gaussian process operations.
 
 > `readonly` **imputeClient**: [`ParallelModelImputeClient`](ParallelModelImputeClient.md)
 
-Defined in: client.ts:40
+Defined in: [client.ts:40](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L40)
 
 SDK client for impute operations.
 
@@ -147,7 +147,7 @@ SDK client for impute operations.
 
 > `readonly` **isotonicClient**: [`ParallelModelIsotonicClient`](ParallelModelIsotonicClient.md)
 
-Defined in: client.ts:60
+Defined in: [client.ts:60](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L60)
 
 SDK client for isotonic operations.
 
@@ -157,7 +157,7 @@ SDK client for isotonic operations.
 
 > `readonly` **kernelRidgeClient**: [`ParallelModelKernelRidgeClient`](ParallelModelKernelRidgeClient.md)
 
-Defined in: client.ts:68
+Defined in: [client.ts:68](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L68)
 
 SDK client for kernel ridge operations.
 
@@ -167,7 +167,7 @@ SDK client for kernel ridge operations.
 
 > `readonly` **linearModelClient**: [`ParallelModelLinearModelClient`](ParallelModelLinearModelClient.md)
 
-Defined in: client.ts:42
+Defined in: [client.ts:42](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L42)
 
 SDK client for linear model operations.
 
@@ -177,7 +177,7 @@ SDK client for linear model operations.
 
 > `readonly` **modelClient**: [`ParallelModelModelClient`](ParallelModelModelClient.md)
 
-Defined in: client.ts:24
+Defined in: [client.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L24)
 
 SDK client for model operations.
 
@@ -187,7 +187,7 @@ SDK client for model operations.
 
 > `readonly` **modelSelectionClient**: [`ParallelModelModelSelectionClient`](ParallelModelModelSelectionClient.md)
 
-Defined in: client.ts:52
+Defined in: [client.ts:52](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L52)
 
 SDK client for model selection operations.
 
@@ -197,7 +197,7 @@ SDK client for model selection operations.
 
 > `readonly` **naiveBayesClient**: [`ParallelModelNaiveBayesClient`](ParallelModelNaiveBayesClient.md)
 
-Defined in: client.ts:56
+Defined in: [client.ts:56](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L56)
 
 SDK client for naive bayes operations.
 
@@ -207,7 +207,7 @@ SDK client for naive bayes operations.
 
 > `readonly` **neighborsClient**: [`ParallelModelNeighborsClient`](ParallelModelNeighborsClient.md)
 
-Defined in: client.ts:32
+Defined in: [client.ts:32](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L32)
 
 SDK client for neighbors operations.
 
@@ -217,7 +217,7 @@ SDK client for neighbors operations.
 
 > `readonly` **neuralNetworkClient**: [`ParallelModelNeuralNetworkClient`](ParallelModelNeuralNetworkClient.md)
 
-Defined in: client.ts:66
+Defined in: [client.ts:66](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L66)
 
 SDK client for neural network operations.
 
@@ -227,7 +227,7 @@ SDK client for neural network operations.
 
 > `readonly` **pipelineClient**: [`ParallelModelPipelineClient`](ParallelModelPipelineClient.md)
 
-Defined in: client.ts:30
+Defined in: [client.ts:30](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L30)
 
 SDK client for pipeline operations.
 
@@ -237,7 +237,7 @@ SDK client for pipeline operations.
 
 > `readonly` **predictClient**: [`ParallelModelPredictClient`](ParallelModelPredictClient.md)
 
-Defined in: client.ts:28
+Defined in: [client.ts:28](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L28)
 
 SDK client for predict operations.
 
@@ -247,7 +247,7 @@ SDK client for predict operations.
 
 > `readonly` **preprocessingClient**: [`ParallelModelPreprocessingClient`](ParallelModelPreprocessingClient.md)
 
-Defined in: client.ts:48
+Defined in: [client.ts:48](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L48)
 
 SDK client for preprocessing operations.
 
@@ -257,7 +257,7 @@ SDK client for preprocessing operations.
 
 > `readonly` **randomProjectionClient**: [`ParallelModelRandomProjectionClient`](ParallelModelRandomProjectionClient.md)
 
-Defined in: client.ts:34
+Defined in: [client.ts:34](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L34)
 
 SDK client for random projection operations.
 
@@ -267,7 +267,7 @@ SDK client for random projection operations.
 
 > `readonly` **svmClient**: [`ParallelModelSvmClient`](ParallelModelSvmClient.md)
 
-Defined in: client.ts:50
+Defined in: [client.ts:50](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L50)
 
 SDK client for svm operations.
 
@@ -277,7 +277,7 @@ SDK client for svm operations.
 
 > `readonly` **transport**: [`Transport`](Transport.md)
 
-Defined in: client.ts:20
+Defined in: [client.ts:20](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L20)
 
 Shared HTTP transport and authentication context.
 
@@ -287,7 +287,7 @@ Shared HTTP transport and authentication context.
 
 > `readonly` **treeClient**: [`ParallelModelTreeClient`](ParallelModelTreeClient.md)
 
-Defined in: client.ts:64
+Defined in: [client.ts:64](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L64)
 
 SDK client for tree operations.
 
@@ -299,7 +299,7 @@ SDK client for tree operations.
 
 > **get** **region**(): `string`
 
-Defined in: client.ts:96
+Defined in: [client.ts:96](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L96)
 
 Configured ParallelModel region.
 
@@ -313,7 +313,7 @@ Configured ParallelModel region.
 
 > **authenticateAsync**(`signal?`): `Promise`\<`string`\>
 
-Defined in: client.ts:103
+Defined in: [client.ts:103](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L103)
 
 Obtains an OAuth access token, reusing the cached token when valid.
 
@@ -337,7 +337,7 @@ The OAuth bearer access token.
 
 > **deleteAsync**\<`T`\>(`endpoint`, `query?`, `headers?`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelResponse`](../interfaces/ParallelModelResponse.md)\<`T`\>\>
 
-Defined in: client.ts:180
+Defined in: [client.ts:180](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L180)
 
 Sends an HTTP DELETE request.
 
@@ -393,7 +393,7 @@ The decoded HTTP response envelope.
 
 > **getAsync**\<`T`\>(`endpoint`, `query?`, `headers?`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelResponse`](../interfaces/ParallelModelResponse.md)\<`T`\>\>
 
-Defined in: client.ts:142
+Defined in: [client.ts:142](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L142)
 
 Retrieves a resource with an HTTP GET request.
 
@@ -449,7 +449,7 @@ The decoded HTTP response envelope.
 
 > **postAsync**\<`T`\>(`endpoint`, `payload?`, `query?`, `headers?`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelResponse`](../interfaces/ParallelModelResponse.md)\<`T`\>\>
 
-Defined in: client.ts:155
+Defined in: [client.ts:155](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L155)
 
 Sends an HTTP POST request to the core API.
 
@@ -511,7 +511,7 @@ The decoded HTTP response envelope.
 
 > **putAsync**\<`T`\>(`endpoint`, `payload?`, `query?`, `headers?`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelResponse`](../interfaces/ParallelModelResponse.md)\<`T`\>\>
 
-Defined in: client.ts:168
+Defined in: [client.ts:168](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L168)
 
 Sends an HTTP PUT request to the core API.
 
@@ -573,7 +573,7 @@ The decoded HTTP response envelope.
 
 > **sendAsync**\<`T`\>(`method`, `endpoint`, `payload?`, `query?`, `headers?`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelResponse`](../interfaces/ParallelModelResponse.md)\<`T`\>\>
 
-Defined in: client.ts:117
+Defined in: [client.ts:117](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L117)
 
 Sends an authenticated request to the core API and returns the decoded response envelope.
 
@@ -641,7 +641,7 @@ The decoded HTTP response envelope.
 
 > **sendAuthApiAsync**\<`T`\>(`method`, `endpoint`, `payload?`, `query?`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelResponse`](../interfaces/ParallelModelResponse.md)\<`T`\>\>
 
-Defined in: client.ts:130
+Defined in: [client.ts:130](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/client.ts#L130)
 
 Sends an authenticated request to the authentication API and returns the decoded response envelope.
 

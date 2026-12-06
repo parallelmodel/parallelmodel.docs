@@ -4,7 +4,7 @@
 
 # Interface: PipelineInput
 
-Defined in: pipeline.ts:94
+Defined in: [pipeline.ts:94](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L94)
 
 Model identifier and pre-existing dataset reference used to initialize a pipeline.
 
@@ -14,7 +14,7 @@ Model identifier and pre-existing dataset reference used to initialize a pipelin
 
 > **dataset**: [`PipelineDatasetReference`](PipelineDatasetReference.md)
 
-Defined in: pipeline.ts:98
+Defined in: [pipeline.ts:98](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L98)
 
 Dataset value for this contract.
 
@@ -24,6 +24,6 @@ Dataset value for this contract.
 
 > **modelId**: `string`
 
-Defined in: pipeline.ts:96
+Defined in: [pipeline.ts:96](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L96)
 
 UUID of the ParallelModel model that owns the resource.

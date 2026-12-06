@@ -4,7 +4,7 @@
 
 # Class: Transport
 
-Defined in: transport.ts:194
+Defined in: [transport.ts:194](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L194)
 
 Authenticated HTTP transport for the ParallelModel core and authentication APIs.
 
@@ -14,7 +14,7 @@ Authenticated HTTP transport for the ParallelModel core and authentication APIs.
 
 > **new Transport**(`options`): `Transport`
 
-Defined in: transport.ts:204
+Defined in: [transport.ts:204](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L204)
 
 Creates a Transport instance.
 
@@ -36,7 +36,7 @@ Configuration options for the client or operation.
 
 > `readonly` **authentication**: [`DefaultParallelModelAuthentication`](DefaultParallelModelAuthentication.md)
 
-Defined in: transport.ts:198
+Defined in: [transport.ts:198](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L198)
 
 Authentication value for this contract.
 
@@ -46,7 +46,7 @@ Authentication value for this contract.
 
 > `readonly` **options**: `Required`\<[`DefaultParallelModelAuthenticationOptions`](../interfaces/DefaultParallelModelAuthenticationOptions.md)\>
 
-Defined in: transport.ts:196
+Defined in: [transport.ts:196](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L196)
 
 Configuration options for the client or operation.
 
@@ -56,7 +56,7 @@ Configuration options for the client or operation.
 
 > **authRequest**(`method`, `endpoint`, `form?`, `signal?`): `Promise`\<`Response`\>
 
-Defined in: transport.ts:215
+Defined in: [transport.ts:215](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L215)
 
 Sends an authentication API request with retry handling for transport failures and transient HTTP errors.
 
@@ -98,7 +98,7 @@ The successful authentication API HTTP response.
 
 > **raw**(`method`, `endpoint`, `body?`, `query?`, `headers?`, `timeout?`, `signal?`, `api?`): `Promise`\<`Response`\>
 
-Defined in: transport.ts:229
+Defined in: [transport.ts:229](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L229)
 
 Sends an authenticated HTTP request and returns the successful raw Fetch response; retries once after HTTP 401 when configured.
 
@@ -164,7 +164,7 @@ The successful raw HTTP response.
 
 > **send**\<`T`\>(`method`, `endpoint`, `payload?`, `query?`, `headers?`, `timeout?`, `signal?`, `api?`): `Promise`\<[`ParallelModelResponse`](../interfaces/ParallelModelResponse.md)\<`T`\>\>
 
-Defined in: transport.ts:244
+Defined in: [transport.ts:244](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L244)
 
 Serializes a request payload, sends an authenticated HTTP request and decodes the response envelope.
 

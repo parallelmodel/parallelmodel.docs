@@ -4,7 +4,7 @@
 
 # Interface: NormalizeJobSendRequestModel\_NormalizeInputModel
 
-Defined in: models.ts:4574
+Defined in: [models.ts:4574](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4574)
 
 Normalize input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Normalize input configuration supplied in the job request.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:4582
+Defined in: [models.ts:4582](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4582)
 
 Ordered names of input feature columns.
 
@@ -24,7 +24,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:4584
+Defined in: [models.ts:4584](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4584)
 
 Format of the input dataset file.
 
@@ -34,7 +34,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:4590
+Defined in: [models.ts:4590](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4590)
 
 Whether graph artifacts are requested.
 
@@ -44,7 +44,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:4576
+Defined in: [models.ts:4576](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4576)
 
 Blob identifier of the input dataset.
 
@@ -54,7 +54,7 @@ Blob identifier of the input dataset.
 
 > **keep\_other\_columns**: `boolean`
 
-Defined in: models.ts:4588
+Defined in: [models.ts:4588](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4588)
 
 Keep other columns value for this contract.
 
@@ -64,7 +64,7 @@ Keep other columns value for this contract.
 
 > **preprocessor\_params**: [`NormalizeJobSendRequestModel_NormalizeParams`](NormalizeJobSendRequestModel_NormalizeParams.md)
 
-Defined in: models.ts:4580
+Defined in: [models.ts:4580](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4580)
 
 Preprocessor params value for this contract.
 
@@ -74,7 +74,7 @@ Preprocessor params value for this contract.
 
 > **preprocessor\_type**: `string`
 
-Defined in: models.ts:4578
+Defined in: [models.ts:4578](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4578)
 
 Preprocessor type value for this contract.
 
@@ -84,6 +84,6 @@ Preprocessor type value for this contract.
 
 > `optional` **target\_column?**: `string` \| `null`
 
-Defined in: models.ts:4586
+Defined in: [models.ts:4586](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4586)
 
 Name of the target or label column.

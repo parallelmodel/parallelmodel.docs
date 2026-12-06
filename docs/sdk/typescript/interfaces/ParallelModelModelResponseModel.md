@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelModelResponseModel
 
-Defined in: models.ts:103
+Defined in: [models.ts:103](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L103)
 
 Model resource metadata returned by the authentication API.
 
@@ -14,7 +14,7 @@ Model resource metadata returned by the authentication API.
 
 > `optional` **accessTypes?**: [`ModelAccessType`](../enumerations/ModelAccessType.md)
 
-Defined in: models.ts:123
+Defined in: [models.ts:123](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L123)
 
 Access Types reported by the API or worker.
 
@@ -24,7 +24,7 @@ Access Types reported by the API or worker.
 
 > `optional` **createdAt?**: `string`
 
-Defined in: models.ts:133
+Defined in: [models.ts:133](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L133)
 
 Created At reported by the API or worker.
 
@@ -34,7 +34,7 @@ Created At reported by the API or worker.
 
 > `optional` **deletedAt?**: `string` \| `null`
 
-Defined in: models.ts:139
+Defined in: [models.ts:139](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L139)
 
 Deleted At reported by the API or worker.
 
@@ -44,7 +44,7 @@ Deleted At reported by the API or worker.
 
 > `optional` **deletedByUserId?**: `string` \| `null`
 
-Defined in: models.ts:141
+Defined in: [models.ts:141](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L141)
 
 Deleted By User Id reported by the API or worker.
 
@@ -54,7 +54,7 @@ Deleted By User Id reported by the API or worker.
 
 > `optional` **description?**: `string` \| `null`
 
-Defined in: models.ts:111
+Defined in: [models.ts:111](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L111)
 
 Human-readable description of the resource.
 
@@ -64,7 +64,7 @@ Human-readable description of the resource.
 
 > `optional` **environment?**: [`ModelEnvironment`](../enumerations/ModelEnvironment.md)
 
-Defined in: models.ts:115
+Defined in: [models.ts:115](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L115)
 
 Environment reported by the API or worker.
 
@@ -74,7 +74,7 @@ Environment reported by the API or worker.
 
 > `optional` **id?**: `string`
 
-Defined in: models.ts:105
+Defined in: [models.ts:105](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L105)
 
 Identifier of the resource.
 
@@ -84,7 +84,7 @@ Identifier of the resource.
 
 > `optional` **isConnected?**: `boolean`
 
-Defined in: models.ts:121
+Defined in: [models.ts:121](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L121)
 
 Indicates whether the resource is connected.
 
@@ -94,7 +94,7 @@ Indicates whether the resource is connected.
 
 > `optional` **isDeleted?**: `boolean`
 
-Defined in: models.ts:137
+Defined in: [models.ts:137](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L137)
 
 Indicates whether the resource is deleted.
 
@@ -104,7 +104,7 @@ Indicates whether the resource is deleted.
 
 > `optional` **isLive?**: `boolean`
 
-Defined in: models.ts:119
+Defined in: [models.ts:119](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L119)
 
 Indicates whether the resource is live.
 
@@ -114,7 +114,7 @@ Indicates whether the resource is live.
 
 > `optional` **lastAccessedAt?**: `string` \| `null`
 
-Defined in: models.ts:125
+Defined in: [models.ts:125](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L125)
 
 Last Accessed At reported by the API or worker.
 
@@ -124,7 +124,7 @@ Last Accessed At reported by the API or worker.
 
 > `optional` **lastAccessedBy?**: `string` \| `null`
 
-Defined in: models.ts:127
+Defined in: [models.ts:127](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L127)
 
 Last Accessed By reported by the API or worker.
 
@@ -134,7 +134,7 @@ Last Accessed By reported by the API or worker.
 
 > `optional` **lastAccessType?**: [`ModelAccessType`](../enumerations/ModelAccessType.md) \| `null`
 
-Defined in: models.ts:129
+Defined in: [models.ts:129](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L129)
 
 Last Access Type reported by the API or worker.
 
@@ -144,7 +144,7 @@ Last Access Type reported by the API or worker.
 
 > `optional` **lastConnectedAt?**: `string` \| `null`
 
-Defined in: models.ts:131
+Defined in: [models.ts:131](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L131)
 
 Last Connected At reported by the API or worker.
 
@@ -154,7 +154,7 @@ Last Connected At reported by the API or worker.
 
 > `optional` **lastModifiedAt?**: `string`
 
-Defined in: models.ts:135
+Defined in: [models.ts:135](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L135)
 
 Last Modified At reported by the API or worker.
 
@@ -164,7 +164,7 @@ Last Modified At reported by the API or worker.
 
 > `optional` **modelType?**: [`ModelType`](../enumerations/ModelType.md)
 
-Defined in: models.ts:113
+Defined in: [models.ts:113](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L113)
 
 Model Type reported by the API or worker.
 
@@ -174,7 +174,7 @@ Model Type reported by the API or worker.
 
 > `optional` **name?**: `string`
 
-Defined in: models.ts:109
+Defined in: [models.ts:109](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L109)
 
 Name of the resource or output artifact.
 
@@ -184,7 +184,7 @@ Name of the resource or output artifact.
 
 > `optional` **status?**: [`ModelStatus`](../enumerations/ModelStatus.md)
 
-Defined in: models.ts:117
+Defined in: [models.ts:117](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L117)
 
 Reported status of the resource, job, or operation.
 
@@ -194,6 +194,6 @@ Reported status of the resource, job, or operation.
 
 > `optional` **subscriptionId?**: `string`
 
-Defined in: models.ts:107
+Defined in: [models.ts:107](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L107)
 
 Subscription Id reported by the API or worker.

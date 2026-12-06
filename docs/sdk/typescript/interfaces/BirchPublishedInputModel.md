@@ -4,7 +4,7 @@
 
 # Interface: BirchPublishedInputModel
 
-Defined in: cluster-responses.ts:36
+Defined in: [cluster-responses.ts:36](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L36)
 
 Published Birch input configuration returned in the cluster job submission response.
 
@@ -18,7 +18,7 @@ Published Birch input configuration returned in the cluster job submission respo
 
 > **classifier\_params**: [`BirchPublishedClassifierParamsModel`](BirchPublishedClassifierParamsModel.md)
 
-Defined in: cluster-responses.ts:274
+Defined in: [cluster-responses.ts:274](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L274)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -32,7 +32,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: cluster-responses.ts:272
+Defined in: [cluster-responses.ts:272](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L272)
 
 Algorithm identifier supplied to the worker.
 
@@ -46,7 +46,7 @@ Algorithm identifier supplied to the worker.
 
 > **file\_format**: `string`
 
-Defined in: cluster-responses.ts:278
+Defined in: [cluster-responses.ts:278](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L278)
 
 Format of the input dataset file.
 
@@ -60,7 +60,7 @@ Format of the input dataset file.
 
 > **svd\_components**: `number`
 
-Defined in: cluster-responses.ts:282
+Defined in: [cluster-responses.ts:282](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L282)
 
 Requested number of singular value decomposition components.
 
@@ -74,7 +74,7 @@ Requested number of singular value decomposition components.
 
 > **test\_blob\_id**: `string`
 
-Defined in: cluster-responses.ts:292
+Defined in: [cluster-responses.ts:292](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L292)
 
 Blob identifier of the test dataset.
 
@@ -88,7 +88,7 @@ Blob identifier of the test dataset.
 
 > **test\_encryption\_key**: `string`
 
-Defined in: cluster-responses.ts:294
+Defined in: [cluster-responses.ts:294](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L294)
 
 Encryption key associated with the test blob.
 
@@ -102,7 +102,7 @@ Encryption key associated with the test blob.
 
 > **text\_column**: `string`
 
-Defined in: cluster-responses.ts:276
+Defined in: [cluster-responses.ts:276](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L276)
 
 Name of the input text column.
 
@@ -116,7 +116,7 @@ Name of the input text column.
 
 > **train\_blob\_id**: `string`
 
-Defined in: cluster-responses.ts:268
+Defined in: [cluster-responses.ts:268](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L268)
 
 Blob identifier of the training dataset.
 
@@ -130,7 +130,7 @@ Blob identifier of the training dataset.
 
 > **train\_encryption\_key**: `string`
 
-Defined in: cluster-responses.ts:270
+Defined in: [cluster-responses.ts:270](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L270)
 
 Encryption key associated with the training blob.
 
@@ -144,7 +144,7 @@ Encryption key associated with the training blob.
 
 > **vectorizer\_params**: [`ParallelModelClusterPublishedVectorizerParamsModel`](ParallelModelClusterPublishedVectorizerParamsModel.md)
 
-Defined in: cluster-responses.ts:280
+Defined in: [cluster-responses.ts:280](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L280)
 
 Parameters used for text vectorization.
 

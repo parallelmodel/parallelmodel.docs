@@ -4,7 +4,7 @@
 
 # Interface: DefaultParallelModelAuthenticationOptions
 
-Defined in: transport.ts:63
+Defined in: [transport.ts:63](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L63)
 
 Connection, credential, timeout and token-refresh settings for the SDK.
 
@@ -14,7 +14,7 @@ Connection, credential, timeout and token-refresh settings for the SDK.
 
 > `optional` **authBaseUri?**: `string`
 
-Defined in: transport.ts:73
+Defined in: [transport.ts:73](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L73)
 
 Base URI of the authentication API.
 
@@ -24,7 +24,7 @@ Base URI of the authentication API.
 
 > `optional` **autoRefreshToken?**: `boolean`
 
-Defined in: transport.ts:81
+Defined in: [transport.ts:81](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L81)
 
 Whether cached tokens are refreshed before expiry; defaults to true.
 
@@ -34,7 +34,7 @@ Whether cached tokens are refreshed before expiry; defaults to true.
 
 > **clientId**: `string`
 
-Defined in: transport.ts:67
+Defined in: [transport.ts:67](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L67)
 
 OAuth client identifier.
 
@@ -44,7 +44,7 @@ OAuth client identifier.
 
 > **clientSecret**: `string`
 
-Defined in: transport.ts:69
+Defined in: [transport.ts:69](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L69)
 
 OAuth client secret; keep confidential and use only in trusted environments.
 
@@ -54,7 +54,7 @@ OAuth client secret; keep confidential and use only in trusted environments.
 
 > `optional` **coreBaseUri?**: `string`
 
-Defined in: transport.ts:75
+Defined in: [transport.ts:75](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L75)
 
 Base URI of the core API.
 
@@ -64,7 +64,7 @@ Base URI of the core API.
 
 > `optional` **fetch?**: (`input`, `init?`) => `Promise`\<`Response`\>
 
-Defined in: transport.ts:89
+Defined in: [transport.ts:89](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L89)
 
 Optional Fetch API implementation used for HTTP requests.
 
@@ -90,7 +90,7 @@ Optional Fetch API implementation used for HTTP requests.
 
 > `optional` **grantType?**: `string`
 
-Defined in: transport.ts:71
+Defined in: [transport.ts:71](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L71)
 
 OAuth grant type; defaults to client_credentials.
 
@@ -100,7 +100,7 @@ OAuth grant type; defaults to client_credentials.
 
 > `optional` **maxRetries?**: `number`
 
-Defined in: transport.ts:79
+Defined in: [transport.ts:79](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L79)
 
 Maximum authentication-request retries; defaults to 3 and must be between 0 and 10.
 
@@ -110,7 +110,7 @@ Maximum authentication-request retries; defaults to 3 and must be between 0 and 
 
 > `optional` **refreshBeforeExpiry?**: `number`
 
-Defined in: transport.ts:85
+Defined in: [transport.ts:85](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L85)
 
 Token refresh lead time in milliseconds; defaults to 60000 and is capped by token lifetime.
 
@@ -120,7 +120,7 @@ Token refresh lead time in milliseconds; defaults to 60000 and is capped by toke
 
 > **region**: `string`
 
-Defined in: transport.ts:65
+Defined in: [transport.ts:65](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L65)
 
 ParallelModel region identifier sent with API requests.
 
@@ -130,7 +130,7 @@ ParallelModel region identifier sent with API requests.
 
 > `optional` **retryOnUnauthorized?**: `boolean`
 
-Defined in: transport.ts:83
+Defined in: [transport.ts:83](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L83)
 
 Whether to refresh the token and retry once after HTTP 401; defaults to true.
 
@@ -140,7 +140,7 @@ Whether to refresh the token and retry once after HTTP 401; defaults to true.
 
 > `optional` **scope?**: `string`
 
-Defined in: transport.ts:87
+Defined in: [transport.ts:87](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L87)
 
 Space-separated OAuth scopes requested during token exchange.
 
@@ -150,6 +150,6 @@ Space-separated OAuth scopes requested during token exchange.
 
 > `optional` **timeout?**: `number`
 
-Defined in: transport.ts:77
+Defined in: [transport.ts:77](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L77)
 
 Default HTTP request timeout in milliseconds; defaults to 30000.

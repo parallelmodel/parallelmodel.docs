@@ -4,7 +4,7 @@
 
 # Class: ParallelModelException
 
-Defined in: transport.ts:3
+Defined in: [transport.ts:3](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L3)
 
 Base error type for SDK exceptions.
 
@@ -26,7 +26,7 @@ Base error type for SDK exceptions.
 
 > **new ParallelModelException**(`message`, `options?`): `ParallelModelException`
 
-Defined in: transport.ts:10
+Defined in: [transport.ts:10](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L10)
 
 Creates a ParallelModelException instance.
 

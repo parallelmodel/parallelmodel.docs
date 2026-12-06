@@ -4,7 +4,7 @@
 
 # Interface: HistGradientBoostingRegressorJobSendRequestModel\_HistGradientBoostingRegressorInputModel
 
-Defined in: models.ts:1410
+Defined in: [models.ts:1410](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1410)
 
 Hist Gradient Boosting Regressor input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Hist Gradient Boosting Regressor input configuration supplied in the job request
 
 > **classifier\_params**: [`HistGradientBoostingRegressorJobSendRequestModel_HistGradientBoostingRegressorClassifierParamsModel`](HistGradientBoostingRegressorJobSendRequestModel_HistGradientBoostingRegressorClassifierParamsModel.md)
 
-Defined in: models.ts:1424
+Defined in: [models.ts:1424](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1424)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: models.ts:1422
+Defined in: [models.ts:1422](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1422)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **data\_type**: `string`
 
-Defined in: models.ts:1418
+Defined in: [models.ts:1418](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1418)
 
 Data type identifier supplied to the worker.
 
@@ -44,7 +44,7 @@ Data type identifier supplied to the worker.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:1420
+Defined in: [models.ts:1420](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1420)
 
 Ordered names of input feature columns.
 
@@ -54,7 +54,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:1416
+Defined in: [models.ts:1416](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1416)
 
 Format of the input dataset file.
 
@@ -64,7 +64,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:1426
+Defined in: [models.ts:1426](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1426)
 
 Whether graph artifacts are requested.
 
@@ -74,7 +74,7 @@ Whether graph artifacts are requested.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:1428
+Defined in: [models.ts:1428](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1428)
 
 Name of the target or label column.
 
@@ -84,7 +84,7 @@ Name of the target or label column.
 
 > **test\_blob\_id**: `string`
 
-Defined in: models.ts:1414
+Defined in: [models.ts:1414](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1414)
 
 Blob identifier of the test dataset.
 
@@ -94,6 +94,6 @@ Blob identifier of the test dataset.
 
 > **train\_blob\_id**: `string`
 
-Defined in: models.ts:1412
+Defined in: [models.ts:1412](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1412)
 
 Blob identifier of the training dataset.

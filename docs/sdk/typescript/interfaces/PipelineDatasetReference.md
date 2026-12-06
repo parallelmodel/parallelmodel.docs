@@ -4,7 +4,7 @@
 
 # Interface: PipelineDatasetReference
 
-Defined in: pipeline.ts:80
+Defined in: [pipeline.ts:80](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L80)
 
 Stored dataset reference with schema, format and encryption-key reference.
 
@@ -18,7 +18,7 @@ Stored dataset reference with schema, format and encryption-key reference.
 
 > **blobId**: `string`
 
-Defined in: pipeline.ts:82
+Defined in: [pipeline.ts:82](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L82)
 
 UUID of the stored blob.
 
@@ -28,7 +28,7 @@ UUID of the stored blob.
 
 > **dataKind**: [`PipelineDataKind`](../enumerations/PipelineDataKind.md)
 
-Defined in: pipeline.ts:86
+Defined in: [pipeline.ts:86](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L86)
 
 Classification of the dataset's feature data.
 
@@ -38,7 +38,7 @@ Classification of the dataset's feature data.
 
 > **encryptionKeyReference**: `string`
 
-Defined in: pipeline.ts:92
+Defined in: [pipeline.ts:92](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L92)
 
 Reference resolved to an encryption key at execution time.
 
@@ -48,7 +48,7 @@ Reference resolved to an encryption key at execution time.
 
 > **featureColumns**: readonly `string`[]
 
-Defined in: pipeline.ts:88
+Defined in: [pipeline.ts:88](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L88)
 
 Ordered names of input feature columns.
 
@@ -58,7 +58,7 @@ Ordered names of input feature columns.
 
 > **fileFormat**: `string`
 
-Defined in: pipeline.ts:84
+Defined in: [pipeline.ts:84](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L84)
 
 Format of the dataset file, such as CSV or TSV for pipeline inspection.
 
@@ -68,6 +68,6 @@ Format of the dataset file, such as CSV or TSV for pipeline inspection.
 
 > `optional` **targetColumn?**: `string` \| `null`
 
-Defined in: pipeline.ts:90
+Defined in: [pipeline.ts:90](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L90)
 
 Name of the target or label column.

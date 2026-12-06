@@ -4,7 +4,7 @@
 
 # Interface: NMFJobSendRequestModel\_NMFInputModel
 
-Defined in: models.ts:7468
+Defined in: [models.ts:7468](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7468)
 
 NMF input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ NMF input configuration supplied in the job request.
 
 > **classifier\_params**: [`NMFJobSendRequestModel_NMFClassifierParamsModel`](NMFJobSendRequestModel_NMFClassifierParamsModel.md)
 
-Defined in: models.ts:7474
+Defined in: [models.ts:7474](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7474)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: models.ts:7472
+Defined in: [models.ts:7472](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7472)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **evaluation**: [`NMFJobSendRequestModel_NMFEvaluationModel`](NMFJobSendRequestModel_NMFEvaluationModel.md)
 
-Defined in: models.ts:7482
+Defined in: [models.ts:7482](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7482)
 
 Evaluation value for this contract.
 
@@ -44,7 +44,7 @@ Evaluation value for this contract.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:7478
+Defined in: [models.ts:7478](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7478)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:7484
+Defined in: [models.ts:7484](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7484)
 
 Whether graph artifacts are requested.
 
@@ -64,7 +64,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:7470
+Defined in: [models.ts:7470](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7470)
 
 Blob identifier of the input dataset.
 
@@ -74,7 +74,7 @@ Blob identifier of the input dataset.
 
 > **text\_column**: `string`
 
-Defined in: models.ts:7476
+Defined in: [models.ts:7476](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7476)
 
 Name of the input text column.
 
@@ -84,6 +84,6 @@ Name of the input text column.
 
 > **vectorizer\_params**: [`NMFJobSendRequestModel_NMFVectorizerParamsModel`](NMFJobSendRequestModel_NMFVectorizerParamsModel.md)
 
-Defined in: models.ts:7480
+Defined in: [models.ts:7480](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7480)
 
 Parameters used for text vectorization.

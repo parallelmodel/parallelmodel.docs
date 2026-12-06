@@ -4,7 +4,7 @@
 
 # Class: ParallelModelFileTransferException
 
-Defined in: transport.ts:18
+Defined in: [transport.ts:18](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L18)
 
 Error raised when reading an upload source or saving a downloaded file fails.
 
@@ -18,7 +18,7 @@ Error raised when reading an upload source or saving a downloaded file fails.
 
 > **new ParallelModelFileTransferException**(`message`, `options?`): `ParallelModelFileTransferException`
 
-Defined in: transport.ts:10
+Defined in: [transport.ts:10](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L10)
 
 Creates a ParallelModelException instance.
 

@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDatasetExtractResponseModel
 
-Defined in: models.ts:2013
+Defined in: [models.ts:2013](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2013)
 
 Dataset Extract Response contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Dataset Extract Response contract used by the ParallelModel SDK.
 
 > `optional` **elapsed\_milliseconds?**: `number`
 
-Defined in: models.ts:2019
+Defined in: [models.ts:2019](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2019)
 
 Reported elapsed execution time in milliseconds.
 
@@ -24,7 +24,7 @@ Reported elapsed execution time in milliseconds.
 
 > `optional` **end\_time?**: `string`
 
-Defined in: models.ts:2017
+Defined in: [models.ts:2017](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2017)
 
 Reported operation end timestamp.
 
@@ -34,7 +34,7 @@ Reported operation end timestamp.
 
 > `optional` **filename?**: `string`
 
-Defined in: models.ts:2029
+Defined in: [models.ts:2029](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2029)
 
 Name of the file reported by the worker.
 
@@ -44,7 +44,7 @@ Name of the file reported by the worker.
 
 > `optional` **model\_id?**: `string`
 
-Defined in: models.ts:2023
+Defined in: [models.ts:2023](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2023)
 
 Identifier of the ParallelModel model that owns the resource.
 
@@ -54,7 +54,7 @@ Identifier of the ParallelModel model that owns the resource.
 
 > `optional` **size\_bytes?**: `number`
 
-Defined in: models.ts:2035
+Defined in: [models.ts:2035](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2035)
 
 Size of the reported file or artifact in bytes.
 
@@ -64,7 +64,7 @@ Size of the reported file or artifact in bytes.
 
 > `optional` **source\_blob\_id?**: `string`
 
-Defined in: models.ts:2025
+Defined in: [models.ts:2025](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2025)
 
 Identifier of the blob from which the artifact was extracted.
 
@@ -74,7 +74,7 @@ Identifier of the blob from which the artifact was extracted.
 
 > `optional` **source\_format?**: `string`
 
-Defined in: models.ts:2033
+Defined in: [models.ts:2033](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2033)
 
 Format of the source file.
 
@@ -84,7 +84,7 @@ Format of the source file.
 
 > `optional` **source\_path?**: `string`
 
-Defined in: models.ts:2031
+Defined in: [models.ts:2031](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2031)
 
 Path of the source file within the artifact.
 
@@ -94,7 +94,7 @@ Path of the source file within the artifact.
 
 > `optional` **start\_time?**: `string`
 
-Defined in: models.ts:2015
+Defined in: [models.ts:2015](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2015)
 
 Reported operation start timestamp.
 
@@ -104,7 +104,7 @@ Reported operation start timestamp.
 
 > `optional` **status?**: `string`
 
-Defined in: models.ts:2021
+Defined in: [models.ts:2021](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2021)
 
 Reported status of the resource, job, or operation.
 
@@ -114,7 +114,7 @@ Reported status of the resource, job, or operation.
 
 > `optional` **upload\_status\_code?**: `number`
 
-Defined in: models.ts:2037
+Defined in: [models.ts:2037](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2037)
 
 Status code reported for the artifact upload.
 
@@ -124,6 +124,6 @@ Status code reported for the artifact upload.
 
 > `optional` **uploaded\_blob\_id?**: `string`
 
-Defined in: models.ts:2027
+Defined in: [models.ts:2027](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2027)
 
 Identifier of the newly uploaded extracted artifact.

@@ -4,7 +4,7 @@
 
 # Interface: MeanShiftJobSendRequestModel\_MeanShiftInputModel
 
-Defined in: models.ts:4824
+Defined in: [models.ts:4824](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4824)
 
 Mean Shift input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Mean Shift input configuration supplied in the job request.
 
 > **classifier\_params**: [`MeanShiftJobSendRequestModel_MeanShiftClassifierParamsModel`](MeanShiftJobSendRequestModel_MeanShiftClassifierParamsModel.md)
 
-Defined in: models.ts:4832
+Defined in: [models.ts:4832](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4832)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `"MeanShift"`
 
-Defined in: models.ts:4830
+Defined in: [models.ts:4830](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4830)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:4836
+Defined in: [models.ts:4836](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4836)
 
 Format of the input dataset file.
 
@@ -44,7 +44,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:4842
+Defined in: [models.ts:4842](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4842)
 
 Whether graph artifacts are requested.
 
@@ -54,7 +54,7 @@ Whether graph artifacts are requested.
 
 > **svd\_components**: `number`
 
-Defined in: models.ts:4840
+Defined in: [models.ts:4840](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4840)
 
 Requested number of singular value decomposition components.
 
@@ -64,7 +64,7 @@ Requested number of singular value decomposition components.
 
 > **test\_blob\_id**: `string`
 
-Defined in: models.ts:4828
+Defined in: [models.ts:4828](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4828)
 
 Blob identifier of the test dataset.
 
@@ -74,7 +74,7 @@ Blob identifier of the test dataset.
 
 > **text\_column**: `string`
 
-Defined in: models.ts:4834
+Defined in: [models.ts:4834](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4834)
 
 Name of the input text column.
 
@@ -84,7 +84,7 @@ Name of the input text column.
 
 > **train\_blob\_id**: `string`
 
-Defined in: models.ts:4826
+Defined in: [models.ts:4826](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4826)
 
 Blob identifier of the training dataset.
 
@@ -94,6 +94,6 @@ Blob identifier of the training dataset.
 
 > **vectorizer\_params**: [`MeanShiftJobSendRequestModel_MeanShiftVectorizerParamsModel`](MeanShiftJobSendRequestModel_MeanShiftVectorizerParamsModel.md)
 
-Defined in: models.ts:4838
+Defined in: [models.ts:4838](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4838)
 
 Parameters used for text vectorization.

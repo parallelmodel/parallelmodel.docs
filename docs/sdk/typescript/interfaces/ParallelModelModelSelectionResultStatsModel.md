@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelModelSelectionResultStatsModel
 
-Defined in: models.ts:2564
+Defined in: [models.ts:2564](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2564)
 
 Model Selection Result Stats contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Model Selection Result Stats contract used by the ParallelModel SDK.
 
 > `optional` **column\_count?**: `number`
 
-Defined in: models.ts:2568
+Defined in: [models.ts:2568](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2568)
 
 Number of dataset columns reported.
 
@@ -24,7 +24,7 @@ Number of dataset columns reported.
 
 > `optional` **feature\_columns?**: `string`[]
 
-Defined in: models.ts:2576
+Defined in: [models.ts:2576](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2576)
 
 Ordered names of input feature columns.
 
@@ -34,7 +34,7 @@ Ordered names of input feature columns.
 
 > `optional` **feature\_count?**: `number`
 
-Defined in: models.ts:2570
+Defined in: [models.ts:2570](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2570)
 
 Number of feature columns reported.
 
@@ -44,7 +44,7 @@ Number of feature columns reported.
 
 > `optional` **file\_format?**: `string`
 
-Defined in: models.ts:2580
+Defined in: [models.ts:2580](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2580)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > `optional` **metrics?**: [`ParallelModelModelSelectionResultMetricsModel`](ParallelModelModelSelectionResultMetricsModel.md)
 
-Defined in: models.ts:2584
+Defined in: [models.ts:2584](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2584)
 
 Evaluation metrics reported by the worker.
 
@@ -64,7 +64,7 @@ Evaluation metrics reported by the worker.
 
 > `optional` **row\_count?**: `number`
 
-Defined in: models.ts:2566
+Defined in: [models.ts:2566](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2566)
 
 Number of dataset rows reported.
 
@@ -74,7 +74,7 @@ Number of dataset rows reported.
 
 > `optional` **target\_columns?**: `string`[]
 
-Defined in: models.ts:2578
+Defined in: [models.ts:2578](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2578)
 
 Names of target or label columns.
 
@@ -84,7 +84,7 @@ Names of target or label columns.
 
 > `optional` **task\_type?**: `string`
 
-Defined in: models.ts:2582
+Defined in: [models.ts:2582](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2582)
 
 Task type value for this contract.
 
@@ -94,7 +94,7 @@ Task type value for this contract.
 
 > `optional` **test\_row\_count?**: `number`
 
-Defined in: models.ts:2574
+Defined in: [models.ts:2574](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2574)
 
 Test row count value for this contract.
 
@@ -104,6 +104,6 @@ Test row count value for this contract.
 
 > `optional` **training\_row\_count?**: `number`
 
-Defined in: models.ts:2572
+Defined in: [models.ts:2572](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2572)
 
 Training row count value for this contract.

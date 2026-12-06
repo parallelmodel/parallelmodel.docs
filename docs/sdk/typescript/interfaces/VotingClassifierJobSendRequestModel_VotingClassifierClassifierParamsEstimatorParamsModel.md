@@ -4,7 +4,7 @@
 
 # Interface: VotingClassifierJobSendRequestModel\_VotingClassifierClassifierParamsEstimatorParamsModel
 
-Defined in: models.ts:1156
+Defined in: [models.ts:1156](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1156)
 
 Voting Classifier classifier params estimator params configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Voting Classifier classifier params estimator params configuration supplied in t
 
 > `optional` **max\_depth?**: `number` \| `null`
 
-Defined in: models.ts:1160
+Defined in: [models.ts:1160](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1160)
 
 Maximum permitted tree depth.
 
@@ -24,6 +24,6 @@ Maximum permitted tree depth.
 
 > `optional` **n\_estimators?**: `number` \| `null`
 
-Defined in: models.ts:1158
+Defined in: [models.ts:1158](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1158)
 
 Number of estimators in the ensemble.

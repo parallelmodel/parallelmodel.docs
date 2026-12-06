@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDatasetSendResponseModel\_OutputResponse\<TAlgorithmParams\>
 
-Defined in: models.ts:2344
+Defined in: [models.ts:2344](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2344)
 
 Dataset Send Response Model Output Response contract used by the ParallelModel SDK.
 
@@ -22,7 +22,7 @@ Type of the dataset algorithm parameters.
 
 > `optional` **access\_tier?**: `string` \| `null`
 
-Defined in: models.ts:2352
+Defined in: [models.ts:2352](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2352)
 
 Storage access tier for the blob or artifact.
 
@@ -32,7 +32,7 @@ Storage access tier for the blob or artifact.
 
 > `optional` **description?**: `string` \| `null`
 
-Defined in: models.ts:2348
+Defined in: [models.ts:2348](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2348)
 
 Human-readable description of the resource.
 
@@ -42,7 +42,7 @@ Human-readable description of the resource.
 
 > `optional` **encryption\_key?**: `string` \| `null`
 
-Defined in: models.ts:2356
+Defined in: [models.ts:2356](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2356)
 
 Encryption key associated with the output or stored resource.
 
@@ -52,7 +52,7 @@ Encryption key associated with the output or stored resource.
 
 > `optional` **name?**: `string` \| `null`
 
-Defined in: models.ts:2346
+Defined in: [models.ts:2346](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2346)
 
 Name of the resource or output artifact.
 
@@ -62,7 +62,7 @@ Name of the resource or output artifact.
 
 > `optional` **record\_type?**: `string` \| `null`
 
-Defined in: models.ts:2350
+Defined in: [models.ts:2350](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2350)
 
 Storage record classification for the blob or artifact.
 
@@ -72,6 +72,6 @@ Storage record classification for the blob or artifact.
 
 > `optional` **tags?**: `string`[] \| `null`
 
-Defined in: models.ts:2354
+Defined in: [models.ts:2354](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2354)
 
 Metadata tags associated with the resource.

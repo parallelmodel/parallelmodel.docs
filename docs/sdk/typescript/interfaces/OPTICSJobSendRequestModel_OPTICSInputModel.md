@@ -4,7 +4,7 @@
 
 # Interface: OPTICSJobSendRequestModel\_OPTICSInputModel
 
-Defined in: models.ts:4870
+Defined in: [models.ts:4870](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4870)
 
 OPTICS input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ OPTICS input configuration supplied in the job request.
 
 > **classifier\_params**: [`OPTICSJobSendRequestModel_OPTICSClassifierParamsModel`](OPTICSJobSendRequestModel_OPTICSClassifierParamsModel.md)
 
-Defined in: models.ts:4876
+Defined in: [models.ts:4876](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4876)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `"OPTICS"`
 
-Defined in: models.ts:4874
+Defined in: [models.ts:4874](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4874)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:4880
+Defined in: [models.ts:4880](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4880)
 
 Format of the input dataset file.
 
@@ -44,7 +44,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:4886
+Defined in: [models.ts:4886](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4886)
 
 Whether graph artifacts are requested.
 
@@ -54,7 +54,7 @@ Whether graph artifacts are requested.
 
 > **svd\_components**: `number`
 
-Defined in: models.ts:4884
+Defined in: [models.ts:4884](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4884)
 
 Requested number of singular value decomposition components.
 
@@ -64,7 +64,7 @@ Requested number of singular value decomposition components.
 
 > **text\_column**: `string`
 
-Defined in: models.ts:4878
+Defined in: [models.ts:4878](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4878)
 
 Name of the input text column.
 
@@ -74,7 +74,7 @@ Name of the input text column.
 
 > **train\_blob\_id**: `string`
 
-Defined in: models.ts:4872
+Defined in: [models.ts:4872](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4872)
 
 Blob identifier of the training dataset.
 
@@ -84,6 +84,6 @@ Blob identifier of the training dataset.
 
 > **vectorizer\_params**: [`OPTICSJobSendRequestModel_OPTICSVectorizerParamsModel`](OPTICSJobSendRequestModel_OPTICSVectorizerParamsModel.md)
 
-Defined in: models.ts:4882
+Defined in: [models.ts:4882](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4882)
 
 Parameters used for text vectorization.

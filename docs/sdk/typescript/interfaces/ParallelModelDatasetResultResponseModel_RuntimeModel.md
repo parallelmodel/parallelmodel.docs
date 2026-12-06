@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDatasetResultResponseModel\_RuntimeModel
 
-Defined in: models.ts:1984
+Defined in: [models.ts:1984](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1984)
 
 Dataset Result Response Model Runtime contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Dataset Result Response Model Runtime contract used by the ParallelModel SDK.
 
 > `optional` **captured\_at\_utc?**: `string` \| `null`
 
-Defined in: models.ts:1986
+Defined in: [models.ts:1986](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1986)
 
 Captured at utc reported by the API or worker.
 
@@ -24,7 +24,7 @@ Captured at utc reported by the API or worker.
 
 > `optional` **environment?**: [`ParallelModelDatasetResultResponseModel_EnvironmentModel`](ParallelModelDatasetResultResponseModel_EnvironmentModel.md) \| `null`
 
-Defined in: models.ts:1992
+Defined in: [models.ts:1992](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1992)
 
 Environment reported by the API or worker.
 
@@ -34,7 +34,7 @@ Environment reported by the API or worker.
 
 > `optional` **packages?**: `Record`\<`string`, `string`\> \| `null`
 
-Defined in: models.ts:1990
+Defined in: [models.ts:1990](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1990)
 
 Packages reported by the API or worker.
 
@@ -44,6 +44,6 @@ Packages reported by the API or worker.
 
 > `optional` **python?**: [`ParallelModelDatasetResultResponseModel_PythonModel`](ParallelModelDatasetResultResponseModel_PythonModel.md) \| `null`
 
-Defined in: models.ts:1988
+Defined in: [models.ts:1988](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1988)
 
 Python reported by the API or worker.

@@ -4,7 +4,7 @@
 
 # Class: ParallelModelPipelineClient
 
-Defined in: pipeline.ts:670
+Defined in: [pipeline.ts:670](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L670)
 
 Creates configurable pipelines and coordinates submission spacing across runs on this client.
 
@@ -14,7 +14,7 @@ Creates configurable pipelines and coordinates submission spacing across runs on
 
 > **new ParallelModelPipelineClient**(`client`): `ParallelModelPipelineClient`
 
-Defined in: pipeline.ts:676
+Defined in: [pipeline.ts:676](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L676)
 
 Creates a ParallelModelPipelineClient instance.
 
@@ -36,7 +36,7 @@ Parent ParallelModel SDK client.
 
 > **create**(`input`, `options`): [`ParallelModelPipeline`](ParallelModelPipeline.md)
 
-Defined in: pipeline.ts:684
+Defined in: [pipeline.ts:684](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L684)
 
 Creates a pipeline for a model identifier or a model with an existing dataset reference.
 
@@ -66,7 +66,7 @@ A new pipeline instance ready for configuration.
 
 > **waitForSend**(`interval`, `signal`): `Promise`\<`void`\>
 
-Defined in: pipeline.ts:692
+Defined in: [pipeline.ts:692](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L692)
 
 Serializes submission timing and waits until the minimum send interval has elapsed.
 

@@ -4,7 +4,7 @@
 
 # Interface: KernelRidgeJobSendRequestModel\_KernelRidgeInputModel
 
-Defined in: models.ts:189
+Defined in: [models.ts:189](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L189)
 
 Kernel Ridge input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Kernel Ridge input configuration supplied in the job request.
 
 > **classifier\_params**: [`KernelRidgeJobSendRequestModel_KernelRidgeParamsModel`](KernelRidgeJobSendRequestModel_KernelRidgeParamsModel.md)
 
-Defined in: models.ts:197
+Defined in: [models.ts:197](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L197)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: models.ts:195
+Defined in: [models.ts:195](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L195)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:199
+Defined in: [models.ts:199](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L199)
 
 Ordered names of input feature columns.
 
@@ -44,7 +44,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:201
+Defined in: [models.ts:201](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L201)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:203
+Defined in: [models.ts:203](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L203)
 
 Name of the target or label column.
 
@@ -64,7 +64,7 @@ Name of the target or label column.
 
 > **test\_blob\_id**: `string`
 
-Defined in: models.ts:193
+Defined in: [models.ts:193](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L193)
 
 Blob identifier of the test dataset.
 
@@ -74,6 +74,6 @@ Blob identifier of the test dataset.
 
 > **train\_blob\_id**: `string`
 
-Defined in: models.ts:191
+Defined in: [models.ts:191](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L191)
 
 Blob identifier of the training dataset.

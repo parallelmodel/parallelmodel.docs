@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelClusterJobExtractResponseModel
 
-Defined in: cluster-responses.ts:154
+Defined in: [cluster-responses.ts:154](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L154)
 
 Cluster Job Extract Response contract used by the ParallelModel SDK.
 
@@ -20,7 +20,7 @@ Additional response fields not explicitly represented by this interface.
 
 > `optional` **blob\_id?**: `string` \| `null`
 
-Defined in: cluster-responses.ts:164
+Defined in: [cluster-responses.ts:164](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L164)
 
 Identifier of the stored blob.
 
@@ -30,7 +30,7 @@ Identifier of the stored blob.
 
 > `optional` **elapsed\_milliseconds?**: `number` \| `null`
 
-Defined in: cluster-responses.ts:160
+Defined in: [cluster-responses.ts:160](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L160)
 
 Reported elapsed execution time in milliseconds.
 
@@ -40,7 +40,7 @@ Reported elapsed execution time in milliseconds.
 
 > `optional` **end\_time?**: `string` \| `null`
 
-Defined in: cluster-responses.ts:158
+Defined in: [cluster-responses.ts:158](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L158)
 
 Reported operation end timestamp.
 
@@ -50,7 +50,7 @@ Reported operation end timestamp.
 
 > `optional` **file\_name?**: `string` \| `null`
 
-Defined in: cluster-responses.ts:166
+Defined in: [cluster-responses.ts:166](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L166)
 
 Name of the extracted or stored file.
 
@@ -60,7 +60,7 @@ Name of the extracted or stored file.
 
 > `optional` **job\_id?**: `string` \| `null`
 
-Defined in: cluster-responses.ts:162
+Defined in: [cluster-responses.ts:162](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L162)
 
 Identifier of the remote job.
 
@@ -70,6 +70,6 @@ Identifier of the remote job.
 
 > `optional` **start\_time?**: `string` \| `null`
 
-Defined in: cluster-responses.ts:156
+Defined in: [cluster-responses.ts:156](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L156)
 
 Reported operation start timestamp.

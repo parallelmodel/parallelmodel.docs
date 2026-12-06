@@ -4,7 +4,7 @@
 
 # Interface: FactorAnalysisJobSendRequestModel\_FactorAnalysisInputModel
 
-Defined in: models.ts:7415
+Defined in: [models.ts:7415](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7415)
 
 Factor Analysis input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Factor Analysis input configuration supplied in the job request.
 
 > **classifier\_params**: [`FactorAnalysisJobSendRequestModel_FactorAnalysisClassifierParamsModel`](FactorAnalysisJobSendRequestModel_FactorAnalysisClassifierParamsModel.md)
 
-Defined in: models.ts:7421
+Defined in: [models.ts:7421](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7421)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: models.ts:7419
+Defined in: [models.ts:7419](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7419)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **evaluation**: [`FactorAnalysisJobSendRequestModel_FactorAnalysisEvaluationModel`](FactorAnalysisJobSendRequestModel_FactorAnalysisEvaluationModel.md)
 
-Defined in: models.ts:7429
+Defined in: [models.ts:7429](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7429)
 
 Evaluation value for this contract.
 
@@ -44,7 +44,7 @@ Evaluation value for this contract.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:7425
+Defined in: [models.ts:7425](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7425)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:7431
+Defined in: [models.ts:7431](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7431)
 
 Whether graph artifacts are requested.
 
@@ -64,7 +64,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:7417
+Defined in: [models.ts:7417](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7417)
 
 Blob identifier of the input dataset.
 
@@ -74,7 +74,7 @@ Blob identifier of the input dataset.
 
 > **text\_column**: `string`
 
-Defined in: models.ts:7423
+Defined in: [models.ts:7423](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7423)
 
 Name of the input text column.
 
@@ -84,6 +84,6 @@ Name of the input text column.
 
 > **vectorizer\_params**: [`FactorAnalysisJobSendRequestModel_FactorAnalysisVectorizerParamsModel`](FactorAnalysisJobSendRequestModel_FactorAnalysisVectorizerParamsModel.md)
 
-Defined in: models.ts:7427
+Defined in: [models.ts:7427](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7427)
 
 Parameters used for text vectorization.

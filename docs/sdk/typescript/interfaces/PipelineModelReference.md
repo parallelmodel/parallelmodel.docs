@@ -4,7 +4,7 @@
 
 # Interface: PipelineModelReference
 
-Defined in: pipeline.ts:128
+Defined in: [pipeline.ts:128](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L128)
 
 Reference and feature schema for a trained model.joblib artifact.
 
@@ -14,7 +14,7 @@ Reference and feature schema for a trained model.joblib artifact.
 
 > **acceptsRawInput**: `boolean`
 
-Defined in: pipeline.ts:150
+Defined in: [pipeline.ts:150](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L150)
 
 Whether raw input is accepted without replaying fitted transformations.
 
@@ -24,7 +24,7 @@ Whether raw input is accepted without replaying fitted transformations.
 
 > **algorithm**: `string`
 
-Defined in: pipeline.ts:136
+Defined in: [pipeline.ts:136](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L136)
 
 Algorithm identifier associated with this operation.
 
@@ -34,7 +34,7 @@ Algorithm identifier associated with this operation.
 
 > **artifactPath**: `string`
 
-Defined in: pipeline.ts:132
+Defined in: [pipeline.ts:132](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L132)
 
 Path of a file within the job artifact.
 
@@ -44,7 +44,7 @@ Path of a file within the job artifact.
 
 > **dataKind**: [`PipelineDataKind`](../enumerations/PipelineDataKind.md)
 
-Defined in: pipeline.ts:142
+Defined in: [pipeline.ts:142](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L142)
 
 Classification of the dataset's feature data.
 
@@ -54,7 +54,7 @@ Classification of the dataset's feature data.
 
 > **encryptionKeyReference**: `string`
 
-Defined in: pipeline.ts:146
+Defined in: [pipeline.ts:146](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L146)
 
 Reference resolved to an encryption key at execution time.
 
@@ -64,7 +64,7 @@ Reference resolved to an encryption key at execution time.
 
 > **featureColumns**: readonly `string`[]
 
-Defined in: pipeline.ts:140
+Defined in: [pipeline.ts:140](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L140)
 
 Ordered names of input feature columns.
 
@@ -74,7 +74,7 @@ Ordered names of input feature columns.
 
 > **modelBlobId**: `string`
 
-Defined in: pipeline.ts:130
+Defined in: [pipeline.ts:130](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L130)
 
 Blob identifier of the extracted trained model.
 
@@ -84,7 +84,7 @@ Blob identifier of the extracted trained model.
 
 > **module**: `string`
 
-Defined in: pipeline.ts:134
+Defined in: [pipeline.ts:134](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L134)
 
 API module or pipeline module identifier.
 
@@ -94,7 +94,7 @@ API module or pipeline module identifier.
 
 > `optional` **targetColumn?**: `string` \| `null`
 
-Defined in: pipeline.ts:144
+Defined in: [pipeline.ts:144](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L144)
 
 Name of the target or label column.
 
@@ -104,7 +104,7 @@ Name of the target or label column.
 
 > **trainingJobId**: `string`
 
-Defined in: pipeline.ts:138
+Defined in: [pipeline.ts:138](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L138)
 
 Identifier of the job that trained the model.
 
@@ -114,6 +114,6 @@ Identifier of the job that trained the model.
 
 > **transformationArtifacts**: readonly [`PipelineExtractedArtifact`](PipelineExtractedArtifact.md)[]
 
-Defined in: pipeline.ts:148
+Defined in: [pipeline.ts:148](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L148)
 
 References to transformation artifacts associated with the model; currently empty for pipeline-trained models.

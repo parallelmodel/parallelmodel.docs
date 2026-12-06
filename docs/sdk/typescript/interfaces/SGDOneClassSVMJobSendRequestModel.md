@@ -4,7 +4,7 @@
 
 # Interface: SGDOneClassSVMJobSendRequestModel
 
-Defined in: models.ts:5711
+Defined in: [models.ts:5711](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5711)
 
 Request contract for submitting a SGD One Class SVM job.
 
@@ -14,7 +14,7 @@ Request contract for submitting a SGD One Class SVM job.
 
 > **input**: [`SGDOneClassSVMJobSendRequestModel_SGDOneClassSVMInputModel`](SGDOneClassSVMJobSendRequestModel_SGDOneClassSVMInputModel.md)
 
-Defined in: models.ts:5713
+Defined in: [models.ts:5713](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5713)
 
 Input data and configuration for the operation.
 
@@ -24,7 +24,7 @@ Input data and configuration for the operation.
 
 > **output**: [`ParallelModelLinearModelOutputModel`](ParallelModelLinearModelOutputModel.md)
 
-Defined in: models.ts:5715
+Defined in: [models.ts:5715](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5715)
 
 Output artifact configuration and storage metadata.
 
@@ -34,6 +34,6 @@ Output artifact configuration and storage metadata.
 
 > `optional` **request\_timeout\_seconds?**: `number`
 
-Defined in: models.ts:5717
+Defined in: [models.ts:5717](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5717)
 
 Requested server-side execution timeout, in seconds.

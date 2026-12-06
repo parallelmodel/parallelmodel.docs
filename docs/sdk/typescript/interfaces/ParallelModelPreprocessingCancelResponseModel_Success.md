@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelPreprocessingCancelResponseModel\_Success
 
-Defined in: models.ts:4477
+Defined in: [models.ts:4477](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4477)
 
 Success variant of the Preprocessing Cancel Response contract.
 
@@ -14,7 +14,7 @@ Success variant of the Preprocessing Cancel Response contract.
 
 > `optional` **elapsed\_milliseconds?**: `number`
 
-Defined in: models.ts:4483
+Defined in: [models.ts:4483](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4483)
 
 Reported elapsed execution time in milliseconds.
 
@@ -24,7 +24,7 @@ Reported elapsed execution time in milliseconds.
 
 > `optional` **end\_time?**: `string`
 
-Defined in: models.ts:4481
+Defined in: [models.ts:4481](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4481)
 
 Reported operation end timestamp.
 
@@ -34,7 +34,7 @@ Reported operation end timestamp.
 
 > `optional` **job\_id?**: `string`
 
-Defined in: models.ts:4485
+Defined in: [models.ts:4485](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4485)
 
 Identifier of the remote job.
 
@@ -44,7 +44,7 @@ Identifier of the remote job.
 
 > `optional` **start\_time?**: `string`
 
-Defined in: models.ts:4479
+Defined in: [models.ts:4479](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4479)
 
 Reported operation start timestamp.
 
@@ -54,7 +54,7 @@ Reported operation start timestamp.
 
 > `optional` **status?**: `string`
 
-Defined in: models.ts:4487
+Defined in: [models.ts:4487](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4487)
 
 Reported status of the resource, job, or operation.
 
@@ -64,7 +64,7 @@ Reported status of the resource, job, or operation.
 
 > `optional` **subscription?**: `string`
 
-Defined in: models.ts:4491
+Defined in: [models.ts:4491](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4491)
 
 Messaging subscription associated with the job.
 
@@ -74,6 +74,6 @@ Messaging subscription associated with the job.
 
 > `optional` **topic?**: `string`
 
-Defined in: models.ts:4489
+Defined in: [models.ts:4489](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4489)
 
 Messaging topic associated with the job.

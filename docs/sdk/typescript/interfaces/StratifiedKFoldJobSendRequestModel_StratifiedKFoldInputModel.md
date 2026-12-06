@@ -4,7 +4,7 @@
 
 # Interface: StratifiedKFoldJobSendRequestModel\_StratifiedKFoldInputModel
 
-Defined in: models.ts:3990
+Defined in: [models.ts:3990](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3990)
 
 Stratified K Fold input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Stratified K Fold input configuration supplied in the job request.
 
 > **algorithm\_params**: [`StratifiedKFoldJobSendRequestModel_StratifiedKFoldAlgorithmParamsModel`](StratifiedKFoldJobSendRequestModel_StratifiedKFoldAlgorithmParamsModel.md)
 
-Defined in: models.ts:4000
+Defined in: [models.ts:4000](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4000)
 
 Parameters supplied to the dataset algorithm.
 
@@ -24,7 +24,7 @@ Parameters supplied to the dataset algorithm.
 
 > **algorithm\_type**: `string`
 
-Defined in: models.ts:3998
+Defined in: [models.ts:3998](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3998)
 
 Identifier of the dataset generation or loading algorithm.
 
@@ -34,7 +34,7 @@ Identifier of the dataset generation or loading algorithm.
 
 > `optional` **evaluation?**: `unknown`
 
-Defined in: models.ts:4002
+Defined in: [models.ts:4002](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4002)
 
 Evaluation value for this contract.
 
@@ -44,7 +44,7 @@ Evaluation value for this contract.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:3994
+Defined in: [models.ts:3994](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3994)
 
 Ordered names of input feature columns.
 
@@ -54,7 +54,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:3996
+Defined in: [models.ts:3996](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3996)
 
 Format of the input dataset file.
 
@@ -64,7 +64,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:4004
+Defined in: [models.ts:4004](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4004)
 
 Whether graph artifacts are requested.
 
@@ -74,7 +74,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:3992
+Defined in: [models.ts:3992](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3992)
 
 Blob identifier of the input dataset.
 
@@ -84,6 +84,6 @@ Blob identifier of the input dataset.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:4006
+Defined in: [models.ts:4006](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4006)
 
 Name of the target or label column.

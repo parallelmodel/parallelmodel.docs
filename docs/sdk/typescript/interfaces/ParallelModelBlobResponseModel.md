@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelBlobResponseModel
 
-Defined in: models.ts:4
+Defined in: [models.ts:4](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4)
 
 Metadata returned for a model-scoped blob resource.
 
@@ -14,7 +14,7 @@ Metadata returned for a model-scoped blob resource.
 
 > `optional` **access\_tier?**: `string` \| `null`
 
-Defined in: models.ts:32
+Defined in: [models.ts:32](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L32)
 
 Storage access tier for the blob or artifact.
 
@@ -24,7 +24,7 @@ Storage access tier for the blob or artifact.
 
 > `optional` **application\_id?**: `string`
 
-Defined in: models.ts:10
+Defined in: [models.ts:10](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L10)
 
 Application id reported by the API or worker.
 
@@ -34,7 +34,7 @@ Application id reported by the API or worker.
 
 > `optional` **blob\_name?**: `string` \| `null`
 
-Defined in: models.ts:16
+Defined in: [models.ts:16](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L16)
 
 Blob name reported by the API or worker.
 
@@ -44,7 +44,7 @@ Blob name reported by the API or worker.
 
 > `optional` **blob\_version\_id?**: `string` \| `null`
 
-Defined in: models.ts:22
+Defined in: [models.ts:22](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L22)
 
 Blob version id reported by the API or worker.
 
@@ -54,7 +54,7 @@ Blob version id reported by the API or worker.
 
 > `optional` **container\_name?**: `string` \| `null`
 
-Defined in: models.ts:18
+Defined in: [models.ts:18](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L18)
 
 Container name reported by the API or worker.
 
@@ -64,7 +64,7 @@ Container name reported by the API or worker.
 
 > `optional` **created\_at?**: `string`
 
-Defined in: models.ts:40
+Defined in: [models.ts:40](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L40)
 
 Created at reported by the API or worker.
 
@@ -74,7 +74,7 @@ Created at reported by the API or worker.
 
 > `optional` **created\_by?**: `string` \| `null`
 
-Defined in: models.ts:38
+Defined in: [models.ts:38](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L38)
 
 Created by reported by the API or worker.
 
@@ -84,7 +84,7 @@ Created by reported by the API or worker.
 
 > `optional` **deleted\_at?**: `string` \| `null`
 
-Defined in: models.ts:50
+Defined in: [models.ts:50](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L50)
 
 Deleted at reported by the API or worker.
 
@@ -94,7 +94,7 @@ Deleted at reported by the API or worker.
 
 > `optional` **deleted\_by?**: `string` \| `null`
 
-Defined in: models.ts:48
+Defined in: [models.ts:48](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L48)
 
 Deleted by reported by the API or worker.
 
@@ -104,7 +104,7 @@ Deleted by reported by the API or worker.
 
 > `optional` **description?**: `string` \| `null`
 
-Defined in: models.ts:14
+Defined in: [models.ts:14](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L14)
 
 Human-readable description of the resource.
 
@@ -114,7 +114,7 @@ Human-readable description of the resource.
 
 > `optional` **encryption\_algorithm\_name?**: `string` \| `null`
 
-Defined in: models.ts:36
+Defined in: [models.ts:36](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L36)
 
 Encryption algorithm name reported by the API or worker.
 
@@ -124,7 +124,7 @@ Encryption algorithm name reported by the API or worker.
 
 > `optional` **extension\_type?**: `string` \| `null`
 
-Defined in: models.ts:30
+Defined in: [models.ts:30](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L30)
 
 Extension type reported by the API or worker.
 
@@ -134,7 +134,7 @@ Extension type reported by the API or worker.
 
 > `optional` **file\_size\_bytes?**: `number`
 
-Defined in: models.ts:24
+Defined in: [models.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L24)
 
 Size of the stored file in bytes.
 
@@ -144,7 +144,7 @@ Size of the stored file in bytes.
 
 > `optional` **id?**: `string`
 
-Defined in: models.ts:6
+Defined in: [models.ts:6](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6)
 
 Identifier of the blob.
 
@@ -154,7 +154,7 @@ Identifier of the blob.
 
 > `optional` **is\_deleted?**: `boolean`
 
-Defined in: models.ts:46
+Defined in: [models.ts:46](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L46)
 
 Indicates whether the resource is deleted.
 
@@ -164,7 +164,7 @@ Indicates whether the resource is deleted.
 
 > `optional` **is\_encrypted?**: `boolean` \| `null`
 
-Defined in: models.ts:34
+Defined in: [models.ts:34](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L34)
 
 Indicates whether the resource is encrypted.
 
@@ -174,7 +174,7 @@ Indicates whether the resource is encrypted.
 
 > `optional` **last\_access\_at?**: `string` \| `null`
 
-Defined in: models.ts:54
+Defined in: [models.ts:54](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L54)
 
 Last access at reported by the API or worker.
 
@@ -184,7 +184,7 @@ Last access at reported by the API or worker.
 
 > `optional` **last\_access\_by?**: `string` \| `null`
 
-Defined in: models.ts:52
+Defined in: [models.ts:52](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L52)
 
 Last access by reported by the API or worker.
 
@@ -194,7 +194,7 @@ Last access by reported by the API or worker.
 
 > `optional` **model\_id?**: `string`
 
-Defined in: models.ts:8
+Defined in: [models.ts:8](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8)
 
 Identifier of the ParallelModel model that owns the resource.
 
@@ -204,7 +204,7 @@ Identifier of the ParallelModel model that owns the resource.
 
 > `optional` **modified\_at?**: `string`
 
-Defined in: models.ts:44
+Defined in: [models.ts:44](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L44)
 
 Modified at reported by the API or worker.
 
@@ -214,7 +214,7 @@ Modified at reported by the API or worker.
 
 > `optional` **modified\_by?**: `string` \| `null`
 
-Defined in: models.ts:42
+Defined in: [models.ts:42](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L42)
 
 Modified by reported by the API or worker.
 
@@ -224,7 +224,7 @@ Modified by reported by the API or worker.
 
 > `optional` **name?**: `string` \| `null`
 
-Defined in: models.ts:12
+Defined in: [models.ts:12](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L12)
 
 Name of the resource or output artifact.
 
@@ -234,7 +234,7 @@ Name of the resource or output artifact.
 
 > `optional` **record\_status?**: `string` \| `null`
 
-Defined in: models.ts:26
+Defined in: [models.ts:26](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L26)
 
 Record status reported by the API or worker.
 
@@ -244,7 +244,7 @@ Record status reported by the API or worker.
 
 > `optional` **record\_type?**: `string` \| `null`
 
-Defined in: models.ts:28
+Defined in: [models.ts:28](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L28)
 
 Storage record classification for the blob or artifact.
 
@@ -254,7 +254,7 @@ Storage record classification for the blob or artifact.
 
 > `optional` **storage\_account\_name?**: `string` \| `null`
 
-Defined in: models.ts:20
+Defined in: [models.ts:20](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L20)
 
 Storage account name reported by the API or worker.
 
@@ -264,6 +264,6 @@ Storage account name reported by the API or worker.
 
 > `optional` **tags?**: `string`[] \| `null`
 
-Defined in: models.ts:56
+Defined in: [models.ts:56](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L56)
 
 Metadata tags associated with the resource.

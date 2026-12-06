@@ -4,7 +4,7 @@
 
 # Interface: NeighborhoodComponentsAnalysisJobSendRequestModel\_NeighborhoodComponentsAnalysisParamsModel
 
-Defined in: models.ts:8256
+Defined in: [models.ts:8256](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8256)
 
 Neighborhood Components Analysis params configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Neighborhood Components Analysis params configuration supplied in the job reques
 
 > **max\_iter**: `number`
 
-Defined in: models.ts:8260
+Defined in: [models.ts:8260](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8260)
 
 Maximum number of algorithm iterations.
 
@@ -24,7 +24,7 @@ Maximum number of algorithm iterations.
 
 > **n\_components**: `number`
 
-Defined in: models.ts:8258
+Defined in: [models.ts:8258](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8258)
 
 Requested number of components.
 
@@ -34,6 +34,6 @@ Requested number of components.
 
 > **random\_state**: `number`
 
-Defined in: models.ts:8262
+Defined in: [models.ts:8262](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8262)
 
 Random seed used to control reproducibility.

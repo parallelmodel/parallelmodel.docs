@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDatasetResultResponseModel
 
-Defined in: models.ts:1899
+Defined in: [models.ts:1899](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1899)
 
 Dataset Result Response contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Dataset Result Response contract used by the ParallelModel SDK.
 
 > `optional` **algorithm\_type?**: `string` \| `null`
 
-Defined in: models.ts:1907
+Defined in: [models.ts:1907](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1907)
 
 Identifier of the dataset generation or loading algorithm.
 
@@ -24,7 +24,7 @@ Identifier of the dataset generation or loading algorithm.
 
 > `optional` **artifact\_archive?**: `string` \| `null`
 
-Defined in: models.ts:1921
+Defined in: [models.ts:1921](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1921)
 
 Archive information reported for the job artifacts.
 
@@ -34,7 +34,7 @@ Archive information reported for the job artifacts.
 
 > `optional` **artifact\_files?**: `string`[] \| `null`
 
-Defined in: models.ts:1923
+Defined in: [models.ts:1923](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1923)
 
 Paths of the files included in the generated artifact.
 
@@ -44,7 +44,7 @@ Paths of the files included in the generated artifact.
 
 > `optional` **artifact\_format?**: `string` \| `null`
 
-Defined in: models.ts:1919
+Defined in: [models.ts:1919](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1919)
 
 Format of the generated artifact.
 
@@ -54,7 +54,7 @@ Format of the generated artifact.
 
 > `optional` **effective\_params?**: `Record`\<`string`, `unknown`\> \| `null`
 
-Defined in: models.ts:1911
+Defined in: [models.ts:1911](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1911)
 
 Effective params reported by the API or worker.
 
@@ -64,7 +64,7 @@ Effective params reported by the API or worker.
 
 > `optional` **execution?**: [`ParallelModelDatasetResultResponseModel_ExecutionModel`](ParallelModelDatasetResultResponseModel_ExecutionModel.md) \| `null`
 
-Defined in: models.ts:1903
+Defined in: [models.ts:1903](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1903)
 
 Execution reported by the API or worker.
 
@@ -74,7 +74,7 @@ Execution reported by the API or worker.
 
 > `optional` **jobId?**: `string`
 
-Defined in: models.ts:1901
+Defined in: [models.ts:1901](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1901)
 
 UUID of the remote job.
 
@@ -84,7 +84,7 @@ UUID of the remote job.
 
 > `optional` **metadata?**: [`ParallelModelDatasetResultResponseModel_MetadataModel`](ParallelModelDatasetResultResponseModel_MetadataModel.md) \| `null`
 
-Defined in: models.ts:1913
+Defined in: [models.ts:1913](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1913)
 
 Metadata reported by the API or worker.
 
@@ -94,7 +94,7 @@ Metadata reported by the API or worker.
 
 > `optional` **package\_type?**: `string` \| `null`
 
-Defined in: models.ts:1905
+Defined in: [models.ts:1905](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1905)
 
 Identifier of the package providing the dataset algorithm.
 
@@ -104,7 +104,7 @@ Identifier of the package providing the dataset algorithm.
 
 > `optional` **runtime?**: [`ParallelModelDatasetResultResponseModel_RuntimeModel`](ParallelModelDatasetResultResponseModel_RuntimeModel.md) \| `null`
 
-Defined in: models.ts:1917
+Defined in: [models.ts:1917](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1917)
 
 Runtime reported by the API or worker.
 
@@ -114,7 +114,7 @@ Runtime reported by the API or worker.
 
 > `optional` **stats?**: [`ParallelModelDatasetResultResponseModel_StatsModel`](ParallelModelDatasetResultResponseModel_StatsModel.md) \| `null`
 
-Defined in: models.ts:1909
+Defined in: [models.ts:1909](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1909)
 
 Stats reported by the API or worker.
 
@@ -124,6 +124,6 @@ Stats reported by the API or worker.
 
 > `optional` **warnings?**: `unknown`[] \| `null`
 
-Defined in: models.ts:1915
+Defined in: [models.ts:1915](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1915)
 
 Warnings reported by the API or worker.

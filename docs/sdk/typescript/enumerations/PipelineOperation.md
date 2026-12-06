@@ -4,7 +4,7 @@
 
 # Enumeration: PipelineOperation
 
-Defined in: pipeline.ts:46
+Defined in: [pipeline.ts:46](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L46)
 
 API and local operations reported through pipeline callbacks.
 
@@ -14,7 +14,7 @@ API and local operations reported through pipeline callbacks.
 
 > **Download**: `"Download"`
 
-Defined in: pipeline.ts:60
+Defined in: [pipeline.ts:60](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L60)
 
 Download operation.
 
@@ -24,7 +24,7 @@ Download operation.
 
 > **Extract**: `"Extract"`
 
-Defined in: pipeline.ts:56
+Defined in: [pipeline.ts:56](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L56)
 
 Extract operation.
 
@@ -34,7 +34,7 @@ Extract operation.
 
 > **Inspect**: `"Inspect"`
 
-Defined in: pipeline.ts:62
+Defined in: [pipeline.ts:62](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L62)
 
 Inspect operation.
 
@@ -44,7 +44,7 @@ Inspect operation.
 
 > **Logs**: `"Logs"`
 
-Defined in: pipeline.ts:52
+Defined in: [pipeline.ts:52](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L52)
 
 Logs operation.
 
@@ -54,7 +54,7 @@ Logs operation.
 
 > **Predict**: `"Predict"`
 
-Defined in: pipeline.ts:64
+Defined in: [pipeline.ts:64](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L64)
 
 Predict operation.
 
@@ -64,7 +64,7 @@ Predict operation.
 
 > **Result**: `"Result"`
 
-Defined in: pipeline.ts:54
+Defined in: [pipeline.ts:54](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L54)
 
 Result operation.
 
@@ -74,7 +74,7 @@ Result operation.
 
 > **Send**: `"Send"`
 
-Defined in: pipeline.ts:48
+Defined in: [pipeline.ts:48](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L48)
 
 Send operation.
 
@@ -84,7 +84,7 @@ Send operation.
 
 > **Status**: `"Status"`
 
-Defined in: pipeline.ts:50
+Defined in: [pipeline.ts:50](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L50)
 
 Status operation.
 
@@ -94,6 +94,6 @@ Status operation.
 
 > **Upload**: `"Upload"`
 
-Defined in: pipeline.ts:58
+Defined in: [pipeline.ts:58](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L58)
 
 Upload operation.

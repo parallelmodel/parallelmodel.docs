@@ -4,7 +4,7 @@
 
 # Interface: PipelineArtifactReference
 
-Defined in: pipeline.ts:100
+Defined in: [pipeline.ts:100](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L100)
 
 Dataset artifact reference augmented with its source job, path and partition.
 
@@ -18,7 +18,7 @@ Dataset artifact reference augmented with its source job, path and partition.
 
 > **artifactPath**: `string`
 
-Defined in: pipeline.ts:102
+Defined in: [pipeline.ts:102](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L102)
 
 Path of a file within the job artifact.
 
@@ -28,7 +28,7 @@ Path of a file within the job artifact.
 
 > **blobId**: `string`
 
-Defined in: pipeline.ts:82
+Defined in: [pipeline.ts:82](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L82)
 
 UUID of the stored blob.
 
@@ -42,7 +42,7 @@ UUID of the stored blob.
 
 > **dataKind**: [`PipelineDataKind`](../enumerations/PipelineDataKind.md)
 
-Defined in: pipeline.ts:86
+Defined in: [pipeline.ts:86](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L86)
 
 Classification of the dataset's feature data.
 
@@ -56,7 +56,7 @@ Classification of the dataset's feature data.
 
 > **encryptionKeyReference**: `string`
 
-Defined in: pipeline.ts:92
+Defined in: [pipeline.ts:92](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L92)
 
 Reference resolved to an encryption key at execution time.
 
@@ -70,7 +70,7 @@ Reference resolved to an encryption key at execution time.
 
 > **featureColumns**: readonly `string`[]
 
-Defined in: pipeline.ts:88
+Defined in: [pipeline.ts:88](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L88)
 
 Ordered names of input feature columns.
 
@@ -84,7 +84,7 @@ Ordered names of input feature columns.
 
 > **fileFormat**: `string`
 
-Defined in: pipeline.ts:84
+Defined in: [pipeline.ts:84](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L84)
 
 Format of the dataset file, such as CSV or TSV for pipeline inspection.
 
@@ -98,7 +98,7 @@ Format of the dataset file, such as CSV or TSV for pipeline inspection.
 
 > **partition**: [`PipelinePartition`](../enumerations/PipelinePartition.md)
 
-Defined in: pipeline.ts:106
+Defined in: [pipeline.ts:106](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L106)
 
 Dataset partition associated with this operation or artifact.
 
@@ -108,7 +108,7 @@ Dataset partition associated with this operation or artifact.
 
 > **sourceJobId**: `string`
 
-Defined in: pipeline.ts:104
+Defined in: [pipeline.ts:104](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L104)
 
 Identifier of the job that produced the artifact.
 
@@ -118,7 +118,7 @@ Identifier of the job that produced the artifact.
 
 > `optional` **targetColumn?**: `string` \| `null`
 
-Defined in: pipeline.ts:90
+Defined in: [pipeline.ts:90](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L90)
 
 Name of the target or label column.
 

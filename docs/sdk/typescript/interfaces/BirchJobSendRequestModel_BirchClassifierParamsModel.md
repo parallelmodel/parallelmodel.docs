@@ -4,7 +4,7 @@
 
 # Interface: BirchJobSendRequestModel\_BirchClassifierParamsModel
 
-Defined in: models.ts:5067
+Defined in: [models.ts:5067](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5067)
 
 Birch classifier params configuration supplied in the job request.
 
@@ -14,6 +14,6 @@ Birch classifier params configuration supplied in the job request.
 
 > **n\_clusters**: `number`
 
-Defined in: models.ts:5069
+Defined in: [models.ts:5069](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5069)
 
 Requested number of clusters.

@@ -80,19 +80,6 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
         },
 
-        blog: {
-          showReadingTime: true,
-
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
-
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -112,7 +99,7 @@ const config: Config = {
 
       logo: {
         alt: 'ParallelModel Logo',
-        src: 'img/logo.svg',
+        src: 'img/ParallelModel-Logo.svg',
       },
       items: [
         {
@@ -127,11 +114,6 @@ const config: Config = {
           docsPluginId: 'examples',
           position: 'left',
           label: 'Examples',
-        },
-        {
-          to: '/blog',
-          label: 'Blog',
-          position: 'left',
         },
         {
           href: 'https://github.com/parallelmodel',
@@ -176,16 +158,9 @@ const config: Config = {
               label: 'GitHub',
               href: 'https://github.com/parallelmodel',
             },
-          ],
-        },
-
-        {
-          title: 'More',
-
-          items: [
             {
-              label: 'Blog',
-              to: '/blog',
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/company/parallelmodel',
             },
           ],
         },

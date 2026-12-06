@@ -4,7 +4,7 @@
 
 # Interface: MiniBatchNMFJobSendRequestModel\_MiniBatchNMFVectorizerParamsModel
 
-Defined in: models.ts:7227
+Defined in: [models.ts:7227](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7227)
 
 Mini Batch NMF vectorizer params configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Mini Batch NMF vectorizer params configuration supplied in the job request.
 
 > **max\_features**: `number`
 
-Defined in: models.ts:7231
+Defined in: [models.ts:7231](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7231)
 
 Maximum number or selection rule for features, as accepted by the algorithm.
 
@@ -24,7 +24,7 @@ Maximum number or selection rule for features, as accepted by the algorithm.
 
 > **min\_df**: `number`
 
-Defined in: models.ts:7233
+Defined in: [models.ts:7233](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7233)
 
 Minimum document-frequency threshold for retaining terms.
 
@@ -34,6 +34,6 @@ Minimum document-frequency threshold for retaining terms.
 
 > **ngram\_range**: `number`[]
 
-Defined in: models.ts:7229
+Defined in: [models.ts:7229](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7229)
 
 Lower and upper bounds of the n-gram lengths.

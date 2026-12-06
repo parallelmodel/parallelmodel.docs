@@ -4,7 +4,7 @@
 
 # Interface: ScikitLearnDatasetAlgorithmParams
 
-Defined in: models.ts:2096
+Defined in: [models.ts:2096](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2096)
 
 Scikit Learn Dataset Algorithm Params contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Scikit Learn Dataset Algorithm Params contract used by the ParallelModel SDK.
 
 > `optional` **allow\_unlabeled?**: `boolean` \| `null`
 
-Defined in: models.ts:2098
+Defined in: [models.ts:2098](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2098)
 
 Allow unlabeled parameter.
 
@@ -24,7 +24,7 @@ Allow unlabeled parameter.
 
 > `optional` **alpha?**: `number` \| `null`
 
-Defined in: models.ts:2100
+Defined in: [models.ts:2100](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2100)
 
 Algorithm-specific regularization or weighting parameter.
 
@@ -34,7 +34,7 @@ Algorithm-specific regularization or weighting parameter.
 
 > `optional` **centers?**: `number` \| `null`
 
-Defined in: models.ts:2102
+Defined in: [models.ts:2102](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2102)
 
 Centers parameter.
 
@@ -44,7 +44,7 @@ Centers parameter.
 
 > `optional` **cluster\_std?**: `number` \| `null`
 
-Defined in: models.ts:2104
+Defined in: [models.ts:2104](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2104)
 
 Cluster std parameter.
 
@@ -54,7 +54,7 @@ Cluster std parameter.
 
 > `optional` **coef?**: `boolean` \| `null`
 
-Defined in: models.ts:2106
+Defined in: [models.ts:2106](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2106)
 
 Coef parameter.
 
@@ -64,7 +64,7 @@ Coef parameter.
 
 > `optional` **data\_id?**: `number` \| `null`
 
-Defined in: models.ts:2108
+Defined in: [models.ts:2108](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2108)
 
 Data id parameter.
 
@@ -74,7 +74,7 @@ Data id parameter.
 
 > `optional` **delay?**: `number` \| `null`
 
-Defined in: models.ts:2110
+Defined in: [models.ts:2110](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2110)
 
 Delay parameter.
 
@@ -84,7 +84,7 @@ Delay parameter.
 
 > `optional` **effective\_rank?**: `number` \| `null`
 
-Defined in: models.ts:2112
+Defined in: [models.ts:2112](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2112)
 
 Effective rank parameter.
 
@@ -94,7 +94,7 @@ Effective rank parameter.
 
 > `optional` **factor?**: `number` \| `null`
 
-Defined in: models.ts:2114
+Defined in: [models.ts:2114](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2114)
 
 Factor parameter.
 
@@ -104,7 +104,7 @@ Factor parameter.
 
 > `optional` **flip\_y?**: `number` \| `null`
 
-Defined in: models.ts:2116
+Defined in: [models.ts:2116](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2116)
 
 Flip y parameter.
 
@@ -114,7 +114,7 @@ Flip y parameter.
 
 > `optional` **n\_classes?**: `number` \| `null`
 
-Defined in: models.ts:2118
+Defined in: [models.ts:2118](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2118)
 
 Requested or reported number of classes.
 
@@ -124,7 +124,7 @@ Requested or reported number of classes.
 
 > `optional` **n\_clusters?**: `unknown`
 
-Defined in: models.ts:2120
+Defined in: [models.ts:2120](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2120)
 
 Requested number of clusters.
 
@@ -134,7 +134,7 @@ Requested number of clusters.
 
 > `optional` **n\_clusters\_per\_class?**: `number` \| `null`
 
-Defined in: models.ts:2122
+Defined in: [models.ts:2122](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2122)
 
 Requested or reported number of clusters per class.
 
@@ -144,7 +144,7 @@ Requested or reported number of clusters per class.
 
 > `optional` **n\_components?**: `number` \| `null`
 
-Defined in: models.ts:2124
+Defined in: [models.ts:2124](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2124)
 
 Requested number of components.
 
@@ -154,7 +154,7 @@ Requested number of components.
 
 > `optional` **n\_dim?**: `number` \| `null`
 
-Defined in: models.ts:2126
+Defined in: [models.ts:2126](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2126)
 
 Requested or reported number of dim.
 
@@ -164,7 +164,7 @@ Requested or reported number of dim.
 
 > `optional` **n\_features?**: `number` \| `null`
 
-Defined in: models.ts:2128
+Defined in: [models.ts:2128](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2128)
 
 Requested or reported number of features.
 
@@ -174,7 +174,7 @@ Requested or reported number of features.
 
 > `optional` **n\_informative?**: `number` \| `null`
 
-Defined in: models.ts:2130
+Defined in: [models.ts:2130](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2130)
 
 Requested or reported number of informative.
 
@@ -184,7 +184,7 @@ Requested or reported number of informative.
 
 > `optional` **n\_labels?**: `number` \| `null`
 
-Defined in: models.ts:2132
+Defined in: [models.ts:2132](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2132)
 
 Requested or reported number of labels.
 
@@ -194,7 +194,7 @@ Requested or reported number of labels.
 
 > `optional` **n\_nonzero\_coefs?**: `number` \| `null`
 
-Defined in: models.ts:2134
+Defined in: [models.ts:2134](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2134)
 
 Requested or reported number of nonzero coefs.
 
@@ -204,7 +204,7 @@ Requested or reported number of nonzero coefs.
 
 > `optional` **n\_redundant?**: `number` \| `null`
 
-Defined in: models.ts:2136
+Defined in: [models.ts:2136](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2136)
 
 Requested or reported number of redundant.
 
@@ -214,7 +214,7 @@ Requested or reported number of redundant.
 
 > `optional` **n\_repeated?**: `number` \| `null`
 
-Defined in: models.ts:2138
+Defined in: [models.ts:2138](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2138)
 
 Requested or reported number of repeated.
 
@@ -224,7 +224,7 @@ Requested or reported number of repeated.
 
 > `optional` **n\_retries?**: `number` \| `null`
 
-Defined in: models.ts:2140
+Defined in: [models.ts:2140](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2140)
 
 Requested or reported number of retries.
 
@@ -234,7 +234,7 @@ Requested or reported number of retries.
 
 > `optional` **n\_samples?**: `number` \| `null`
 
-Defined in: models.ts:2142
+Defined in: [models.ts:2142](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2142)
 
 Requested or reported number of samples.
 
@@ -244,7 +244,7 @@ Requested or reported number of samples.
 
 > `optional` **n\_targets?**: `number` \| `null`
 
-Defined in: models.ts:2144
+Defined in: [models.ts:2144](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2144)
 
 Requested or reported number of targets.
 
@@ -254,7 +254,7 @@ Requested or reported number of targets.
 
 > `optional` **noise?**: `number` \| `null`
 
-Defined in: models.ts:2146
+Defined in: [models.ts:2146](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2146)
 
 Noise parameter.
 
@@ -264,7 +264,7 @@ Noise parameter.
 
 > `optional` **normalize?**: `boolean` \| `null`
 
-Defined in: models.ts:2148
+Defined in: [models.ts:2148](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2148)
 
 Normalize parameter.
 
@@ -274,7 +274,7 @@ Normalize parameter.
 
 > `optional` **percent10?**: `boolean` \| `null`
 
-Defined in: models.ts:2150
+Defined in: [models.ts:2150](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2150)
 
 Percent10 parameter.
 
@@ -284,7 +284,7 @@ Percent10 parameter.
 
 > `optional` **random\_state?**: `number` \| `null`
 
-Defined in: models.ts:2152
+Defined in: [models.ts:2152](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2152)
 
 Random seed used to control reproducibility.
 
@@ -294,7 +294,7 @@ Random seed used to control reproducibility.
 
 > `optional` **remove?**: `string`[] \| `null`
 
-Defined in: models.ts:2154
+Defined in: [models.ts:2154](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2154)
 
 Remove parameter.
 
@@ -304,7 +304,7 @@ Remove parameter.
 
 > `optional` **return\_centers?**: `boolean` \| `null`
 
-Defined in: models.ts:2156
+Defined in: [models.ts:2156](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2156)
 
 Return centers parameter.
 
@@ -314,7 +314,7 @@ Return centers parameter.
 
 > `optional` **scaled?**: `boolean` \| `null`
 
-Defined in: models.ts:2158
+Defined in: [models.ts:2158](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2158)
 
 Scaled parameter.
 
@@ -324,7 +324,7 @@ Scaled parameter.
 
 > `optional` **shape?**: `number`[] \| `null`
 
-Defined in: models.ts:2160
+Defined in: [models.ts:2160](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2160)
 
 Shape parameter.
 
@@ -334,7 +334,7 @@ Shape parameter.
 
 > `optional` **subset?**: `string` \| `null`
 
-Defined in: models.ts:2162
+Defined in: [models.ts:2162](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2162)
 
 Subset parameter.
 
@@ -344,6 +344,6 @@ Subset parameter.
 
 > `optional` **tail\_strength?**: `number` \| `null`
 
-Defined in: models.ts:2164
+Defined in: [models.ts:2164](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2164)
 
 Tail strength parameter.

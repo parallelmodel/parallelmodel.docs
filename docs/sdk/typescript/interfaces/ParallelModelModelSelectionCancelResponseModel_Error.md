@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelModelSelectionCancelResponseModel\_Error
 
-Defined in: models.ts:2419
+Defined in: [models.ts:2419](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2419)
 
 Error variant of the Model Selection Cancel Response contract.
 
@@ -14,7 +14,7 @@ Error variant of the Model Selection Cancel Response contract.
 
 > `optional` **detail?**: `string`
 
-Defined in: models.ts:2427
+Defined in: [models.ts:2427](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2427)
 
 Detail reported by the API or worker.
 
@@ -24,7 +24,7 @@ Detail reported by the API or worker.
 
 > `optional` **error\_code?**: `string` \| `null`
 
-Defined in: models.ts:2425
+Defined in: [models.ts:2425](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2425)
 
 Error code reported by the API or worker.
 
@@ -34,7 +34,7 @@ Error code reported by the API or worker.
 
 > `optional` **ok?**: `boolean`
 
-Defined in: models.ts:2423
+Defined in: [models.ts:2423](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2423)
 
 Whether the operation or HTTP response indicates success.
 
@@ -44,7 +44,7 @@ Whether the operation or HTTP response indicates success.
 
 > `optional` **status\_code?**: `number`
 
-Defined in: models.ts:2421
+Defined in: [models.ts:2421](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2421)
 
 Status code reported by the API or worker.
 
@@ -54,6 +54,6 @@ Status code reported by the API or worker.
 
 > `optional` **trace\_id?**: `string` \| `null`
 
-Defined in: models.ts:2429
+Defined in: [models.ts:2429](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2429)
 
 Trace id reported by the API or worker.

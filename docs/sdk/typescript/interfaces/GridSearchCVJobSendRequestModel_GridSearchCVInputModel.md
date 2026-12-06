@@ -4,7 +4,7 @@
 
 # Interface: GridSearchCVJobSendRequestModel\_GridSearchCVInputModel
 
-Defined in: models.ts:2736
+Defined in: [models.ts:2736](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2736)
 
 Grid Search CV input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Grid Search CV input configuration supplied in the job request.
 
 > **algorithm\_params**: [`GridSearchCVJobSendRequestModel_GridSearchCVAlgorithmParamsModel`](GridSearchCVJobSendRequestModel_GridSearchCVAlgorithmParamsModel.md)
 
-Defined in: models.ts:2746
+Defined in: [models.ts:2746](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2746)
 
 Parameters supplied to the dataset algorithm.
 
@@ -24,7 +24,7 @@ Parameters supplied to the dataset algorithm.
 
 > **algorithm\_type**: `string`
 
-Defined in: models.ts:2744
+Defined in: [models.ts:2744](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2744)
 
 Identifier of the dataset generation or loading algorithm.
 
@@ -34,7 +34,7 @@ Identifier of the dataset generation or loading algorithm.
 
 > `optional` **evaluation?**: `unknown`
 
-Defined in: models.ts:2748
+Defined in: [models.ts:2748](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2748)
 
 Evaluation value for this contract.
 
@@ -44,7 +44,7 @@ Evaluation value for this contract.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:2740
+Defined in: [models.ts:2740](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2740)
 
 Ordered names of input feature columns.
 
@@ -54,7 +54,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:2742
+Defined in: [models.ts:2742](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2742)
 
 Format of the input dataset file.
 
@@ -64,7 +64,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:2750
+Defined in: [models.ts:2750](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2750)
 
 Whether graph artifacts are requested.
 
@@ -74,7 +74,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:2738
+Defined in: [models.ts:2738](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2738)
 
 Blob identifier of the input dataset.
 
@@ -84,6 +84,6 @@ Blob identifier of the input dataset.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:2752
+Defined in: [models.ts:2752](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2752)
 
 Name of the target or label column.

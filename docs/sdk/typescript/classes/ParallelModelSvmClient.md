@@ -4,7 +4,7 @@
 
 # Class: ParallelModelSvmClient
 
-Defined in: jobs.ts:520
+Defined in: [jobs.ts:520](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L520)
 
 Client for submitting Svm jobs and accessing their lifecycle operations and artifacts.
 
@@ -18,7 +18,7 @@ Client for submitting Svm jobs and accessing their lifecycle operations and arti
 
 > **new ParallelModelSvmClient**(`transport`): `ParallelModelSvmClient`
 
-Defined in: jobs.ts:526
+Defined in: [jobs.ts:526](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L526)
 
 Creates a ParallelModelSvmClient instance.
 
@@ -44,7 +44,7 @@ Shared HTTP transport and authentication context.
 
 > `readonly` **dataset**: `boolean` = `false`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Whether to use dataset-specific result and artifact routes.
 
@@ -58,7 +58,7 @@ Whether to use dataset-specific result and artifact routes.
 
 > `readonly` **eventType**: `string`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Artifact event identifier; defaults to the job client's configured event type when applicable.
 
@@ -72,7 +72,7 @@ Artifact event identifier; defaults to the job client's configured event type wh
 
 > `readonly` **module**: `string`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 API module or pipeline module identifier.
 
@@ -86,7 +86,7 @@ API module or pipeline module identifier.
 
 > `readonly` **typed**: `boolean` = `false`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Whether selected lifecycle responses receive additional decoding.
 
@@ -100,7 +100,7 @@ Whether selected lifecycle responses receive additional decoding.
 
 > **cancelAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<`unknown`\>
 
-Defined in: jobs.ts:40
+Defined in: [jobs.ts:40](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L40)
 
 Requests cancellation of a remote job.
 
@@ -152,7 +152,7 @@ The job cancellation response data.
 
 > **downloadBytesAsync**(`modelId`, `jobId`, `blobId`, `computeSize`, `inputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<`Uint8Array`\<`ArrayBuffer`\>\>
 
-Defined in: jobs.ts:78
+Defined in: [jobs.ts:78](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L78)
 
 Downloads a stored artifact or blob as a Uint8Array.
 
@@ -216,7 +216,7 @@ The downloaded file contents as bytes.
 
 > **downloadToStreamAsync**(`modelId`, `jobId`, `blobId`, `destination`, `computeSize`, `inputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<`void`\>
 
-Defined in: jobs.ts:92
+Defined in: [jobs.ts:92](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L92)
 
 Streams a job artifact to a writable stream without closing the destination.
 
@@ -286,7 +286,7 @@ A promise that resolves when the stream transfer completes.
 
 > **extractAsync**(`modelId`, `jobId`, `fileName`, `computeSize`, `inputEncryptionKey`, `outputEncryptionKey`, `eventType?`, `timeout?`, `signal?`): `Promise`\<`unknown`\>
 
-Defined in: jobs.ts:133
+Defined in: [jobs.ts:133](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L133)
 
 Extracts a file from a job artifact into a separately accessible blob.
 
@@ -362,7 +362,7 @@ The artifact extraction response data.
 
 > **logAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<`unknown`\>
 
-Defined in: jobs.ts:62
+Defined in: [jobs.ts:62](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L62)
 
 Retrieves logs emitted by the remote job.
 
@@ -414,7 +414,7 @@ The job log response data.
 
 > **resultAsync**(`modelId`, `jobId`, `computeSize`, `inputEncryptionKey`, `eventType?`, `fileName?`, `timeout?`, `signal?`): `Promise`\<`unknown`\>
 
-Defined in: jobs.ts:118
+Defined in: [jobs.ts:118](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L118)
 
 Retrieves the result of a remote job.
 
@@ -484,7 +484,7 @@ The decoded job result response data.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `testEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<`unknown`\>
 
-Defined in: jobs.ts:540
+Defined in: [jobs.ts:540](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L540)
 
 Submits a Svm job using the supplied request, compute size and encryption keys.
 
@@ -550,7 +550,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **statusAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<`unknown`\>
 
-Defined in: jobs.ts:51
+Defined in: [jobs.ts:51](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L51)
 
 Retrieves the current status of a remote job.
 

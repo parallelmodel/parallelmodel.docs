@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDatasetSendRequestModel\_InputModel\<TAlgorithmParams\>
 
-Defined in: models.ts:2057
+Defined in: [models.ts:2057](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2057)
 
 Dataset Send Request Model Input contract used by the ParallelModel SDK.
 
@@ -22,7 +22,7 @@ Type of the dataset algorithm parameters.
 
 > `optional` **algorithm\_params?**: `TAlgorithmParams` \| `null`
 
-Defined in: models.ts:2063
+Defined in: [models.ts:2063](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2063)
 
 Parameters supplied to the dataset algorithm.
 
@@ -32,7 +32,7 @@ Parameters supplied to the dataset algorithm.
 
 > `optional` **algorithm\_type?**: `string` \| `null`
 
-Defined in: models.ts:2059
+Defined in: [models.ts:2059](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2059)
 
 Identifier of the dataset generation or loading algorithm.
 
@@ -42,7 +42,7 @@ Identifier of the dataset generation or loading algorithm.
 
 > `optional` **allow\_network?**: `boolean` \| `null`
 
-Defined in: models.ts:2065
+Defined in: [models.ts:2065](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2065)
 
 Allow network value for this contract.
 
@@ -52,7 +52,7 @@ Allow network value for this contract.
 
 > `optional` **input\_blob\_id?**: `string` \| `null`
 
-Defined in: models.ts:2067
+Defined in: [models.ts:2067](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2067)
 
 Blob identifier of the input dataset.
 
@@ -62,7 +62,7 @@ Blob identifier of the input dataset.
 
 > `optional` **input\_encryption\_key?**: `string` \| `null`
 
-Defined in: models.ts:2069
+Defined in: [models.ts:2069](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2069)
 
 Encryption key associated with the input blob.
 
@@ -72,6 +72,6 @@ Encryption key associated with the input blob.
 
 > `optional` **package\_type?**: `string` \| `null`
 
-Defined in: models.ts:2061
+Defined in: [models.ts:2061](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2061)
 
 Identifier of the package providing the dataset algorithm.

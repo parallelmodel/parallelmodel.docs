@@ -4,7 +4,7 @@
 
 # Interface: BaggingClassifierJobSendRequestModel\_BaggingClassifierClassifierParamsEstimatorModel
 
-Defined in: models.ts:886
+Defined in: [models.ts:886](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L886)
 
 Bagging Classifier classifier params estimator configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Bagging Classifier classifier params estimator configuration supplied in the job
 
 > **estimator\_params**: [`BaggingClassifierJobSendRequestModel_BaggingClassifierClassifierParamsEstimatorEstimatorParamsModel`](BaggingClassifierJobSendRequestModel_BaggingClassifierClassifierParamsEstimatorEstimatorParamsModel.md)
 
-Defined in: models.ts:892
+Defined in: [models.ts:892](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L892)
 
 Estimator params parameter.
 
@@ -24,7 +24,7 @@ Estimator params parameter.
 
 > **estimator\_type**: `string`
 
-Defined in: models.ts:890
+Defined in: [models.ts:890](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L890)
 
 Estimator type parameter.
 
@@ -34,6 +34,6 @@ Estimator type parameter.
 
 > **name**: `string`
 
-Defined in: models.ts:888
+Defined in: [models.ts:888](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L888)
 
 Name of the resource or output artifact.

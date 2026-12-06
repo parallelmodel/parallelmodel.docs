@@ -4,7 +4,7 @@
 
 # Interface: KMeansJobSendRequestModel\_KMeansInputModel
 
-Defined in: models.ts:5149
+Defined in: [models.ts:5149](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5149)
 
 K Means input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ K Means input configuration supplied in the job request.
 
 > **classifier\_params**: [`KMeansJobSendRequestModel_KMeansClassifierParamsModel`](KMeansJobSendRequestModel_KMeansClassifierParamsModel.md)
 
-Defined in: models.ts:5157
+Defined in: [models.ts:5157](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5157)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `"KMeans"`
 
-Defined in: models.ts:5155
+Defined in: [models.ts:5155](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5155)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:5161
+Defined in: [models.ts:5161](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5161)
 
 Format of the input dataset file.
 
@@ -44,7 +44,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:5167
+Defined in: [models.ts:5167](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5167)
 
 Whether graph artifacts are requested.
 
@@ -54,7 +54,7 @@ Whether graph artifacts are requested.
 
 > **svd\_components**: `number`
 
-Defined in: models.ts:5165
+Defined in: [models.ts:5165](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5165)
 
 Requested number of singular value decomposition components.
 
@@ -64,7 +64,7 @@ Requested number of singular value decomposition components.
 
 > **test\_blob\_id**: `string`
 
-Defined in: models.ts:5153
+Defined in: [models.ts:5153](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5153)
 
 Blob identifier of the test dataset.
 
@@ -74,7 +74,7 @@ Blob identifier of the test dataset.
 
 > **text\_column**: `string`
 
-Defined in: models.ts:5159
+Defined in: [models.ts:5159](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5159)
 
 Name of the input text column.
 
@@ -84,7 +84,7 @@ Name of the input text column.
 
 > **train\_blob\_id**: `string`
 
-Defined in: models.ts:5151
+Defined in: [models.ts:5151](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5151)
 
 Blob identifier of the training dataset.
 
@@ -94,6 +94,6 @@ Blob identifier of the training dataset.
 
 > **vectorizer\_params**: [`KMeansJobSendRequestModel_KMeansVectorizerParamsModel`](KMeansJobSendRequestModel_KMeansVectorizerParamsModel.md)
 
-Defined in: models.ts:5163
+Defined in: [models.ts:5163](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5163)
 
 Parameters used for text vectorization.

@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelLinearModelOutputModel
 
-Defined in: models.ts:5544
+Defined in: [models.ts:5544](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5544)
 
 Output artifact and storage configuration for Linear Model jobs.
 
@@ -14,7 +14,7 @@ Output artifact and storage configuration for Linear Model jobs.
 
 > `optional` **access\_tier?**: `string`
 
-Defined in: models.ts:5552
+Defined in: [models.ts:5552](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5552)
 
 Storage access tier for the blob or artifact.
 
@@ -24,7 +24,7 @@ Storage access tier for the blob or artifact.
 
 > `optional` **artifact\_contract\_version?**: `string`
 
-Defined in: models.ts:5556
+Defined in: [models.ts:5556](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5556)
 
 Version identifier of the output artifact contract.
 
@@ -34,7 +34,7 @@ Version identifier of the output artifact contract.
 
 > `optional` **description?**: `string` \| `null`
 
-Defined in: models.ts:5548
+Defined in: [models.ts:5548](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5548)
 
 Human-readable description of the resource.
 
@@ -44,7 +44,7 @@ Human-readable description of the resource.
 
 > **name**: `string`
 
-Defined in: models.ts:5546
+Defined in: [models.ts:5546](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5546)
 
 Name of the resource or output artifact.
 
@@ -54,7 +54,7 @@ Name of the resource or output artifact.
 
 > `optional` **record\_type?**: `string`
 
-Defined in: models.ts:5550
+Defined in: [models.ts:5550](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5550)
 
 Storage record classification for the blob or artifact.
 
@@ -64,6 +64,6 @@ Storage record classification for the blob or artifact.
 
 > `optional` **tags?**: `string`[]
 
-Defined in: models.ts:5554
+Defined in: [models.ts:5554](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5554)
 
 Metadata tags associated with the resource.

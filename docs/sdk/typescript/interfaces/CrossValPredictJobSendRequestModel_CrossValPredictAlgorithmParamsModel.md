@@ -4,7 +4,7 @@
 
 # Interface: CrossValPredictJobSendRequestModel\_CrossValPredictAlgorithmParamsModel
 
-Defined in: models.ts:4175
+Defined in: [models.ts:4175](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4175)
 
 Cross Val Predict algorithm params configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Cross Val Predict algorithm params configuration supplied in the job request.
 
 > **cv**: `number`
 
-Defined in: models.ts:4179
+Defined in: [models.ts:4179](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4179)
 
 Cross-validation configuration or number of folds.
 
@@ -24,7 +24,7 @@ Cross-validation configuration or number of folds.
 
 > **estimator**: [`CrossValPredictJobSendRequestModel_CrossValPredictAlgorithmParamsEstimatorModel`](CrossValPredictJobSendRequestModel_CrossValPredictAlgorithmParamsEstimatorModel.md)
 
-Defined in: models.ts:4177
+Defined in: [models.ts:4177](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4177)
 
 Estimator parameter.
 
@@ -34,7 +34,7 @@ Estimator parameter.
 
 > **method**: `string`
 
-Defined in: models.ts:4183
+Defined in: [models.ts:4183](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4183)
 
 HTTP method used for the request.
 
@@ -44,6 +44,6 @@ HTTP method used for the request.
 
 > **n\_jobs**: `number`
 
-Defined in: models.ts:4181
+Defined in: [models.ts:4181](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4181)
 
 Requested or reported number of jobs.

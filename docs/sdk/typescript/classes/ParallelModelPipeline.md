@@ -4,7 +4,7 @@
 
 # Class: ParallelModelPipeline
 
-Defined in: pipeline.ts:700
+Defined in: [pipeline.ts:700](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L700)
 
 Executes ordered dataset acquisition, selection, optional diagnostic transformations, training and optional inference.
 
@@ -18,7 +18,7 @@ Transformations currently fit train and test partitions separately and are restr
 
 > **new ParallelModelPipeline**(`client`, `owner`, `modelId`, `options`, `initial?`): `ParallelModelPipeline`
 
-Defined in: pipeline.ts:711
+Defined in: [pipeline.ts:711](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L711)
 
 Creates a ParallelModelPipeline instance.
 
@@ -64,7 +64,7 @@ Optional existing dataset reference.
 
 > **configure**(...`steps`): `ParallelModelPipeline`
 
-Defined in: pipeline.ts:720
+Defined in: [pipeline.ts:720](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L720)
 
 Validates and sets the ordered pipeline steps, prepending the supplied initial dataset when present.
 
@@ -92,7 +92,7 @@ Exactly one dataset and selection step must come first. Training modes require a
 
 > **runAsync**(`callbacks?`, `signal?`): `Promise`\<[`PipelineRunResult`](../interfaces/PipelineRunResult.md)\>
 
-Defined in: pipeline.ts:731
+Defined in: [pipeline.ts:731](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L731)
 
 Executes the configured steps, polls remote jobs, extracts artifacts and reports the outcome through results and optional callbacks.
 

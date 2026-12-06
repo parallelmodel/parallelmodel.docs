@@ -4,7 +4,7 @@
 
 # Interface: RadiusNeighborsTransformerJobSendRequestModel\_RadiusNeighborsTransformerInputModel
 
-Defined in: models.ts:8156
+Defined in: [models.ts:8156](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8156)
 
 Radius Neighbors Transformer input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Radius Neighbors Transformer input configuration supplied in the job request.
 
 > **classifier\_params**: [`RadiusNeighborsTransformerJobSendRequestModel_RadiusNeighborsTransformerParamsModel`](RadiusNeighborsTransformerJobSendRequestModel_RadiusNeighborsTransformerParamsModel.md)
 
-Defined in: models.ts:8164
+Defined in: [models.ts:8164](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8164)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: models.ts:8162
+Defined in: [models.ts:8162](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8162)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:8166
+Defined in: [models.ts:8166](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8166)
 
 Ordered names of input feature columns.
 
@@ -44,7 +44,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:8168
+Defined in: [models.ts:8168](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8168)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:8170
+Defined in: [models.ts:8170](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8170)
 
 Whether graph artifacts are requested.
 
@@ -64,7 +64,7 @@ Whether graph artifacts are requested.
 
 > **test\_blob\_id**: `string`
 
-Defined in: models.ts:8160
+Defined in: [models.ts:8160](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8160)
 
 Blob identifier of the test dataset.
 
@@ -74,6 +74,6 @@ Blob identifier of the test dataset.
 
 > **train\_blob\_id**: `string`
 
-Defined in: models.ts:8158
+Defined in: [models.ts:8158](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8158)
 
 Blob identifier of the training dataset.

@@ -4,7 +4,7 @@
 
 # Class: ParallelModelModelClient
 
-Defined in: shared.ts:5
+Defined in: [shared.ts:5](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/shared.ts#L5)
 
 Manages model resources through the authentication API.
 
@@ -14,7 +14,7 @@ Manages model resources through the authentication API.
 
 > **new ParallelModelModelClient**(`transport`): `ParallelModelModelClient`
 
-Defined in: shared.ts:11
+Defined in: [shared.ts:11](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/shared.ts#L11)
 
 Creates a ParallelModelModelClient instance.
 
@@ -36,7 +36,7 @@ Shared HTTP transport and authentication context.
 
 > **createAsync**(`request`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelModelResponseModel`](../interfaces/ParallelModelModelResponseModel.md)\>
 
-Defined in: shared.ts:20
+Defined in: [shared.ts:20](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/shared.ts#L20)
 
 Creates a model with defaults for type, environment, status, live flag and access types, overridden by the request.
 
@@ -72,7 +72,7 @@ The created model resource metadata.
 
 > **deleteAsync**(`modelId`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelResponse`](../interfaces/ParallelModelResponse.md)\<`unknown`\>\>
 
-Defined in: shared.ts:47
+Defined in: [shared.ts:47](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/shared.ts#L47)
 
 Deletes the specified model through the authentication API.
 
@@ -108,7 +108,7 @@ The decoded HTTP response envelope.
 
 > **getAllAsync**(`includeDeleted?`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelGetAllResponseModel`](../interfaces/ParallelModelGetAllResponseModel.md)\>
 
-Defined in: shared.ts:38
+Defined in: [shared.ts:38](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/shared.ts#L38)
 
 Retrieves model resources, optionally including deleted entries.
 
@@ -144,7 +144,7 @@ The model collection returned by the API.
 
 > **getAsync**(`modelId`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelModelResponseModel`](../interfaces/ParallelModelModelResponseModel.md)\>
 
-Defined in: shared.ts:29
+Defined in: [shared.ts:29](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/shared.ts#L29)
 
 Retrieves the specified model through the authentication API.
 

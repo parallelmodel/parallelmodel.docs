@@ -4,7 +4,7 @@
 
 # Interface: HalvingGridSearchCVJobSendRequestModel\_HalvingGridSearchCVAlgorithmParamsEstimatorModel
 
-Defined in: models.ts:3911
+Defined in: [models.ts:3911](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3911)
 
 Halving Grid Search CV algorithm params estimator configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Halving Grid Search CV algorithm params estimator configuration supplied in the 
 
 > **params**: [`HalvingGridSearchCVJobSendRequestModel_HalvingGridSearchCVAlgorithmParamsEstimatorModelParamsModel`](HalvingGridSearchCVJobSendRequestModel_HalvingGridSearchCVAlgorithmParamsEstimatorModelParamsModel.md)
 
-Defined in: models.ts:3915
+Defined in: [models.ts:3915](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3915)
 
 Params parameter.
 
@@ -24,6 +24,6 @@ Params parameter.
 
 > **type**: `string`
 
-Defined in: models.ts:3913
+Defined in: [models.ts:3913](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3913)
 
 Type parameter.

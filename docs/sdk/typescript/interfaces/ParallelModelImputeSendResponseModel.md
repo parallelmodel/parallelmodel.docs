@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelImputeSendResponseModel
 
-Defined in: models.ts:5807
+Defined in: [models.ts:5807](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5807)
 
 Impute Send Response contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Impute Send Response contract used by the ParallelModel SDK.
 
 > `optional` **elapsed\_milliseconds?**: `number`
 
-Defined in: models.ts:5813
+Defined in: [models.ts:5813](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5813)
 
 Reported elapsed execution time in milliseconds.
 
@@ -24,7 +24,7 @@ Reported elapsed execution time in milliseconds.
 
 > `optional` **end\_time?**: `string`
 
-Defined in: models.ts:5811
+Defined in: [models.ts:5811](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5811)
 
 Reported operation end timestamp.
 
@@ -34,7 +34,7 @@ Reported operation end timestamp.
 
 > `optional` **job\_id?**: `string`
 
-Defined in: models.ts:5817
+Defined in: [models.ts:5817](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5817)
 
 Identifier of the remote job.
 
@@ -44,7 +44,7 @@ Identifier of the remote job.
 
 > `optional` **send\_request\_model?**: `unknown`
 
-Defined in: models.ts:5823
+Defined in: [models.ts:5823](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5823)
 
 Published job request returned by the API.
 
@@ -54,7 +54,7 @@ Published job request returned by the API.
 
 > `optional` **start\_time?**: `string`
 
-Defined in: models.ts:5809
+Defined in: [models.ts:5809](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5809)
 
 Reported operation start timestamp.
 
@@ -64,7 +64,7 @@ Reported operation start timestamp.
 
 > `optional` **status?**: `string` \| `null`
 
-Defined in: models.ts:5815
+Defined in: [models.ts:5815](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5815)
 
 Reported status of the resource, job, or operation.
 
@@ -74,7 +74,7 @@ Reported status of the resource, job, or operation.
 
 > `optional` **subscription?**: `string` \| `null`
 
-Defined in: models.ts:5821
+Defined in: [models.ts:5821](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5821)
 
 Messaging subscription associated with the job.
 
@@ -84,6 +84,6 @@ Messaging subscription associated with the job.
 
 > `optional` **topic?**: `string` \| `null`
 
-Defined in: models.ts:5819
+Defined in: [models.ts:5819](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5819)
 
 Messaging topic associated with the job.

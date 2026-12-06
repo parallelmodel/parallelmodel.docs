@@ -4,7 +4,7 @@
 
 # Interface: ValidationCurveDisplayJobSendRequestModel\_ValidationCurveDisplayAlgorithmParamsModel
 
-Defined in: models.ts:4083
+Defined in: [models.ts:4083](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4083)
 
 Validation Curve Display algorithm params configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Validation Curve Display algorithm params configuration supplied in the job requ
 
 > **cv**: `number`
 
-Defined in: models.ts:4087
+Defined in: [models.ts:4087](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4087)
 
 Cross-validation configuration or number of folds.
 
@@ -24,7 +24,7 @@ Cross-validation configuration or number of folds.
 
 > **estimator**: [`ValidationCurveDisplayJobSendRequestModel_ValidationCurveDisplayAlgorithmParamsEstimatorModel`](ValidationCurveDisplayJobSendRequestModel_ValidationCurveDisplayAlgorithmParamsEstimatorModel.md)
 
-Defined in: models.ts:4085
+Defined in: [models.ts:4085](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4085)
 
 Estimator parameter.
 
@@ -34,7 +34,7 @@ Estimator parameter.
 
 > **n\_jobs**: `number`
 
-Defined in: models.ts:4089
+Defined in: [models.ts:4089](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4089)
 
 Requested or reported number of jobs.
 
@@ -44,7 +44,7 @@ Requested or reported number of jobs.
 
 > **param\_name**: `string`
 
-Defined in: models.ts:4091
+Defined in: [models.ts:4091](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4091)
 
 Param name parameter.
 
@@ -54,6 +54,6 @@ Param name parameter.
 
 > **param\_range**: `number`[]
 
-Defined in: models.ts:4093
+Defined in: [models.ts:4093](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4093)
 
 Param range parameter.

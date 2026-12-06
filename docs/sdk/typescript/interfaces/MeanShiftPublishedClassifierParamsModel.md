@@ -4,7 +4,7 @@
 
 # Interface: MeanShiftPublishedClassifierParamsModel
 
-Defined in: cluster-responses.ts:114
+Defined in: [cluster-responses.ts:114](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L114)
 
 Published Mean Shift algorithm parameters returned in the cluster job submission response.
 
@@ -14,7 +14,7 @@ Published Mean Shift algorithm parameters returned in the cluster job submission
 
 > **bandwidth**: `number`
 
-Defined in: cluster-responses.ts:116
+Defined in: [cluster-responses.ts:116](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L116)
 
 Bandwidth of the mean shift kernel.
 
@@ -24,6 +24,6 @@ Bandwidth of the mean shift kernel.
 
 > **cluster\_all**: `boolean`
 
-Defined in: cluster-responses.ts:118
+Defined in: [cluster-responses.ts:118](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/cluster-responses.ts#L118)
 
 Whether to assign all samples to clusters.

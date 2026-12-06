@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelCreateRequestModel
 
-Defined in: models.ts:71
+Defined in: [models.ts:71](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L71)
 
 Request contract for creating a model through the authentication API.
 
@@ -14,7 +14,7 @@ Request contract for creating a model through the authentication API.
 
 > `optional` **accessTypes?**: [`ModelAccessType`](../enumerations/ModelAccessType.md)
 
-Defined in: models.ts:85
+Defined in: [models.ts:85](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L85)
 
 Access Types value for this contract.
 
@@ -24,7 +24,7 @@ Access Types value for this contract.
 
 > `optional` **description?**: `string` \| `null`
 
-Defined in: models.ts:75
+Defined in: [models.ts:75](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L75)
 
 Human-readable description of the resource.
 
@@ -34,7 +34,7 @@ Human-readable description of the resource.
 
 > `optional` **environment?**: [`ModelEnvironment`](../enumerations/ModelEnvironment.md)
 
-Defined in: models.ts:79
+Defined in: [models.ts:79](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L79)
 
 Environment value for this contract.
 
@@ -44,7 +44,7 @@ Environment value for this contract.
 
 > `optional` **isLive?**: `boolean`
 
-Defined in: models.ts:83
+Defined in: [models.ts:83](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L83)
 
 Indicates whether the resource is live.
 
@@ -54,7 +54,7 @@ Indicates whether the resource is live.
 
 > `optional` **modelType?**: [`ModelType`](../enumerations/ModelType.md)
 
-Defined in: models.ts:77
+Defined in: [models.ts:77](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L77)
 
 Model Type value for this contract.
 
@@ -64,7 +64,7 @@ Model Type value for this contract.
 
 > **name**: `string`
 
-Defined in: models.ts:73
+Defined in: [models.ts:73](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L73)
 
 Name of the resource or output artifact.
 
@@ -74,6 +74,6 @@ Name of the resource or output artifact.
 
 > `optional` **status?**: [`ModelStatus`](../enumerations/ModelStatus.md)
 
-Defined in: models.ts:81
+Defined in: [models.ts:81](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L81)
 
 Reported status of the resource, job, or operation.

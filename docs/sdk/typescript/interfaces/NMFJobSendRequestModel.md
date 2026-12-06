@@ -4,7 +4,7 @@
 
 # Interface: NMFJobSendRequestModel
 
-Defined in: models.ts:7459
+Defined in: [models.ts:7459](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7459)
 
 Request contract for submitting a NMF job.
 
@@ -14,7 +14,7 @@ Request contract for submitting a NMF job.
 
 > **input**: [`NMFJobSendRequestModel_NMFInputModel`](NMFJobSendRequestModel_NMFInputModel.md)
 
-Defined in: models.ts:7461
+Defined in: [models.ts:7461](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7461)
 
 Input data and configuration for the operation.
 
@@ -24,7 +24,7 @@ Input data and configuration for the operation.
 
 > **output**: [`ParallelModelDecompositionOutputModel`](ParallelModelDecompositionOutputModel.md)
 
-Defined in: models.ts:7463
+Defined in: [models.ts:7463](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7463)
 
 Output artifact configuration and storage metadata.
 
@@ -34,6 +34,6 @@ Output artifact configuration and storage metadata.
 
 > `optional` **request\_timeout\_seconds?**: `number`
 
-Defined in: models.ts:7465
+Defined in: [models.ts:7465](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L7465)
 
 Requested server-side execution timeout, in seconds.

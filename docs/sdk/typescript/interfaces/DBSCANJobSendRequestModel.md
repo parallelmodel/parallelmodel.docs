@@ -4,7 +4,7 @@
 
 # Interface: DBSCANJobSendRequestModel
 
-Defined in: models.ts:5230
+Defined in: [models.ts:5230](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5230)
 
 Request contract for submitting a DBSCAN job.
 
@@ -14,7 +14,7 @@ Request contract for submitting a DBSCAN job.
 
 > **input**: [`DBSCANJobSendRequestModel_DBSCANInputModel`](DBSCANJobSendRequestModel_DBSCANInputModel.md)
 
-Defined in: models.ts:5232
+Defined in: [models.ts:5232](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5232)
 
 Input data and configuration for the operation.
 
@@ -24,7 +24,7 @@ Input data and configuration for the operation.
 
 > **output**: [`ParallelModelClusterOutputModel`](ParallelModelClusterOutputModel.md)
 
-Defined in: models.ts:5234
+Defined in: [models.ts:5234](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5234)
 
 Output artifact configuration and storage metadata.
 
@@ -34,6 +34,6 @@ Output artifact configuration and storage metadata.
 
 > `optional` **request\_timeout\_seconds?**: `number`
 
-Defined in: models.ts:5236
+Defined in: [models.ts:5236](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5236)
 
 Requested server-side execution timeout, in seconds.

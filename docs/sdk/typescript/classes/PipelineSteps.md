@@ -4,7 +4,7 @@
 
 # Class: PipelineSteps
 
-Defined in: pipeline.ts:450
+Defined in: [pipeline.ts:450](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L450)
 
 Factory methods for creating dataset, selection, transformation, training and prediction step descriptors.
 
@@ -24,7 +24,7 @@ Factory methods for creating dataset, selection, transformation, training and pr
 
 > `static` **datasetExisting**(`blobId`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:495
+Defined in: [pipeline.ts:495](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L495)
 
 Creates a step that reuses an existing dataset blob without uploading it again.
 
@@ -54,7 +54,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **datasetGenerate**\<`T`\>(`packageType`, `algorithmType`, `algorithmParams`, `callbacks?`, `targetColumn?`, `dataKind?`, `artifactPath?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:464
+Defined in: [pipeline.ts:464](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L464)
 
 Creates a dataset generation step from a package, algorithm and parameter object.
 
@@ -122,7 +122,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **datasetGenerateRequest**\<`T`\>(`algorithmType`, `factory`, `callbacks?`, `targetColumn?`, `dataKind?`, `artifactPath?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:477
+Defined in: [pipeline.ts:477](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L477)
 
 Creates a dataset generation step using a caller-provided request factory.
 
@@ -184,7 +184,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **datasetUpload**(`source`, `targetColumn?`, `callbacks?`, `dataKind?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:487
+Defined in: [pipeline.ts:487](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L487)
 
 Creates a step that uploads a dataset before downloading and inspecting it.
 
@@ -226,7 +226,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **decomposition**(`factory`, `outputArtifact`, `resolveSchema`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:587
+Defined in: [pipeline.ts:587](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L587)
 
 Creates a decomposition transformation step using the supplied request factory.
 
@@ -268,7 +268,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **ensemble**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:627
+Defined in: [pipeline.ts:627](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L627)
 
 Creates a ensemble training step using the supplied request factory.
 
@@ -298,7 +298,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **featureExtraction**(`factory`, `outputArtifact`, `resolveSchema`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:557
+Defined in: [pipeline.ts:557](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L557)
 
 Creates a feature extraction transformation step using the supplied request factory.
 
@@ -340,7 +340,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **featureSelection**(`factory`, `outputArtifact`, `resolveSchema`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:577
+Defined in: [pipeline.ts:577](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L577)
 
 Creates a feature selection transformation step using the supplied request factory.
 
@@ -382,7 +382,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **gaussianProcess**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:651
+Defined in: [pipeline.ts:651](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L651)
 
 Creates a gaussian process training step using the supplied request factory.
 
@@ -412,7 +412,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **impute**(`factory`, `callbacks?`, `outputArtifact?`, `resolveSchema?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:537
+Defined in: [pipeline.ts:537](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L537)
 
 Creates a impute transformation step using the supplied request factory.
 
@@ -454,7 +454,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **isotonic**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:667
+Defined in: [pipeline.ts:667](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L667)
 
 Creates a isotonic training step using the supplied request factory.
 
@@ -484,7 +484,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **kernelRidge**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:659
+Defined in: [pipeline.ts:659](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L659)
 
 Creates a kernel ridge training step using the supplied request factory.
 
@@ -514,7 +514,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **linearModel**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:619
+Defined in: [pipeline.ts:619](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L619)
 
 Creates a linear model training step using the supplied request factory.
 
@@ -544,7 +544,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **modelSelection**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:503
+Defined in: [pipeline.ts:503](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L503)
 
 Creates the required train/test split step from a request factory.
 
@@ -574,7 +574,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **naiveBayes**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:635
+Defined in: [pipeline.ts:635](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L635)
 
 Creates a naive bayes training step using the supplied request factory.
 
@@ -604,7 +604,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **neighbors**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:643
+Defined in: [pipeline.ts:643](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L643)
 
 Creates a neighbors training step using the supplied request factory.
 
@@ -634,7 +634,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **neuralNetwork**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:611
+Defined in: [pipeline.ts:611](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L611)
 
 Creates a neural network training step using the supplied request factory.
 
@@ -664,7 +664,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **predict**(`inferenceType`, `inputValues`, `inputKind?`, `callbacks?`, `requestTimeoutSeconds?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:516
+Defined in: [pipeline.ts:516](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L516)
 
 Creates a final inference step for a single numeric row.
 
@@ -712,7 +712,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **predictRows**(`inferenceType`, `rows`, `inputKind?`, `callbacks?`, `requestTimeoutSeconds?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:527
+Defined in: [pipeline.ts:527](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L527)
 
 Creates a final inference step for one or more rows; raw input requires a model that accepts raw features.
 
@@ -760,7 +760,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **preprocessing**(`factory`, `callbacks?`, `outputArtifact?`, `resolveSchema?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:547
+Defined in: [pipeline.ts:547](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L547)
 
 Creates a preprocessing transformation step using the supplied request factory.
 
@@ -802,7 +802,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **randomProjection**(`factory`, `outputArtifact`, `resolveSchema`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:567
+Defined in: [pipeline.ts:567](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L567)
 
 Creates a random projection transformation step using the supplied request factory.
 
@@ -844,7 +844,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **svm**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:603
+Defined in: [pipeline.ts:603](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L603)
 
 Creates a svm training step using the supplied request factory.
 
@@ -874,7 +874,7 @@ A step descriptor to supply to pipeline.configure().
 
 > `static` **tree**(`factory`, `callbacks?`): [`IPipelineStep`](../interfaces/IPipelineStep.md)
 
-Defined in: pipeline.ts:595
+Defined in: [pipeline.ts:595](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L595)
 
 Creates a tree training step using the supplied request factory.
 

@@ -4,7 +4,7 @@
 
 # Interface: StackingRegressorJobSendRequestModel\_StackingRegressorClassifierParamsEstimatorModel
 
-Defined in: models.ts:1092
+Defined in: [models.ts:1092](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1092)
 
 Stacking Regressor classifier params estimator configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Stacking Regressor classifier params estimator configuration supplied in the job
 
 > **estimator\_params**: [`StackingRegressorJobSendRequestModel_StackingRegressorClassifierParamsEstimatorParamsModel`](StackingRegressorJobSendRequestModel_StackingRegressorClassifierParamsEstimatorParamsModel.md)
 
-Defined in: models.ts:1098
+Defined in: [models.ts:1098](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1098)
 
 Estimator params parameter.
 
@@ -24,7 +24,7 @@ Estimator params parameter.
 
 > **estimator\_type**: `string`
 
-Defined in: models.ts:1096
+Defined in: [models.ts:1096](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1096)
 
 Estimator type parameter.
 
@@ -34,6 +34,6 @@ Estimator type parameter.
 
 > **name**: `string`
 
-Defined in: models.ts:1094
+Defined in: [models.ts:1094](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L1094)
 
 Name of the resource or output artifact.

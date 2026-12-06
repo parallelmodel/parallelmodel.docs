@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelPreprocessingStatusResponseModel\_Success
 
-Defined in: models.ts:4441
+Defined in: [models.ts:4441](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4441)
 
 Success variant of the Preprocessing Status Response contract.
 
@@ -14,7 +14,7 @@ Success variant of the Preprocessing Status Response contract.
 
 > `optional` **dead\_letter\_error\_description?**: `string` \| `null`
 
-Defined in: models.ts:4459
+Defined in: [models.ts:4459](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4459)
 
 Additional error description for a dead-lettered job message.
 
@@ -24,7 +24,7 @@ Additional error description for a dead-lettered job message.
 
 > `optional` **dead\_letter\_reason?**: `string` \| `null`
 
-Defined in: models.ts:4457
+Defined in: [models.ts:4457](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4457)
 
 Reported reason the job message was dead-lettered.
 
@@ -34,7 +34,7 @@ Reported reason the job message was dead-lettered.
 
 > `optional` **elapsed\_milliseconds?**: `number`
 
-Defined in: models.ts:4447
+Defined in: [models.ts:4447](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4447)
 
 Reported elapsed execution time in milliseconds.
 
@@ -44,7 +44,7 @@ Reported elapsed execution time in milliseconds.
 
 > `optional` **end\_time?**: `string`
 
-Defined in: models.ts:4445
+Defined in: [models.ts:4445](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4445)
 
 Reported operation end timestamp.
 
@@ -54,7 +54,7 @@ Reported operation end timestamp.
 
 > `optional` **job\_id?**: `string`
 
-Defined in: models.ts:4449
+Defined in: [models.ts:4449](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4449)
 
 Identifier of the remote job.
 
@@ -64,7 +64,7 @@ Identifier of the remote job.
 
 > `optional` **start\_time?**: `string`
 
-Defined in: models.ts:4443
+Defined in: [models.ts:4443](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4443)
 
 Reported operation start timestamp.
 
@@ -74,7 +74,7 @@ Reported operation start timestamp.
 
 > `optional` **status?**: `string`
 
-Defined in: models.ts:4451
+Defined in: [models.ts:4451](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4451)
 
 Reported status of the resource, job, or operation.
 
@@ -84,7 +84,7 @@ Reported status of the resource, job, or operation.
 
 > `optional` **subscription?**: `string`
 
-Defined in: models.ts:4455
+Defined in: [models.ts:4455](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4455)
 
 Messaging subscription associated with the job.
 
@@ -94,6 +94,6 @@ Messaging subscription associated with the job.
 
 > `optional` **topic?**: `string`
 
-Defined in: models.ts:4453
+Defined in: [models.ts:4453](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4453)
 
 Messaging topic associated with the job.

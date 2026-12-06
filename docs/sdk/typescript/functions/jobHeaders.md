@@ -6,7 +6,7 @@
 
 > **jobHeaders**(`compute`, `input?`, `output?`, `input2?`): `Record`\<`string`, `string`\>
 
-Defined in: transport.ts:125
+Defined in: [transport.ts:125](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/transport.ts#L125)
 
 Builds compute-size and optional encryption-key headers for a job request.
 

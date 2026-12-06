@@ -4,7 +4,7 @@
 
 # Interface: FunctionTransformerJobSendRequestModel\_FunctionTransformerInputModel
 
-Defined in: models.ts:4710
+Defined in: [models.ts:4710](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4710)
 
 Function Transformer input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Function Transformer input configuration supplied in the job request.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:4718
+Defined in: [models.ts:4718](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4718)
 
 Ordered names of input feature columns.
 
@@ -24,7 +24,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:4720
+Defined in: [models.ts:4720](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4720)
 
 Format of the input dataset file.
 
@@ -34,7 +34,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:4726
+Defined in: [models.ts:4726](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4726)
 
 Whether graph artifacts are requested.
 
@@ -44,7 +44,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:4712
+Defined in: [models.ts:4712](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4712)
 
 Blob identifier of the input dataset.
 
@@ -54,7 +54,7 @@ Blob identifier of the input dataset.
 
 > **keep\_other\_columns**: `boolean`
 
-Defined in: models.ts:4724
+Defined in: [models.ts:4724](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4724)
 
 Keep other columns value for this contract.
 
@@ -64,7 +64,7 @@ Keep other columns value for this contract.
 
 > **preprocessor\_params**: [`FunctionTransformerJobSendRequestModel_FunctionTransformerParams`](FunctionTransformerJobSendRequestModel_FunctionTransformerParams.md)
 
-Defined in: models.ts:4716
+Defined in: [models.ts:4716](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4716)
 
 Preprocessor params value for this contract.
 
@@ -74,7 +74,7 @@ Preprocessor params value for this contract.
 
 > **preprocessor\_type**: `string`
 
-Defined in: models.ts:4714
+Defined in: [models.ts:4714](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4714)
 
 Preprocessor type value for this contract.
 
@@ -84,6 +84,6 @@ Preprocessor type value for this contract.
 
 > `optional` **target\_column?**: `string` \| `null`
 
-Defined in: models.ts:4722
+Defined in: [models.ts:4722](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L4722)
 
 Name of the target or label column.

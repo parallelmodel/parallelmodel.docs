@@ -4,7 +4,7 @@
 
 # Interface: PipelineOptions
 
-Defined in: pipeline.ts:196
+Defined in: [pipeline.ts:196](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L196)
 
 Execution, polling, timeout, encryption-key resolution and diagnostic settings for a pipeline.
 
@@ -14,7 +14,7 @@ Execution, polling, timeout, encryption-key resolution and diagnostic settings f
 
 > `optional` **allowIndependentPartitionFitForDiagnostics?**: `boolean`
 
-Defined in: pipeline.ts:228
+Defined in: [pipeline.ts:228](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L228)
 
 Explicitly permits separate fitting of train and test transformations in non-Training modes.
 
@@ -24,7 +24,7 @@ Explicitly permits separate fitting of train and test transformations in non-Tra
 
 > `optional` **apiTimeout?**: `number`
 
-Defined in: pipeline.ts:210
+Defined in: [pipeline.ts:210](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L210)
 
 Timeout for individual API calls in milliseconds; defaults to 300000.
 
@@ -34,7 +34,7 @@ Timeout for individual API calls in milliseconds; defaults to 300000.
 
 > **computeSize**: `string`
 
-Defined in: pipeline.ts:202
+Defined in: [pipeline.ts:202](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L202)
 
 Compute-size identifier used in the job request header.
 
@@ -44,7 +44,7 @@ Compute-size identifier used in the job request header.
 
 > `optional` **confirmTrainingEvaluationContract?**: `boolean`
 
-Defined in: pipeline.ts:230
+Defined in: [pipeline.ts:230](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L230)
 
 Explicit confirmation required before a Training-mode result is marked evaluation-ready.
 
@@ -54,7 +54,7 @@ Explicit confirmation required before a Training-mode result is marked evaluatio
 
 > `optional` **datasetInspection?**: [`PipelineDatasetInspectionOptions`](PipelineDatasetInspectionOptions.md)
 
-Defined in: pipeline.ts:200
+Defined in: [pipeline.ts:200](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L200)
 
 Settings for inspecting the dataset after acquisition.
 
@@ -64,7 +64,7 @@ Settings for inspecting the dataset after acquisition.
 
 > **defaultOutputKeyReference**: `string`
 
-Defined in: pipeline.ts:206
+Defined in: [pipeline.ts:206](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L206)
 
 Default encryption-key reference for output artifacts.
 
@@ -74,7 +74,7 @@ Default encryption-key reference for output artifacts.
 
 > `optional` **extractTimeout?**: `number`
 
-Defined in: pipeline.ts:220
+Defined in: [pipeline.ts:220](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L220)
 
 Artifact extraction retry budget in milliseconds; defaults to 300000.
 
@@ -84,7 +84,7 @@ Artifact extraction retry budget in milliseconds; defaults to 300000.
 
 > `optional` **logMaxAttempts?**: `number`
 
-Defined in: pipeline.ts:226
+Defined in: [pipeline.ts:226](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L226)
 
 Maximum attempts to retrieve logs; defaults to 10.
 
@@ -94,7 +94,7 @@ Maximum attempts to retrieve logs; defaults to 10.
 
 > `optional` **logTimeout?**: `number`
 
-Defined in: pipeline.ts:216
+Defined in: [pipeline.ts:216](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L216)
 
 Log retrieval retry budget in milliseconds; defaults to 300000.
 
@@ -104,7 +104,7 @@ Log retrieval retry budget in milliseconds; defaults to 300000.
 
 > `optional` **minSendInterval?**: `number`
 
-Defined in: pipeline.ts:224
+Defined in: [pipeline.ts:224](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L224)
 
 Minimum spacing between submissions on the pipeline client in milliseconds; defaults to 12000.
 
@@ -114,7 +114,7 @@ Minimum spacing between submissions on the pipeline client in milliseconds; defa
 
 > `optional` **mode?**: [`PipelineMode`](../enumerations/PipelineMode.md)
 
-Defined in: pipeline.ts:198
+Defined in: [pipeline.ts:198](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L198)
 
 Pipeline execution mode; defaults to Training.
 
@@ -124,7 +124,7 @@ Pipeline execution mode; defaults to Training.
 
 > `optional` **overallTimeout?**: `number`
 
-Defined in: pipeline.ts:222
+Defined in: [pipeline.ts:222](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L222)
 
 Optional overall pipeline timeout in milliseconds.
 
@@ -134,7 +134,7 @@ Optional overall pipeline timeout in milliseconds.
 
 > `optional` **pollingInterval?**: `number`
 
-Defined in: pipeline.ts:212
+Defined in: [pipeline.ts:212](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L212)
 
 Delay between job-status polls in milliseconds; defaults to 30000.
 
@@ -144,7 +144,7 @@ Delay between job-status polls in milliseconds; defaults to 30000.
 
 > **resolveEncryptionKey**: (`reference`) => `string`
 
-Defined in: pipeline.ts:204
+Defined in: [pipeline.ts:204](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L204)
 
 Callback that resolves a key reference to the actual encryption key.
 
@@ -164,7 +164,7 @@ Callback that resolves a key reference to the actual encryption key.
 
 > `optional` **resultTimeout?**: `number`
 
-Defined in: pipeline.ts:218
+Defined in: [pipeline.ts:218](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L218)
 
 Result retrieval retry budget in milliseconds; defaults to 300000.
 
@@ -174,7 +174,7 @@ Result retrieval retry budget in milliseconds; defaults to 300000.
 
 > `optional` **statusTimeout?**: `number`
 
-Defined in: pipeline.ts:214
+Defined in: [pipeline.ts:214](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L214)
 
 Job-status waiting budget in milliseconds; defaults to 600000.
 
@@ -184,6 +184,6 @@ Job-status waiting budget in milliseconds; defaults to 600000.
 
 > `optional` **stepOutputKeyReferences?**: `Record`\<`string`, `string`\>
 
-Defined in: pipeline.ts:208
+Defined in: [pipeline.ts:208](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L208)
 
 Optional output key references indexed by generated step name.

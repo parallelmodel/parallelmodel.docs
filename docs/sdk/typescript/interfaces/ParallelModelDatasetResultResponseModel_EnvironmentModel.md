@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDatasetResultResponseModel\_EnvironmentModel
 
-Defined in: models.ts:2002
+Defined in: [models.ts:2002](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2002)
 
 Dataset Result Response Model Environment contract used by the ParallelModel SDK.
 
@@ -14,7 +14,7 @@ Dataset Result Response Model Environment contract used by the ParallelModel SDK
 
 > `optional` **architecture?**: `string` \| `null`
 
-Defined in: models.ts:2008
+Defined in: [models.ts:2008](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2008)
 
 Architecture reported by the API or worker.
 
@@ -24,7 +24,7 @@ Architecture reported by the API or worker.
 
 > `optional` **os?**: `string` \| `null`
 
-Defined in: models.ts:2004
+Defined in: [models.ts:2004](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2004)
 
 Os reported by the API or worker.
 
@@ -34,7 +34,7 @@ Os reported by the API or worker.
 
 > `optional` **os\_release?**: `string` \| `null`
 
-Defined in: models.ts:2006
+Defined in: [models.ts:2006](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2006)
 
 Os release reported by the API or worker.
 
@@ -44,6 +44,6 @@ Os release reported by the API or worker.
 
 > `optional` **region?**: `string` \| `null`
 
-Defined in: models.ts:2010
+Defined in: [models.ts:2010](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2010)
 
 ParallelModel region identifier sent with API requests.

@@ -4,7 +4,7 @@
 
 # Interface: RadiusNeighborsTransformerJobSendRequestModel\_RadiusNeighborsTransformerParamsModel
 
-Defined in: models.ts:8173
+Defined in: [models.ts:8173](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8173)
 
 Radius Neighbors Transformer params configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Radius Neighbors Transformer params configuration supplied in the job request.
 
 > **mode**: `string`
 
-Defined in: models.ts:8177
+Defined in: [models.ts:8177](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8177)
 
 Pipeline execution mode; defaults to Training.
 
@@ -24,6 +24,6 @@ Pipeline execution mode; defaults to Training.
 
 > **radius**: `number`
 
-Defined in: models.ts:8175
+Defined in: [models.ts:8175](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L8175)
 
 Radius parameter.

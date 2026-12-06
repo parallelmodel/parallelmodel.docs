@@ -4,7 +4,7 @@
 
 # Interface: PipelineExtractedArtifact
 
-Defined in: pipeline.ts:114
+Defined in: [pipeline.ts:114](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L114)
 
 Reference to an artifact extracted from a remote job and uploaded as a blob.
 
@@ -14,7 +14,7 @@ Reference to an artifact extracted from a remote job and uploaded as a blob.
 
 > **artifactPath**: `string`
 
-Defined in: pipeline.ts:118
+Defined in: [pipeline.ts:118](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L118)
 
 Path of a file within the job artifact.
 
@@ -24,7 +24,7 @@ Path of a file within the job artifact.
 
 > **blobId**: `string`
 
-Defined in: pipeline.ts:116
+Defined in: [pipeline.ts:116](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L116)
 
 UUID of the stored blob.
 
@@ -34,7 +34,7 @@ UUID of the stored blob.
 
 > **encryptionKeyReference**: `string`
 
-Defined in: pipeline.ts:122
+Defined in: [pipeline.ts:122](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L122)
 
 Reference resolved to an encryption key at execution time.
 
@@ -44,7 +44,7 @@ Reference resolved to an encryption key at execution time.
 
 > **partition**: [`PipelinePartition`](../enumerations/PipelinePartition.md)
 
-Defined in: pipeline.ts:126
+Defined in: [pipeline.ts:126](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L126)
 
 Dataset partition associated with this operation or artifact.
 
@@ -54,7 +54,7 @@ Dataset partition associated with this operation or artifact.
 
 > **role**: `string`
 
-Defined in: pipeline.ts:120
+Defined in: [pipeline.ts:120](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L120)
 
 Role value for this contract.
 
@@ -64,6 +64,6 @@ Role value for this contract.
 
 > **sourceJobId**: `string`
 
-Defined in: pipeline.ts:124
+Defined in: [pipeline.ts:124](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L124)
 
 Identifier of the job that produced the artifact.

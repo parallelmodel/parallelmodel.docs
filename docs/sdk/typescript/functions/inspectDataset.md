@@ -6,7 +6,7 @@
 
 > **inspectDataset**(`bytes`, `fileName`, `options?`, `features?`, `targets?`): [`PipelineDatasetMetadata`](../interfaces/PipelineDatasetMetadata.md)
 
-Defined in: pipeline.ts:448
+Defined in: [pipeline.ts:448](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/pipeline.ts#L448)
 
 Parses a CSV or TSV dataset, validates its schema and infers column types and feature metadata.
 

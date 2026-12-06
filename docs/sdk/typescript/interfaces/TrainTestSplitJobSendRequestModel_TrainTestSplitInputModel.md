@@ -4,7 +4,7 @@
 
 # Interface: TrainTestSplitJobSendRequestModel\_TrainTestSplitInputModel
 
-Defined in: models.ts:3205
+Defined in: [models.ts:3205](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3205)
 
 Train Test Split input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Train Test Split input configuration supplied in the job request.
 
 > **algorithm\_params**: [`TrainTestSplitJobSendRequestModel_TrainTestSplitAlgorithmParamsModel`](TrainTestSplitJobSendRequestModel_TrainTestSplitAlgorithmParamsModel.md)
 
-Defined in: models.ts:3215
+Defined in: [models.ts:3215](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3215)
 
 Parameters supplied to the dataset algorithm.
 
@@ -24,7 +24,7 @@ Parameters supplied to the dataset algorithm.
 
 > **algorithm\_type**: `string`
 
-Defined in: models.ts:3213
+Defined in: [models.ts:3213](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3213)
 
 Identifier of the dataset generation or loading algorithm.
 
@@ -34,7 +34,7 @@ Identifier of the dataset generation or loading algorithm.
 
 > **evaluation**: [`TrainTestSplitJobSendRequestModel_TrainTestSplitInputEvaluationModel`](TrainTestSplitJobSendRequestModel_TrainTestSplitInputEvaluationModel.md)
 
-Defined in: models.ts:3217
+Defined in: [models.ts:3217](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3217)
 
 Evaluation value for this contract.
 
@@ -44,7 +44,7 @@ Evaluation value for this contract.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:3209
+Defined in: [models.ts:3209](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3209)
 
 Ordered names of input feature columns.
 
@@ -54,7 +54,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:3211
+Defined in: [models.ts:3211](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3211)
 
 Format of the input dataset file.
 
@@ -64,7 +64,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:3219
+Defined in: [models.ts:3219](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3219)
 
 Whether graph artifacts are requested.
 
@@ -74,7 +74,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:3207
+Defined in: [models.ts:3207](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3207)
 
 Blob identifier of the input dataset.
 
@@ -84,6 +84,6 @@ Blob identifier of the input dataset.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:3221
+Defined in: [models.ts:3221](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L3221)
 
 Name of the target or label column.

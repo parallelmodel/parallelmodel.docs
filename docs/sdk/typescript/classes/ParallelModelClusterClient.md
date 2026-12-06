@@ -4,7 +4,7 @@
 
 # Class: ParallelModelClusterClient
 
-Defined in: jobs.ts:296
+Defined in: [jobs.ts:296](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L296)
 
 Client for submitting Cluster jobs and accessing their lifecycle operations and artifacts.
 
@@ -22,7 +22,7 @@ Train-only overloads take a training and output key. Train/test overloads also r
 
 > **new ParallelModelClusterClient**(`transport`): `ParallelModelClusterClient`
 
-Defined in: jobs.ts:306
+Defined in: [jobs.ts:306](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L306)
 
 Creates a ParallelModelClusterClient instance.
 
@@ -48,7 +48,7 @@ Shared HTTP transport and authentication context.
 
 > `readonly` **dataset**: `boolean` = `false`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Whether to use dataset-specific result and artifact routes.
 
@@ -62,7 +62,7 @@ Whether to use dataset-specific result and artifact routes.
 
 > `readonly` **eventType**: `string`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Artifact event identifier; defaults to the job client's configured event type when applicable.
 
@@ -76,7 +76,7 @@ Artifact event identifier; defaults to the job client's configured event type wh
 
 > `readonly` **module**: `string`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 API module or pipeline module identifier.
 
@@ -90,7 +90,7 @@ API module or pipeline module identifier.
 
 > `readonly` **typed**: `boolean` = `false`
 
-Defined in: jobs.ts:24
+Defined in: [jobs.ts:24](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L24)
 
 Whether selected lifecycle responses receive additional decoding.
 
@@ -104,7 +104,7 @@ Whether selected lifecycle responses receive additional decoding.
 
 > **cancelAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<`unknown`\>
 
-Defined in: jobs.ts:40
+Defined in: [jobs.ts:40](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L40)
 
 Requests cancellation of a remote job.
 
@@ -156,7 +156,7 @@ The job cancellation response data.
 
 > **downloadBytesAsync**(`modelId`, `jobId`, `blobId`, `computeSize`, `inputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<`Uint8Array`\<`ArrayBuffer`\>\>
 
-Defined in: jobs.ts:78
+Defined in: [jobs.ts:78](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L78)
 
 Downloads a stored artifact or blob as a Uint8Array.
 
@@ -220,7 +220,7 @@ The downloaded file contents as bytes.
 
 > **downloadToStreamAsync**(`modelId`, `jobId`, `blobId`, `destination`, `computeSize`, `inputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<`void`\>
 
-Defined in: jobs.ts:92
+Defined in: [jobs.ts:92](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L92)
 
 Streams a job artifact to a writable stream without closing the destination.
 
@@ -290,7 +290,7 @@ A promise that resolves when the stream transfer completes.
 
 > **extractAsync**(`modelId`, `jobId`, `fileName`, `computeSize`, `inputEncryptionKey`, `outputEncryptionKey`, `eventType?`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelClusterJobExtractResponseModel`](../interfaces/ParallelModelClusterJobExtractResponseModel.md)\>
 
-Defined in: jobs.ts:133
+Defined in: [jobs.ts:133](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L133)
 
 Extracts a file from a job artifact into a separately accessible blob.
 
@@ -366,7 +366,7 @@ The artifact extraction response data.
 
 > **logAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelClusterJobLogResponseModel`](../interfaces/ParallelModelClusterJobLogResponseModel.md)[]\>
 
-Defined in: jobs.ts:62
+Defined in: [jobs.ts:62](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L62)
 
 Retrieves logs emitted by the remote job.
 
@@ -418,7 +418,7 @@ The job log response data.
 
 > **resultAsync**(`modelId`, `jobId`, `computeSize`, `inputEncryptionKey`, `eventType?`, `fileName?`, `timeout?`, `signal?`): `Promise`\<`unknown`\>
 
-Defined in: jobs.ts:118
+Defined in: [jobs.ts:118](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L118)
 
 Retrieves the result of a remote job.
 
@@ -540,7 +540,7 @@ Optional abort signal used to cancel local waiting or HTTP requests.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`AgglomerativeClusteringJobSendResponseModel`](../interfaces/AgglomerativeClusteringJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:321
+Defined in: [jobs.ts:321](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L321)
 
 Submits a Agglomerative Clustering job using the supplied request, compute size and encryption keys.
 
@@ -598,7 +598,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`DBSCANJobSendResponseModel`](../interfaces/DBSCANJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:335
+Defined in: [jobs.ts:335](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L335)
 
 Submits a DBSCAN job using the supplied request, compute size and encryption keys.
 
@@ -656,7 +656,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`HDBSCANJobSendResponseModel`](../interfaces/HDBSCANJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:349
+Defined in: [jobs.ts:349](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L349)
 
 Submits a HDBSCAN job using the supplied request, compute size and encryption keys.
 
@@ -714,7 +714,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`OPTICSJobSendResponseModel`](../interfaces/OPTICSJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:363
+Defined in: [jobs.ts:363](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L363)
 
 Submits a OPTICS job using the supplied request, compute size and encryption keys.
 
@@ -772,7 +772,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`SpectralClusteringJobSendResponseModel`](../interfaces/SpectralClusteringJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:377
+Defined in: [jobs.ts:377](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L377)
 
 Submits a Spectral Clustering job using the supplied request, compute size and encryption keys.
 
@@ -830,7 +830,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `testEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`AffinityPropagationJobSendResponseModel`](../interfaces/AffinityPropagationJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:392
+Defined in: [jobs.ts:392](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L392)
 
 Submits a Affinity Propagation job using the supplied request, compute size and encryption keys.
 
@@ -894,7 +894,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `testEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`BirchJobSendResponseModel`](../interfaces/BirchJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:407
+Defined in: [jobs.ts:407](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L407)
 
 Submits a Birch job using the supplied request, compute size and encryption keys.
 
@@ -958,7 +958,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `testEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`BisectingKMeansJobSendResponseModel`](../interfaces/BisectingKMeansJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:422
+Defined in: [jobs.ts:422](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L422)
 
 Submits a Bisecting K Means job using the supplied request, compute size and encryption keys.
 
@@ -1022,7 +1022,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `testEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`KMeansJobSendResponseModel`](../interfaces/KMeansJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:437
+Defined in: [jobs.ts:437](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L437)
 
 Submits a K Means job using the supplied request, compute size and encryption keys.
 
@@ -1086,7 +1086,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `testEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`MeanShiftJobSendResponseModel`](../interfaces/MeanShiftJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:452
+Defined in: [jobs.ts:452](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L452)
 
 Submits a Mean Shift job using the supplied request, compute size and encryption keys.
 
@@ -1150,7 +1150,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **sendAsync**(`modelId`, `request`, `computeSize`, `trainEncryptionKey`, `testEncryptionKey`, `outputEncryptionKey`, `timeout?`, `signal?`): `Promise`\<[`MiniBatchKMeansJobSendResponseModel`](../interfaces/MiniBatchKMeansJobSendResponseModel.md)\>
 
-Defined in: jobs.ts:467
+Defined in: [jobs.ts:467](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L467)
 
 Submits a Mini Batch K Means job using the supplied request, compute size and encryption keys.
 
@@ -1216,7 +1216,7 @@ Decoded job submission response; this does not wait for job completion.
 
 > **statusAsync**(`modelId`, `jobId`, `computeSize`, `timeout?`, `signal?`): `Promise`\<[`ParallelModelClusterJobStatusResponseModel`](../interfaces/ParallelModelClusterJobStatusResponseModel.md)\>
 
-Defined in: jobs.ts:51
+Defined in: [jobs.ts:51](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/jobs.ts#L51)
 
 Retrieves the current status of a remote job.
 

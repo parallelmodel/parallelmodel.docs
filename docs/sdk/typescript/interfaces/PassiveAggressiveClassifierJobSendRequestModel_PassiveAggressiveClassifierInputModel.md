@@ -4,7 +4,7 @@
 
 # Interface: PassiveAggressiveClassifierJobSendRequestModel\_PassiveAggressiveClassifierInputModel
 
-Defined in: models.ts:5750
+Defined in: [models.ts:5750](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5750)
 
 Passive Aggressive Classifier input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Passive Aggressive Classifier input configuration supplied in the job request.
 
 > **classifier\_params**: `Record`\<`string`, `unknown`\>
 
-Defined in: models.ts:5758
+Defined in: [models.ts:5758](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5758)
 
 Algorithm-specific parameter values supplied to the worker.
 
@@ -24,7 +24,7 @@ Algorithm-specific parameter values supplied to the worker.
 
 > **classifier\_type**: `string`
 
-Defined in: models.ts:5756
+Defined in: [models.ts:5756](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5756)
 
 Algorithm identifier supplied to the worker.
 
@@ -34,7 +34,7 @@ Algorithm identifier supplied to the worker.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:5760
+Defined in: [models.ts:5760](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5760)
 
 Ordered names of input feature columns.
 
@@ -44,7 +44,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:5762
+Defined in: [models.ts:5762](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5762)
 
 Format of the input dataset file.
 
@@ -54,7 +54,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:5768
+Defined in: [models.ts:5768](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5768)
 
 Whether graph artifacts are requested.
 
@@ -64,7 +64,7 @@ Whether graph artifacts are requested.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:5764
+Defined in: [models.ts:5764](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5764)
 
 Name of the target or label column.
 
@@ -74,7 +74,7 @@ Name of the target or label column.
 
 > `optional` **target\_columns?**: `string`[] \| `null`
 
-Defined in: models.ts:5766
+Defined in: [models.ts:5766](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5766)
 
 Names of target or label columns.
 
@@ -84,7 +84,7 @@ Names of target or label columns.
 
 > **test\_blob\_id**: `string`
 
-Defined in: models.ts:5754
+Defined in: [models.ts:5754](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5754)
 
 Blob identifier of the test dataset.
 
@@ -94,6 +94,6 @@ Blob identifier of the test dataset.
 
 > **train\_blob\_id**: `string`
 
-Defined in: models.ts:5752
+Defined in: [models.ts:5752](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L5752)
 
 Blob identifier of the training dataset.

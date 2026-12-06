@@ -4,7 +4,7 @@
 
 # Interface: ExtraTreeClassifierJobSendRequestModel\_ExtraTreeClassifierTreeArtifactsModel
 
-Defined in: models.ts:399
+Defined in: [models.ts:399](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L399)
 
 Extra Tree Classifier tree artifacts configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Extra Tree Classifier tree artifacts configuration supplied in the job request.
 
 > **dot\_max\_depth**: `number` \| `null`
 
-Defined in: models.ts:405
+Defined in: [models.ts:405](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L405)
 
 Dot max depth value for this contract.
 
@@ -24,7 +24,7 @@ Dot max depth value for this contract.
 
 > **filled**: `boolean`
 
-Defined in: models.ts:409
+Defined in: [models.ts:409](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L409)
 
 Filled value for this contract.
 
@@ -34,7 +34,7 @@ Filled value for this contract.
 
 > **fontsize**: `number`
 
-Defined in: models.ts:417
+Defined in: [models.ts:417](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L417)
 
 Fontsize value for this contract.
 
@@ -44,7 +44,7 @@ Fontsize value for this contract.
 
 > **node\_ids**: `boolean`
 
-Defined in: models.ts:413
+Defined in: [models.ts:413](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L413)
 
 Node ids value for this contract.
 
@@ -54,7 +54,7 @@ Node ids value for this contract.
 
 > **plot\_max\_depth**: `number`
 
-Defined in: models.ts:401
+Defined in: [models.ts:401](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L401)
 
 Plot max depth value for this contract.
 
@@ -64,7 +64,7 @@ Plot max depth value for this contract.
 
 > **precision**: `number`
 
-Defined in: models.ts:407
+Defined in: [models.ts:407](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L407)
 
 Precision value for this contract.
 
@@ -74,7 +74,7 @@ Precision value for this contract.
 
 > **proportion**: `boolean`
 
-Defined in: models.ts:415
+Defined in: [models.ts:415](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L415)
 
 Proportion value for this contract.
 
@@ -84,7 +84,7 @@ Proportion value for this contract.
 
 > **rounded**: `boolean`
 
-Defined in: models.ts:411
+Defined in: [models.ts:411](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L411)
 
 Rounded value for this contract.
 
@@ -94,6 +94,6 @@ Rounded value for this contract.
 
 > **text\_max\_depth**: `number`
 
-Defined in: models.ts:403
+Defined in: [models.ts:403](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L403)
 
 Text max depth value for this contract.

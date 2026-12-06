@@ -4,7 +4,7 @@
 
 # Interface: MutualInfoClassifJobSendRequestModel\_MutualInfoClassifInputModel
 
-Defined in: models.ts:6561
+Defined in: [models.ts:6561](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6561)
 
 Mutual Info Classif input configuration supplied in the job request.
 
@@ -14,7 +14,7 @@ Mutual Info Classif input configuration supplied in the job request.
 
 > **algorithm\_params**: [`MutualInfoClassifJobSendRequestModel_MutualInfoClassifAlgorithmParamsModel`](MutualInfoClassifJobSendRequestModel_MutualInfoClassifAlgorithmParamsModel.md)
 
-Defined in: models.ts:6573
+Defined in: [models.ts:6573](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6573)
 
 Parameters supplied to the dataset algorithm.
 
@@ -24,7 +24,7 @@ Parameters supplied to the dataset algorithm.
 
 > **algorithm\_type**: `string`
 
-Defined in: models.ts:6571
+Defined in: [models.ts:6571](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6571)
 
 Identifier of the dataset generation or loading algorithm.
 
@@ -34,7 +34,7 @@ Identifier of the dataset generation or loading algorithm.
 
 > **data\_type**: `string`
 
-Defined in: models.ts:6567
+Defined in: [models.ts:6567](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6567)
 
 Data type identifier supplied to the worker.
 
@@ -44,7 +44,7 @@ Data type identifier supplied to the worker.
 
 > **evaluation**: [`MutualInfoClassifJobSendRequestModel_MutualInfoClassifEvaluationModel`](MutualInfoClassifJobSendRequestModel_MutualInfoClassifEvaluationModel.md)
 
-Defined in: models.ts:6575
+Defined in: [models.ts:6575](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6575)
 
 Evaluation value for this contract.
 
@@ -54,7 +54,7 @@ Evaluation value for this contract.
 
 > **feature\_columns**: `string`[]
 
-Defined in: models.ts:6569
+Defined in: [models.ts:6569](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6569)
 
 Ordered names of input feature columns.
 
@@ -64,7 +64,7 @@ Ordered names of input feature columns.
 
 > **file\_format**: `string`
 
-Defined in: models.ts:6565
+Defined in: [models.ts:6565](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6565)
 
 Format of the input dataset file.
 
@@ -74,7 +74,7 @@ Format of the input dataset file.
 
 > **generate\_graphs**: `boolean`
 
-Defined in: models.ts:6577
+Defined in: [models.ts:6577](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6577)
 
 Whether graph artifacts are requested.
 
@@ -84,7 +84,7 @@ Whether graph artifacts are requested.
 
 > **input\_blob\_id**: `string`
 
-Defined in: models.ts:6563
+Defined in: [models.ts:6563](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6563)
 
 Blob identifier of the input dataset.
 
@@ -94,6 +94,6 @@ Blob identifier of the input dataset.
 
 > **target\_column**: `string`
 
-Defined in: models.ts:6579
+Defined in: [models.ts:6579](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L6579)
 
 Name of the target or label column.

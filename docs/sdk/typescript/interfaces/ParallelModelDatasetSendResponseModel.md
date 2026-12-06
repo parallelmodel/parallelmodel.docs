@@ -4,7 +4,7 @@
 
 # Interface: ParallelModelDatasetSendResponseModel\<TAlgorithmParams\>
 
-Defined in: models.ts:2289
+Defined in: [models.ts:2289](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2289)
 
 Dataset Send Response contract used by the ParallelModel SDK.
 
@@ -22,7 +22,7 @@ Type of the dataset algorithm parameters.
 
 > `optional` **elapsed\_milliseconds?**: `number`
 
-Defined in: models.ts:2295
+Defined in: [models.ts:2295](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2295)
 
 Reported elapsed execution time in milliseconds.
 
@@ -32,7 +32,7 @@ Reported elapsed execution time in milliseconds.
 
 > `optional` **end\_time?**: `string`
 
-Defined in: models.ts:2293
+Defined in: [models.ts:2293](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2293)
 
 Reported operation end timestamp.
 
@@ -42,7 +42,7 @@ Reported operation end timestamp.
 
 > `optional` **job\_id?**: `string`
 
-Defined in: models.ts:2299
+Defined in: [models.ts:2299](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2299)
 
 Identifier of the remote job.
 
@@ -52,7 +52,7 @@ Identifier of the remote job.
 
 > `optional` **send\_request\_model?**: [`ParallelModelDatasetSendResponseModel_SendRequestResponse`](ParallelModelDatasetSendResponseModel_SendRequestResponse.md)\<`TAlgorithmParams`\> \| `null`
 
-Defined in: models.ts:2305
+Defined in: [models.ts:2305](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2305)
 
 Published job request returned by the API.
 
@@ -62,7 +62,7 @@ Published job request returned by the API.
 
 > `optional` **start\_time?**: `string`
 
-Defined in: models.ts:2291
+Defined in: [models.ts:2291](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2291)
 
 Reported operation start timestamp.
 
@@ -72,7 +72,7 @@ Reported operation start timestamp.
 
 > `optional` **status?**: `string` \| `null`
 
-Defined in: models.ts:2297
+Defined in: [models.ts:2297](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2297)
 
 Reported status of the resource, job, or operation.
 
@@ -82,7 +82,7 @@ Reported status of the resource, job, or operation.
 
 > `optional` **subscription?**: `string` \| `null`
 
-Defined in: models.ts:2303
+Defined in: [models.ts:2303](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2303)
 
 Messaging subscription associated with the job.
 
@@ -92,6 +92,6 @@ Messaging subscription associated with the job.
 
 > `optional` **topic?**: `string` \| `null`
 
-Defined in: models.ts:2301
+Defined in: [models.ts:2301](https://github.com/parallelmodel/parallelmodel-typescript/blob/c430ec1957fde1b16436f5bac09e9e9f94112605/parallelmodel.sdk/src/models.ts#L2301)
 
 Messaging topic associated with the job.
