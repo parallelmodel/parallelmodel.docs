@@ -103,6 +103,21 @@ const config: Config = {
       },
       items: [
         {
+          type: 'dropdown',
+          label: 'SDKs',
+          position: 'left',
+          items: [
+            {
+              label: 'TypeScript SDK',
+              to: '/sdk/typescript',
+            },
+            {
+              label: '.NET SDK',
+              to: '/sdk/dotnet',
+            },
+          ],
+        },
+        {
           type: 'docSidebar',
           sidebarId: 'tutorialSidebar',
           position: 'left',
@@ -136,12 +151,12 @@ const config: Config = {
               to: '/docs/intro',
             },
             {
-              label: 'C# SDK',
-              to: '/docs/sdk/dotnet',
+              label: '.NET SDK',
+              to: '/sdk/dotnet',
             },
             {
               label: 'TypeScript SDK',
-              to: '/docs/sdk/typescript',
+              to: '/sdk/typescript',
             },
           ],
         },
